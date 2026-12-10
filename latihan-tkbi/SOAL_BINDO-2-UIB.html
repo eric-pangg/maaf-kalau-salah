@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif Bahasa Indonesia - Soal UIB</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for smooth UX */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.6);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">
+            Kuis Bahasa Indonesia UIB
+          </h1>
+          <p id="headerSubtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            30 Soal Latihan &amp; Evaluasi Interaktif
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Quick Restart Button (visible during quiz) -->
+        <button
+          id="headerResetBtn"
+          type="button"
+          onclick="confirmRestartQuiz()"
+          class="hidden items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+          title="Ulangi Kuis"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Ulangi</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button
+          type="button"
+          onclick="toggleDarkMode()"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+          aria-label="Ubah Tema Gelap/Terang"
+        >
+          <!-- Sun Icon -->
+          <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: START / SETTINGS SCREEN ==================== -->
+    <section id="startScreen" class="max-w-2xl mx-auto fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-6 py-8 text-white">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm mb-3">
+            Materi: Soal B Indonesia 2 UIB
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+            Latihan Soal Bahasa Indonesia
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Uji pemahaman Anda dengan 30 soal pilihan ganda lengkap dengan teks bacaan, kerangka proposal, dan tabel matriks. Kuis ini dapat dikerjakan berulang kali.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Mode Selection -->
+          <div>
+            <label class="block text-sm font-bold text-slate-900 dark:text-white mb-3">
+              1. Pilih Mode Pengerjaan
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="relative flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30" id="modePracticeLabel">
+                <input type="radio" name="quizMode" value="practice" checked onchange="updateModeCards()" class="mt-1 accent-indigo-600" />
+                <div>
+                  <div class="font-bold text-sm text-slate-900 dark:text-white">Mode Latihan (Langsung)</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                    Kunci jawaban langsung ditampilkan setiap kali Anda memilih opsi jawaban.
+                  </p>
+                </div>
+              </label>
+
+              <label class="relative flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600" id="modeExamLabel">
+                <input type="radio" name="quizMode" value="exam" onchange="updateModeCards()" class="mt-1 accent-indigo-600" />
+                <div>
+                  <div class="font-bold text-sm text-slate-900 dark:text-white">Mode Ujian (Simulasi)</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                    Kerjakan seluruh soal terlebih dahulu, lalu lihat skor &amp; pembahasan di akhir.
+                  </p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Shuffle Settings -->
+          <div>
+            <label class="block text-sm font-bold text-slate-900 dark:text-white mb-3">
+              2. Pengaturan Pengulangan
+            </label>
+            <div class="space-y-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <div>
+                  <div class="text-sm font-semibold text-slate-800 dark:text-slate-200">Acak Urutan Soal</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Mengacak urutan 30 soal setiap kali kuis dimulai ulang</div>
+                </div>
+                <input type="checkbox" id="shuffleQuestionsToggle" class="w-5 h-5 rounded accent-indigo-600 cursor-pointer" />
+              </label>
+
+              <div class="border-t border-slate-200 dark:border-slate-700"></div>
+
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <div>
+                  <div class="text-sm font-semibold text-slate-800 dark:text-slate-200">Acak Posisi Pilihan Jawaban</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Mengacak teks pilihan ganda agar tidak sekadar menghafal huruf</div>
+                </div>
+                <input type="checkbox" id="shuffleOptionsToggle" class="w-5 h-5 rounded accent-indigo-600 cursor-pointer" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Start CTA -->
+          <button
+            type="button"
+            onclick="startQuiz('all')"
+            class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2"
+          >
+            <span>Mulai Mengerjakan Kuis</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE QUIZ ARENA ==================== -->
+    <section id="quizScreen" class="hidden fade-in">
+      <!-- Top Progress Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 mb-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-2.5">
+          <div class="flex items-center gap-2">
+            <span id="modeBadge" class="px-2.5 py-1 rounded-lg font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              Mode Latihan
+            </span>
+            <span class="font-semibold text-slate-700 dark:text-slate-300">
+              Soal <span id="currentNumText" class="text-indigo-600 dark:text-indigo-400 font-bold">1</span> dari <span id="totalNumText">30</span>
+            </span>
+          </div>
+          <div class="text-slate-500 dark:text-slate-400 font-medium">
+            Terjawab: <span id="answeredCountText" class="font-bold text-slate-800 dark:text-slate-200">0</span>/<span id="totalAnsweredTarget">30</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 3.33%"></div>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Question Card -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <!-- Question Header & Flag Button -->
+            <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2">
+                <span id="questionBadge" class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  Pertanyaan #1
+                </span>
+                <span id="originalNumberHint" class="text-xs text-slate-400 dark:text-slate-500 hidden">
+                  (Soal Asli No. 1)
+                </span>
+              </div>
+
+              <button
+                type="button"
+                id="flagBtn"
+                onclick="toggleFlag()"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <span id="flagBtnText">Ragu-ragu</span>
+              </button>
+            </div>
+
+            <!-- Instruction / Lead-in Text (if any) -->
+            <p id="questionLead" class="text-sm font-semibold text-indigo-700 dark:text-indigo-400 mb-3 hidden"></p>
+
+            <!-- Reading Passage / Structured Box / Matrix Table (if any) -->
+            <div id="questionPassageContainer" class="mb-5 hidden"></div>
+
+            <!-- Main Question Prompt -->
+            <h3 id="questionPrompt" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed mb-5">
+              Memuat soal...
+            </h3>
+
+            <!-- Answer Options Container -->
+            <div id="optionsContainer" class="space-y-3">
+              <!-- Options rendered dynamically -->
+            </div>
+
+            <!-- Immediate Feedback Banner (Mode Latihan) -->
+            <div id="practiceFeedback" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>
+          </div>
+
+          <!-- Navigation Controls -->
+          <div class="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              id="prevBtn"
+              onclick="prevQuestion()"
+              class="px-4 py-3 rounded-xl font-semibold text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <button
+              type="button"
+              id="nextBtn"
+              onclick="nextQuestion()"
+              class="px-5 py-3 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition flex items-center gap-2"
+            >
+              <span>Selanjutnya</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="finishBtn"
+              onclick="attemptFinishQuiz()"
+              class="hidden px-5 py-3 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-2"
+            >
+              <span>Selesai &amp; Lihat Hasil</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Question Palette / Navigator -->
+        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">Navigasi Nomor Soal</h4>
+            <span class="text-xs text-slate-400">Klik nomor untuk lompat</span>
+          </div>
+
+          <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 mb-4">
+            <!-- Question number buttons generated dynamically -->
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span>
+              <span>Terjawab</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>
+              <span>Ragu-ragu</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+              <span>Benar (Latihan)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>
+              <span>Salah (Latihan)</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="attemptFinishQuiz()"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white transition"
+          >
+            Kumpulkan &amp; Hitung Skor
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS & REVIEW SCREEN ==================== -->
+    <section id="resultScreen" class="hidden space-y-6 fade-in">
+      <!-- Summary Score Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-left space-y-2">
+            <span id="resultBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              Hasil Evaluasi Kuis
+            </span>
+            <h2 id="resultHeadline" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              Kuis Selesai!
+            </h2>
+            <p id="resultSubtext" class="text-sm text-slate-600 dark:text-slate-400 max-w-xl">
+              Berikut adalah ringkasan hasil pengerjaan Anda beserta kunci jawaban resmi untuk setiap soal.
+            </p>
+          </div>
+
+          <!-- Score Circle -->
+          <div class="flex items-center gap-5 shrink-0">
+            <div class="w-28 h-28 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border-2 border-indigo-200 dark:border-indigo-800 flex flex-col items-center justify-center">
+              <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Nilai Akhir</span>
+              <span id="finalScoreText" class="text-3xl sm:text-4xl font-extrabold text-indigo-700 dark:text-indigo-300">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900 text-center">
+            <div id="statCorrect" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-xs font-semibold text-emerald-800 dark:text-emerald-300 mt-0.5">Jawaban Benar</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900 text-center">
+            <div id="statWrong" class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+            <div class="text-xs font-semibold text-rose-800 dark:text-rose-300 mt-0.5">Jawaban Salah</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+            <div id="statUnanswered" class="text-xl sm:text-2xl font-extrabold text-slate-700 dark:text-slate-300">0</div>
+            <div class="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Belum Dijawab</div>
+          </div>
+        </div>
+
+        <!-- Repeatable Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+          <button
+            type="button"
+            onclick="startQuiz('all')"
+            class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Ulangi Semua Soal (30)</span>
+          </button>
+
+          <button
+            type="button"
+            id="retryWrongBtn"
+            onclick="startQuiz('wrong')"
+            class="hidden flex-1 sm:flex-none px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span id="retryWrongBtnText">Latih Ulang Soal Salah</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="backToHome()"
+            class="flex-1 sm:flex-none px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition"
+          >
+            Ubah Pengaturan Kuis
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Answer Review Section -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Pembahasan &amp; Kunci Jawaban</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Sesuai dengan kunci jawaban resmi dokumen Soal UIB</p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 self-start">
+            <button type="button" onclick="filterReview('all')" id="filterAllBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">
+              Semua
+            </button>
+            <button type="button" onclick="filterReview('wrong')" id="filterWrongBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+              Salah / Kosong
+            </button>
+            <button type="button" onclick="filterReview('correct')" id="filterCorrectBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+              Benar
+            </button>
+          </div>
+        </div>
+
+        <div id="reviewListContainer" class="space-y-6">
+          <!-- Review items rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Confirmation Modal (Replaces window.confirm / window.alert) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-xl fade-in">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white mb-2">Konfirmasi</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        Apakah Anda yakin ingin melanjutkan?
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="modalConfirmBtn"
+          class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+        >
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+    Kuis Interaktif Bahasa Indonesia &bull; Sumber: Soal B Indonesia 2 UIB (30 Soal &amp; Kunci Jawaban Resmi)
+  </footer>
+
+  <!-- Quiz Data & Interactive Application Script -->
+  <script>
+    /**
+     * Complete dataset of 30 questions from "Soal B Indonesia 2 UIB.docx"
+     * Preserving exact original wording, passages, lists, table matrix, options, and official answer key.
+     */
+    const ORIGINAL_QUESTIONS = [
+      {
+        id: 1,
+        lead: "",
+        passageHTML: "",
+        prompt: "Kalimat penutup surat balasan lamaran pekerjaan yang santun adalah ….",
+        options: {
+          A: "Balasan kami sekian saja, semoga Anda memahami alas an mengapa ditolak dan tidak sakit hati.",
+          B: "Cukup sekian saja balasan dari kami mudah-mudahan Anda tidak kecewa dan tidak marah atas penolakan kami.",
+          C: "Demikianlah balasan kami, nama Saudara telah dicatat dan bila ada lowongan lagi Saudara akan kami hubungi.",
+          D: "Sampai disini dulu  balasan surat lamarannya, atas perhatiannya kami ucapkan terimakasih dan teruslah mengirim hingga diterima kerja.",
+          E: "Sekian saja balasan surat lamarannya, kami mengucapkan banyak terimakasih dan jangan ragu untuk tetap mengirim surat lamaran."
+        },
+        answer: "C"
+      },
+      {
+        id: 2,
+        lead: "Bacalah dengan cermat penggalan laporan hasil penelitian berikut ini!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Di sektor pertanian, Indonesia lebih baik mengembangkan pertanian berbasis keluarga daripada terseret pada arus dunia yang cenderung pada industri pertanian. Emisi sektor pertanian dari seluruh prosesnya dari transportasi, industry pestisida, dan sebagainya. Emisi gas rumah kacanya mencapai 47-57 persen dari emisi totalnya. Dengan pertanian berbasis keluarga, industry pupuk semakin berkurang karena diganti pupuk organik.
+        </div>`,
+        prompt: "Simpulan dari hasil penelitian tersebut adalah ….",
+        options: {
+          A: "Industri pertanian tidak perlu dikembangkan di Indonesia.",
+          B: "Pertanian keluarga, menghasilkan pupuk organic.",
+          C: "Pertanian berbasis keluarga lebih cocok untuk Indonesia.",
+          D: "Industri pertanian penyebab emisi gas rumah kaca.",
+          E: "pertanian keluarga lebih efektif untuk mengurangi pemanasan global."
+        },
+        answer: "A"
+      },
+      {
+        id: 3,
+        lead: "Bacalah paragraf berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          (1) Banyak alumni-alumni sekolah kami yang berhasil sebagai pengusaha. (2) Mereka telah membuat para guru bangga. (3) Setiap ada peringatan ulang tahun sekolah, mereka hadir sebagai penyandang dana. (4) Tidak hanya itu, mereka juga peduli terhadap adik kelasnya. (5) Mereka memberikan beasiswa kepada siswa yang berprestasi.
+        </div>`,
+        prompt: "Kalimat tidak efektif dalam paragraf tersebut ditandai dengan nomor ….",
+        options: {
+          A: "(1)",
+          B: "(2)",
+          C: "(3)",
+          D: "(4)",
+          E: "(5)"
+        },
+        answer: "A"
+      },
+      {
+        id: 4,
+        lead: "",
+        passageHTML: "",
+        prompt: "Kalimat yang menyatakan hubungan perbandingan adalah ….",
+        options: {
+          A: "Rian adalah anak yang malas, sedangkan adiknya rajin.",
+          B: "Gadis yang berkerudung merah bukan kekasihnya, melainkan adiknya.",
+          C: "Ibu menyiram tanaman dan ayah membersihkn selokan.",
+          D: "Sebelum makan, cucilah tangan terlebih dahulu.",
+          E: "Adik diminta ibu untuk berbelenja ke pasar, tetapi adik menolak karena sedang asyik bermain."
+        },
+        answer: "A"
+      },
+      {
+        id: 5,
+        lead: "Cermati kalimat-kalimat topik berikut dengan saksama!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 space-y-1.5">
+          <p>(1) Tiap hari luas hutan kita berkurang ratusan hektare.</p>
+          <p>(2) Hutan-hutan gundul dan rusak.</p>
+          <p>(3) Hilangnya keaneka ragaman hayati dari hutan yang sangat berguna</p>
+          <p>(4) Menimbulkan banjir, longsor dan erosi serta krisis air bersih.</p>
+          <p>(5) Sungai-sungai debit airnya berkurang karena hutan disekitarnya musnah.</p>
+        </div>`,
+        prompt: "Kalimat-kalimat di atas jika diurutkan secara deduktif yang tepat adalah ….",
+        options: {
+          A: "(1),  (2),  (3),  (4),  dan (5)",
+          B: "(2),  (1),  (3),  (4),  dan (5)",
+          C: "(3),  (2),  (4),  (5),  dan (1)",
+          D: "(5),  (4),  (2),  (3),  dan (1)",
+          E: "(2),  (5),  (3),  (1),  dan (4)"
+        },
+        answer: "A"
+      },
+      {
+        id: 6,
+        lead: "Cermati penggalan latar belakang proposal berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Pendidikan di dalam lingkungan keluarga merupakan hal yang sangat penting sebelum siswa belajar di sekolah dan terjun di masyarakat. Orang tua sudah pasti memegang peranan penting bagi kesuksesan anaknya. Motivasi orang tua terhadap anak-anaknya turut menentukan prestasi belajar anak di sekolah.
+        </div>`,
+        prompt: "Tujuan proposal berdasarkan penggalan latar belakang proposal tersebut adalah untuk ….",
+        options: {
+          A: "pengetahuan peranan orang tua terhadap pendidikan di dalam keluarga.",
+          B: "mengetahui pengaruh motivasi siswa terhadap prestasi belajar di sekolah.",
+          C: "mengetahui peran orang tua dan guru terhadap prestasi belajar siswa.",
+          D: "mengetahui pengaruh  pendidikan di dalam keluarga terhadap prestasi belajar siiswa.",
+          E: "meningkatkan prestasi belajar siswa di sekolah dan di dalam lingkungan keluarga."
+        },
+        answer: "B"
+      },
+      {
+        id: 7,
+        lead: "Cermati judul proposal berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-100">
+          Judul proposal : Menyukseskan Jam Wajib Belajar
+        </div>`,
+        prompt: "Jenis kegiatan yang tidak sesuai dengan judul proposal tersebut adalah ….",
+        options: {
+          A: "Rapat warga untuk menentukan jam wajib belajar.",
+          B: "Mendata anak-anak yang statusnya masih wajib belajar.",
+          C: "Menyosialisasikan pelaksanaan jam wajib belajar.",
+          D: "Memberikan sanksi bagi pelajar melanggar aturan.",
+          E: "Mendorong orang tua untuk ikut belajar agar wawasannya bertambah."
+        },
+        answer: "E"
+      },
+      {
+        id: 8,
+        lead: "Bacalah kerangka proposal berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 space-y-2">
+          <p><span class="font-bold">Topik proposal :</span> Pemberdayaan potensi remaja penyuka robot.</p>
+          <p class="font-bold">Kerangka proposal :</p>
+          <ul class="list-none space-y-1 pl-2 font-mono text-xs sm:text-sm">
+            <li>(1) Sasaran kegiatan</li>
+            <li>(2) Tujuan Kegiatan</li>
+            <li>(3) Judul proposal</li>
+            <li>(4) Latar belakang</li>
+            <li>(5) Susunan panitia</li>
+            <li>(6) Penutup</li>
+          </ul>
+        </div>`,
+        prompt: "Urutan kerangka proposal kegiatan tersebut secara tepat adalah ….",
+        options: {
+          A: "(1), (4), (2), (3), (6), (5)",
+          B: "(2), (4), (1), (5), (3), (6)",
+          C: "(3), (2), (4), (1), (5), (6)",
+          D: "(3), (4), (2), (1), (5), (6)",
+          E: "(4), (2), (1), (5), (6), (3)"
+        },
+        answer: "D"
+      },
+      {
+        id: 9,
+        lead: "Bacalah paragraf berikut dengan saksama!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Bencana alam yang kerap melanda semakin menyadarkan masyarakat terhadap pentingnya upaya pengurangan resiko bencana. Korban jiwa dan kerugian materi dapat diminimalisir. Untuk itu, Forum Pengurangan resiko diluncurkan.
+        </div>`,
+        prompt: "Kata yang penulisannya tidak sesuai dengan EYD adalah ….",
+        options: {
+          A: "kerap,  materi",
+          B: "resik,  materi",
+          C: "resiko,  forum",
+          D: "diminimalisir,  forum",
+          E: "resiko,  diminimalisir"
+        },
+        answer: "E"
+      },
+      {
+        id: 10,
+        lead: "Bacalah kalimat berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          [ … ] anggaran proyek ini mengacu kebijakan kepala daerah tentang fasilitas publik.
+        </div>`,
+        prompt: "Kata yang tepat untuk mengisi rumpang yang tepat adalah ….",
+        options: {
+          A: "Menyusun",
+          B: "Susunan",
+          C: "Penyusunan",
+          D: "Penyusun",
+          E: "Disusun"
+        },
+        answer: "C"
+      },
+      {
+        id: 11,
+        lead: "Bacalah teks berikut dengan saksama!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Manchester United harus gigit jari. Pemain incaran setan merah, Wesley Sneijder, resmi menandatangani kontrak baru di Giuseppe Meazza selama dua tahun. Pemain Inter Milan asal Belanda itu sudah diincar Sir Alex Ferguson, terutama setelah penampilan gemilangnya yang membawa Inter juara Liga Champions dan membawa Belanda ke final Piala Dunia 2010.
+        </div>`,
+        prompt: "Makna ungkapan gigit jari pada teks di atas adalah ….",
+        options: {
+          A: "merasa kecewa",
+          B: "tidak punya rasa malu-malu",
+          C: "tidak punya pekerjaan yang lain",
+          D: "tidak punya pendirisan yang tetap",
+          E: "merasa senang"
+        },
+        answer: "A"
+      },
+      {
+        id: 12,
+        lead: "Bacalah teks di bawah ini dengan saksama!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Kemiri telah lama dikenal masyarakat sebagai tanaman rempah yang dimanfaatkan untuk bumbu dapur. Akemiri mengandung zat kimia, seperti gliserin dan asam linoleat serta protein dan vitamin B-1. Oleh karena itu, kemiri juga dikenal berkhasiat sebagai penguat dan penyubur rambut. Fakta yang belum diketahui, secara luas adalah bahwa kemiri dapat mengatasi berbagai penyakit, antara lain demam, diare, disentri, sariawan, sakit gigi, sembelit, dan bisul.
+        </div>`,
+        prompt: "Pernyataan yang sesuai dengan isi paragraf di atas adalah ….",
+        options: {
+          A: "Pengobatan tradisional sudah lama dikenal masyarakat.",
+          B: "Untung dan ruginya mempelajari kemiri.",
+          C: "Kemiri dimanfaatkan untuk bumbu dapur dan pengobatan.",
+          D: "Kita memasak menggunakan kemiri rasanya akan lebih enak.",
+          E: "Sejak dulu banyak masyarakat sudah tahu manfaat kemiri untuk pengobatan."
+        },
+        answer: "C"
+      },
+      {
+        id: 13,
+        lead: "Cermati dengan saksama teks berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Buah merah telah lama diyakini berkhasiat sebagai obat berbagai macam penyakit berat seperti diabetes, kanker, osteoporosis, dan asam urat. Awalnya, itu hanya cerita dari mulut ke mulut, ditambah dengan testimony sejumlah orang yang pernah merasakan manfaatnya.
+        </div>`,
+        prompt: "Kata tidak baku dalam teks tersebut adalah ….",
+        options: {
+          A: "berkhasiat",
+          B: "kanker",
+          C: "cerita",
+          D: "testimoni",
+          E: "osteoporosis"
+        },
+        answer: "B"
+      },
+      {
+        id: 14,
+        lead: "Bacalah dengan saksama teks berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Karena dorongan kuat untuk menyelidiki Bank Century, DPR akhirnya menyetujui penggunaan hak angket. Fraksi demokrat yang merupakan tulang punggung pendukung pemerintahpun telah menyatakan dukungan seratus persen.
+        </div>`,
+        prompt: "Kata berkonotasi negatif pada paragraf di atas adalah ….",
+        options: {
+          A: "dorongan kuat",
+          B: "skandal",
+          C: "hak angket",
+          D: "tulang punggung",
+          E: "menyatakan dukungan"
+        },
+        answer: "B"
+      },
+      {
+        id: 15,
+        lead: "Bacalah paragraf berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Revolusi di bidang teknologi informasi menghasilkan berbagai produk dan program baru di pasar dunia. Revolusi itu mengubah berbagai segi kehidupan masyarakat. Teknologi internet, CD ROM, dan teknologi televise interaksi yang mampu menerobos batas kehidupan pribadi sangat memengaruhi perkembangan pasar pariwisata.
+        </div>`,
+        prompt: "Gagasan pokok paragraf di atas adalah ….",
+        options: {
+          A: "Masalah dalam kehidupan pribadi.",
+          B: "Program baru di pasar dunia.",
+          C: "Masalah jaringan komunikasi.",
+          D: "Revolusi di bidang informatika.",
+          E: "Kemajuan masyarakat di bidang internet."
+        },
+        answer: "D"
+      },
+      {
+        id: 16,
+        lead: "Bacalah paragraf berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Jahe telah lama dikenal masyarakat sebagai tanaman rempah yang dimanfaatkan untuk bumbu dapur. Jahe mengandung zat kimia seperti gliserin, protein, dan vitamin. Jahe juga dikenal berkhasiat sebagai penghangat tubuh, masuk angin, pegal linu, rematik, batuk, pilek, dan melancarkan peredaran darah.
+        </div>`,
+        prompt: "Simpulan paragraf berikut adalah ….",
+        options: {
+          A: "Untung dan ruginya mempelajari jahe.",
+          B: "Memasak menggunakan jahe yang rasanya akan lebih enak.",
+          C: "Jahe dimanfaatkan untuk bumbu dapur dan pengobatan.",
+          D: "Pengobatan tradisional sudah lama dikenal masyarakat.",
+          E: "Jahe untuk mengobati penyakit."
+        },
+        answer: "C"
+      },
+      {
+        id: 17,
+        lead: "Bacalah kalimat berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Setelah pemegang hak pengelolaan hutan menebangi hutan hanya hanya untuk di ekspor, pemerintah harus segera melakukan reboisasi.
+        </div>`,
+        prompt: "Makna istilah reboisasi dalam kalimat tersebut adalah ….",
+        options: {
+          A: "Pelestarian hutan sebagai sebagai kawasan wisata.",
+          B: "Perlindungan hutan sebagai sumber daya alam.",
+          C: "Penanaman kembali tanaman di hutan.",
+          D: "Pembersihan tanaman sisa setelah penebangan.",
+          E: "Pemupukan tanaman baru setelah penanaman."
+        },
+        answer: "C"
+      },
+      {
+        id: 18,
+        lead: "Bacalah paragraf berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          (1) Pengeditan merupakan tahapan penting untuk menghasilkan karya visual yang berkualitas. (2) Tahapan ini harus dilakukan oleh praktisi yang ahli. (3) Jika tidak, akan menjadi iklan yang tidak efektif. (4) Akhirnya, produsen mengalami kesulitan mempromosikan produksinya. (5) Di sinilah peran aktif pemerintah sangat diharapkan.
+        </div>`,
+        prompt: "Kalimat penjelas yang sumbang pada paragraf tersebut ditandai dengan nomor ….",
+        options: {
+          A: "(1)",
+          B: "(2)",
+          C: "(3)",
+          D: "(4)",
+          E: "(5)"
+        },
+        answer: "E"
+      },
+      {
+        id: 19,
+        lead: "Bacalah paragraf berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Masih banyak kalangan yang membuat keputusan keuangan berdasarkan pertimbangan rasional. Rata-rata didorong oleh impuls atau sekadar emosional belaka. Ada juga keputusan keuangan yang tidak datang dari diri sendiri, tetapi karena dorongan lingkungan.
+        </div>`,
+        prompt: "Pernyataan yang sesuai dengan isi paragraf tersebut adalah ….",
+        options: {
+          A: "Pertimbangan rasional harus digunakan untuk lingkungan.",
+          B: "Keputusan keuangan sering disebabkan oleh banyak kalangan.",
+          C: "Keputusan keuangan harus diambil dengan berbagai pertimbangan.",
+          D: "Banyak kalangan yangntidak mengambil keputusan keuangan.",
+          E: "Keputusa lingkungan mendorong emosi pemilik uang."
+        },
+        answer: "C"
+      },
+      {
+        id: 20,
+        lead: "Bacalah teks riwayat hidup berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Presiden pertama Republik Indonesia, Soekarno, yang biasa dipanggil Bung Karno, lahir di Surabaya, Jawa Timur, 6 Juni 1901 dan meninggal di Jakarta 21 Juni 1970. Ayahnya bernama Raden Soekemi Sosrodihardjo dan ibunya Ida Ayu Nyoman Rai. Semasa hidupnya, beliau mempunyai beberapa istri dan anak. Dari istri yang bernama Fatmawati, beliau mempunyai 5 anak, Guntur, Megawati, Rachmawati, Sukmawati dan Guruh. Dari istri yang bernama Hartini, beliau mempunyai 2 anak, Taufan dan Bayu, sedangkan dari istri Ratna Sari Dewi, wanita keturunan Jepang yang bernama asli Naoko Nemoto, beliau mempunyai seorang anak bernama bernama Kartika.
+        </div>`,
+        prompt: "Pernyataan yang tidak sesuai dengan riwayat hidup tersebut adalah ….",
+        options: {
+          A: "Dari Fatmawati, Presiden Soekarno mempunyai dua anak putri dan tiga putra.",
+          B: "Salah satu istrinya bernama Hartini dan anaknya bernama Taufan dan Bayu.",
+          C: "Bung Karno lahir di Surabaya, 6 Juni 1901 dan meninggal di Jakarta, 21 Juni 1970.",
+          D: "Kartika adalah anak Bung Karno dari wanita keturunan Jepang yang bernama naoko Nemoto.",
+          E: "Dari tiga orang istrinya, Bung Karno mempunyai anak sebanyak delapan orang."
+        },
+        answer: "A"
+      },
+      {
+        id: 21,
+        lead: "Cermati matriks berikut!",
+        passageHTML: `<div class="space-y-2">
+          <div class="text-center font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+            Jumlah Korban Kecelakaan Selama Tahun 2012
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold">
+                <tr>
+                  <th class="px-3 py-2.5 border-b border-r border-slate-200 dark:border-slate-700">NO</th>
+                  <th class="px-3 py-2.5 border-b border-r border-slate-200 dark:border-slate-700">Jenis Keadaan</th>
+                  <th class="px-3 py-2.5 border-b border-r border-slate-200 dark:border-slate-700 text-center">Pesawat terbang</th>
+                  <th class="px-3 py-2.5 border-b border-r border-slate-200 dark:border-slate-700 text-center">Kapal laut</th>
+                  <th class="px-3 py-2.5 border-b border-r border-slate-200 dark:border-slate-700 text-center">Mobil</th>
+                  <th class="px-3 py-2.5 border-b border-slate-200 dark:border-slate-700 text-center">Motor</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900">
+                <tr>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700">1.</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 font-medium">Meninggal</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">23</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">78</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">78</td>
+                  <td class="px-3 py-2 text-center">159</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700">2.</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 font-medium">Luka berat</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">15</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">23</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">109</td>
+                  <td class="px-3 py-2 text-center">23</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700">3</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 font-medium">Luka ringan</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">9</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">5</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">211</td>
+                  <td class="px-3 py-2 text-center">30</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700">4</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 font-medium">Hilang</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">8</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">16</td>
+                  <td class="px-3 py-2 border-r border-slate-200 dark:border-slate-700 text-center">0</td>
+                  <td class="px-3 py-2 text-center">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`,
+        prompt: "Pernyataan yang sesuai dengan isi matriks di atas adalah ….",
+        options: {
+          A: "Jumlah korban meninggal akibat kecelakaan psawat terbang lebih banyak dibandingkan jumlah kurban yang mengalami lika.",
+          B: "Jumlah kurban yang hilang pada kecelakaan mobil dan motor lebih banyak dibandingkan korban kecelakaan pesawat terbang.",
+          C: "Jumlah kurban yang meninggal lebih dari 100 orang terjadi pada kecelakaan mobil dan motor.",
+          D: "Kecelakaan pesawat terbang lebih sering terjadi daripada kecelakaan mobil dan motor.",
+          E: "Semua kecelakaan kendaraan bermotor meninggal dunia, kecuali kecelakaan mobil dan motor."
+        },
+        answer: "C"
+      },
+      {
+        id: 22,
+        lead: "Cermati iklan lowongan pekerjaan berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 space-y-2">
+          <p class="font-semibold">Sebuah perusahaan finance membutuhkan supervisor dengan kwalifikasi sebagai berikut:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Laki-laki usia maxsimal 28 tahun.</li>
+            <li>Pendidikan minimal D3 tehnik dengan melampirkan ijazah legalisir.</li>
+            <li>IPK minimal 2, 75.</li>
+            <li>Berdedikasi tinggi dan dapat bekerja dengan tim.</li>
+          </ul>
+          <p class="text-xs sm:text-sm italic pt-1">Lamaran paling lambat tanggal 13 Maret 2013.</p>
+        </div>`,
+        prompt: "Kata baku dalam iklan tersebut adalah ...",
+        options: {
+          A: "Kwalifikasi, maksimal, legalisir, team",
+          B: "Maxsimal, legalisir, tim, kwalifikasi",
+          C: "Kualifikasi, maxsimal, tim, legalisir",
+          D: "Maksimal, team, legalisasi, kwalifikasi",
+          E: "Kualifikasi, maksimal, legalisasi, tim"
+        },
+        answer: "E"
+      },
+      {
+        id: 23,
+        lead: "Bacalah petunjuk cara membuat kue brownies ubi jalar berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li>Kukus ketela terlebih dahulu agar lunak sehingga mudah untuk diolah!</li>
+            <li>Panaskan coklat dan margarine!</li>
+            <li>Kocok kuning telur, gula, dan ovalet sampai mengental!</li>
+            <li>Masukkan ubi yang telah dikukus dengan susu secara selang-seling sambil dimikser!</li>
+            <li>Masukkan terigu, aduk rata kemudian masukkan campuran coklat!</li>
+          </ol>
+        </div>`,
+        prompt: "Pernyataan yang tidak sesuai dengan petunjuk di atas adalah ....",
+        options: {
+          A: "Sebelum diolah ketela dikukus supaya lunak.",
+          B: "Sebelum dicampur, coklat, dan margarine dipanaskan.",
+          C: "Ubi dan susu dimasukkan secara bergantian sambil dimikser.",
+          D: "Coklat, margarine, kuning telur, gula, dan ovalet dikocok hingga mengental.",
+          E: "Campuran coklat dimasukkan setelah terigu diaduk rata."
+        },
+        answer: "D"
+      },
+      {
+        id: 24,
+        lead: "Bacalah dengan cermat paragraf berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          (1) Banyak pengusaha lokal yang menganggap riset pasar adalah merupakan sebuah beban bukan sebagai bagian dari investasi. (2) Perusahaan di luar negeri selalu menyisihkan 10% daripada pendapatannya untuk riset. (3) Di Indonesia perusahaan terkemuka pun hanya menyisihkan 5% untuk riset. (4) Bahkan ada perusahaan yang sama sekali tidak melakukan riset. (5) Saat ini, hanya perusahaan multinasional yang menggunakan jasa lembaga riset pasar.
+        </div>`,
+        prompt: "Kalimat tidak efektif pada paragraf di atas ditandai dengan nomor ….",
+        options: {
+          A: "(1), (2)",
+          B: "(1), (3)",
+          C: "(2), (4)",
+          D: "(3), (4)",
+          E: "(4), (5)"
+        },
+        answer: "A"
+      },
+      {
+        id: 25,
+        lead: "Bacalah dengan cermat paragraf berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          (1) Buah tin kering menjadi kudapan favorit warga muslim di beberapa kawasan Eropa. (2) Buah tin kering ini memiliki khasiat yang sama seperti kurma yaitu sebagai sumber energi instan untuk mengganti energi yang terkuras setelah seharian berpuasa. (3) Apalagi di Swiss, Ramadan kerapkali jatuh pada akhir musim panas. (4) Pada musim itu periode siang lebih panjang daripada malam. (5) Muslim yang tinggal di Eropa mesti berpuasa 15 jam lebih sedangkan di Indonesia hanya 13 jam.
+        </div>`,
+        prompt: "Kalimat yang menyatakan hubungan perbandingan ditandai dengan nomor ….",
+        options: {
+          A: "(1), (2)",
+          B: "(2), (3)",
+          C: "(2), (4)",
+          D: "(3), (4)",
+          E: "(4), (5)"
+        },
+        answer: "E"
+      },
+      {
+        id: 26,
+        lead: "Bacalah dengan cermat penggalan subbab pendahuluan laporan ilmiah berikut ini!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Masalah yang akan dibahas dalam laporan ilmiah ini adalah “Kandungan apa sajakah yang terdapat dalam styrofoam sehingga tidak aman bagi kesehatan jika digunakan sebagai tempat makanan?”
+        </div>`,
+        prompt: "Penggalan subbab pendahuluan laporan ilmiah tersebut bernama ….",
+        options: {
+          A: "Latar Belakang",
+          B: "Rumusan Masalah",
+          C: "Tujuan Laporan",
+          D: "Manfaat  Laporan",
+          E: "Sistematika Penulisan Laporan"
+        },
+        answer: "B"
+      },
+      {
+        id: 27,
+        lead: "Bacalah dengan cermat paragraf berikut!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Globalisasi dan tuntutan hidup telah mengubah cara pandang masyarakat terhadap berbagai aspek kehidupan. Terhadap pendidikan anak, masyarakat lebih suka berpikir praktis. Idealisme meraih pendidikan tinggi tidak lagi diutamakan. Masyarakat lebih mementingkan masa depan anak dalam kaitannya dengan keterampilan masuk dunia kerja.
+        </div>`,
+        prompt: "Gagasan pokok paragraf tersebut adalah ....",
+        options: {
+          A: "Perubahan cara pandang masyarakat akibat globalisasi dan tuntutan hidup.",
+          B: "Aspek kehidupan dalam globalisasi dan tuntutan hidup.",
+          C: "Kesukaan masyarakat berpikir kritis.",
+          D: "Masa depan anak-anak dalam memasuki dunia kerja.",
+          E: "Masyarakat dam keterampilan dalam memasuki dunia kerja."
+        },
+        answer: "A"
+      },
+      {
+        id: 28,
+        lead: "Cermati penggalan paragraf di bawah ini!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Provinsi Sumatera Utara memiliki ikon wisata yang sangat lekat, yaitu Danau Toba yang keelokannya kondang di mana-mana. Apalagi di tanah air, sudah sejak lama tempat ini menjadi bahan pembicaraan banyak orang. Boleh jadi, tidak ada yang idak mengenal Danau Toba walau belum pernah berkunjung dan melihat secara dekat danau dengan luas sekitar 1.707 kilometer persegi ini. Menurut sejarahnya, danau ini disebut-sebut berasal dari kawah gunung api yang sangat besar dan kemudian meletus ratusan ribu tahun lalu ......
+        </div>`,
+        prompt: "Kalimat penjelas yang tepat untuk melengkapi bagian yang rumpang dalam paragraf tersebut adalah ....",
+        options: {
+          A: "Letusan ini menimbulkan awan panas yang membahayakan penduduk sekitar.",
+          B: "Abu vulkanik letusan gunung ini sudah tidak ada karena ditelan waktu.",
+          C: "Rumah-rumah di sekitar Danau Toba disewakan oleh pemiliknya dengan harga bersaing.",
+          D: "Letusan inilah yang kemudian membentuk Danau Toba yang kita kenal sekarang.",
+          E: "Sisa-sisa letusan gunung berapi di Indonesia masih banyak bisa kita jumpai."
+        },
+        answer: "D"
+      },
+      {
+        id: 29,
+        lead: "Cermatilah paragraf berikut ini!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          Pasar uang dan bursa dunia kembali terusik, tidak terkecuali juga di negara Asia yang masih dilanda krisis. Perkembangan ini tentu saja merisaukan di tengah berbagai upaya negara-negara Asia untuk keluar dari krisis ekonomi dan keuangan yang sudah berlangsung lebih dari satu tahun ini.
+        </div>`,
+        prompt: "Pernyataan yang sesuai dengan isi paragraf tersebut adalah ....",
+        options: {
+          A: "Pasar uang dan bursa adalah segalanya bagi manusia.",
+          B: "Krisis ekonomi negara Asia memengaruhi negara lain.",
+          C: "Krisis ekonomi dan keuangan yang sudah berlangsung satu tahun.",
+          D: "Pengaruh pasar uang dan bursa dunia terhadap negara Asia.",
+          E: "Krisis uang dan berkembangnya ekonomi masyarakat telah melanda dunia."
+        },
+        answer: "B"
+      },
+      {
+        id: 30,
+        lead: "Bacalah paragraf berikut dengan cermat!",
+        passageHTML: `<div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500 font-serif text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+          (1) Pemburu ular yang semula merasa tidak bisa digigit ular berbisa itu akhirnya harus mengakhiri kesombongannya. (2) Ketika senja tiba ia sudah mendaki dan menuruni bukit. (3) Tentu lengkap dengan peralatannya. (4) Dari lampu sorot sampai makanan ala kadarnya. (5) Nun jauh di sana anak istri menunggu dengan sabar dan tabah.
+        </div>`,
+        prompt: "Kalimat yang menggunakan kata berantonim ditandai dengan nomor ....",
+        options: {
+          A: "(1)",
+          B: "(2)",
+          C: "(3)",
+          D: "(4)",
+          E: "(5)"
+        },
+        answer: "B"
+      }
+    ];
+
+    /**
+     * Application State
+     */
+    let activeQuestions = [];      // Array of prepared question objects for the current session
+    let currentIndex = 0;          // Current question index (0-based)
+    let userAnswers = {};          // Map: questionIndex -> selected letter ('A'..'E')
+    let flaggedQuestions = {};     // Map: questionIndex -> boolean
+    let quizMode = 'practice';     // 'practice' | 'exam'
+    let shuffleQuestions = false;
+    let shuffleOptions = false;
+    let lastWrongOriginalIds = []; // Tracks original question IDs missed in last attempt
+    let currentReviewFilter = 'all';
+
+    /**
+     * Utility: Fisher-Yates Array Shuffle
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Dark Mode Toggle
+     */
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    /**
+     * Update visual styling of Mode selection cards on Start Screen
+     */
+    function updateModeCards() {
+      const selectedMode = document.querySelector('input[name="quizMode"]:checked').value;
+      const practiceLabel = document.getElementById('modePracticeLabel');
+      const examLabel = document.getElementById('modeExamLabel');
+
+      if (selectedMode === 'practice') {
+        practiceLabel.className = "relative flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30";
+        examLabel.className = "relative flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600";
+      } else {
+        examLabel.className = "relative flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30";
+        practiceLabel.className = "relative flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600";
+      }
+    }
+
+    /**
+     * Prepare and Start Quiz Session
+     * @param {'all' | 'wrong'} scope
+     */
+    function startQuiz(scope = 'all') {
+      // Read settings if starting from home screen
+      const modeInput = document.querySelector('input[name="quizMode"]:checked');
+      if (modeInput) quizMode = modeInput.value;
+
+      const shuffleQInput = document.getElementById('shuffleQuestionsToggle');
+      const shuffleOInput = document.getElementById('shuffleOptionsToggle');
+      if (shuffleQInput) shuffleQuestions = shuffleQInput.checked;
+      if (shuffleOInput) shuffleOptions = shuffleOInput.checked;
+
+      // Filter questions based on scope
+      let basePool = ORIGINAL_QUESTIONS;
+      if (scope === 'wrong' && lastWrongOriginalIds.length > 0) {
+        basePool = ORIGINAL_QUESTIONS.filter(q => lastWrongOriginalIds.includes(q.id));
+      }
+
+      // Optionally shuffle questions
+      const orderedPool = shuffleQuestions ? shuffleArray(basePool) : [...basePool];
+
+      // Build session questions (with optional option shuffling)
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      activeQuestions = orderedPool.map(q => {
+        const entries = letters.map(letter => ({
+          originalLetter: letter,
+          text: q.options[letter]
+        }));
+
+        const finalEntries = shuffleOptions ? shuffleArray(entries) : entries;
+        const mappedOptions = {};
+        let mappedCorrectLetter = q.answer;
+
+        finalEntries.forEach((item, idx) => {
+          const displayLetter = letters[idx];
+          mappedOptions[displayLetter] = item.text;
+          if (item.originalLetter === q.answer) {
+            mappedCorrectLetter = displayLetter;
+          }
+        });
+
+        return {
+          ...q,
+          displayOptions: mappedOptions,
+          correctAnswer: mappedCorrectLetter,
+          originalCorrectLetter: q.answer
+        };
+      });
+
+      // Reset session state
+      currentIndex = 0;
+      userAnswers = {};
+      flaggedQuestions = {};
+
+      // Switch UI Views
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      const resetBtn = document.getElementById('headerResetBtn');
+      resetBtn.classList.remove('hidden');
+      resetBtn.classList.add('inline-flex');
+
+      // Update badges
+      document.getElementById('modeBadge').textContent =
+        quizMode === 'practice' ? 'Mode Latihan Langsung' : 'Mode Ujian Simulasi';
+      document.getElementById('headerSubtitle').textContent =
+        scope === 'wrong'
+          ? `Mengulang ${activeQuestions.length} Soal yang Salah`
+          : `${activeQuestions.length} Soal Pilihan Ganda`;
+
+      document.getElementById('totalNumText').textContent = activeQuestions.length;
+      document.getElementById('totalAnsweredTarget').textContent = activeQuestions.length;
+
+      renderNavigator();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Render the current question and its choices
+     */
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const selected = userAnswers[currentIndex] || null;
+      const isFlagged = !!flaggedQuestions[currentIndex];
+
+      // Update Progress Header
+      document.getElementById('currentNumText').textContent = currentIndex + 1;
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById('answeredCountText').textContent = answeredCount;
+
+      const pct = ((currentIndex + 1) / total) * 100;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      // Question Badge & Original Number Hint
+      document.getElementById('questionBadge').textContent = `Pertanyaan #${currentIndex + 1}`;
+      const origHint = document.getElementById('originalNumberHint');
+      if (shuffleQuestions || activeQuestions.length < ORIGINAL_QUESTIONS.length) {
+        origHint.textContent = `(Soal Asli No. ${q.id})`;
+        origHint.classList.remove('hidden');
+      } else {
+        origHint.classList.add('hidden');
+      }
+
+      // Flag button state
+      const flagBtn = document.getElementById('flagBtn');
+      const flagBtnText = document.getElementById('flagBtnText');
+      if (isFlagged) {
+        flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-400 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 transition";
+        flagBtnText.textContent = "Ditandai Ragu";
+      } else {
+        flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition";
+        flagBtnText.textContent = "Ragu-ragu";
+      }
+
+      // Lead text
+      const leadEl = document.getElementById('questionLead');
+      if (q.lead) {
+        leadEl.textContent = q.lead;
+        leadEl.classList.remove('hidden');
+      } else {
+        leadEl.classList.add('hidden');
+      }
+
+      // Passage / Table
+      const passageEl = document.getElementById('questionPassageContainer');
+      if (q.passageHTML) {
+        passageEl.innerHTML = q.passageHTML;
+        passageEl.classList.remove('hidden');
+      } else {
+        passageEl.innerHTML = "";
+        passageEl.classList.add('hidden');
+      }
+
+      // Prompt
+      document.getElementById('questionPrompt').textContent = q.prompt;
+
+      // Options A-E
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = "";
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      letters.forEach(letter => {
+        const optionText = q.displayOptions[letter];
+        const isSelected = selected === letter;
+        const isCorrect = q.correctAnswer === letter;
+
+        let cardStyle = "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-600 hover:bg-slate-50 dark:hover:bg-slate-800/70";
+        let badgeStyle = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+        let statusIcon = "";
+
+        if (quizMode === 'practice' && selected !== null) {
+          // Reveal immediate correctness in Practice Mode
+          if (isCorrect) {
+            cardStyle = "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100";
+            badgeStyle = "bg-emerald-600 text-white";
+            statusIcon = `<span class="ml-auto text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">✓ Kunci Jawaban</span>`;
+          } else if (isSelected && !isCorrect) {
+            cardStyle = "border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100";
+            badgeStyle = "bg-rose-600 text-white";
+            statusIcon = `<span class="ml-auto text-xs font-bold text-rose-700 dark:text-rose-400 shrink-0">✕ Jawaban Anda</span>`;
+          } else {
+            cardStyle = "border-slate-200 dark:border-slate-800 opacity-60";
+          }
+        } else if (isSelected) {
+          // Exam Mode selected state
+          cardStyle = "border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 ring-1 ring-indigo-600";
+          badgeStyle = "bg-indigo-600 text-white";
+        }
+
+        const btn = document.createElement('button');
+        btn.type = "button";
+        btn.onclick = () => selectOption(letter);
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3.5 cursor-pointer ${cardStyle}`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 transition ${badgeStyle}">
+            ${letter}
+          </span>
+          <span class="text-sm sm:text-base leading-relaxed pt-0.5 flex-1">${optionText}</span>
+          ${statusIcon}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Practice Mode Immediate Feedback Box
+      const feedbackEl = document.getElementById('practiceFeedback');
+      if (quizMode === 'practice' && selected !== null) {
+        const isUserRight = selected === q.correctAnswer;
+        feedbackEl.classList.remove('hidden');
+        if (isUserRight) {
+          feedbackEl.className = "mt-5 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm flex items-start gap-3";
+          feedbackEl.innerHTML = `
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</span>
+            <div>
+              <div class="font-bold">Jawaban Anda Benar!</div>
+              <p class="text-xs sm:text-sm mt-0.5 opacity-90">Kunci jawaban yang tepat adalah <strong>${q.correctAnswer}. ${q.displayOptions[q.correctAnswer]}</strong></p>
+            </div>
+          `;
+        } else {
+          feedbackEl.className = "mt-5 p-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 text-sm flex items-start gap-3";
+          feedbackEl.innerHTML = `
+            <span class="w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">!</span>
+            <div>
+              <div class="font-bold">Jawaban Kurang Tepat</div>
+              <p class="text-xs sm:text-sm mt-0.5 opacity-90">Anda memilih <strong>${selected}</strong>. Kunci jawaban yang benar adalah <strong>${q.correctAnswer}. ${q.displayOptions[q.correctAnswer]}</strong></p>
+            </div>
+          `;
+        }
+      } else {
+        feedbackEl.classList.add('hidden');
+      }
+
+      // Navigation Buttons State
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      const finishBtn = document.getElementById('finishBtn');
+
+      if (currentIndex === total - 1) {
+        nextBtn.classList.add('hidden');
+        finishBtn.classList.remove('hidden');
+        finishBtn.classList.add('inline-flex');
+      } else {
+        nextBtn.classList.remove('hidden');
+        finishBtn.classList.add('hidden');
+        finishBtn.classList.remove('inline-flex');
+      }
+
+      updateNavigatorHighlight();
+    }
+
+    /**
+     * Handle selecting an answer option
+     */
+    function selectOption(letter) {
+      // In practice mode, lock answer once chosen so user sees immediate key feedback
+      if (quizMode === 'practice' && userAnswers[currentIndex] !== undefined) {
+        return;
+      }
+      userAnswers[currentIndex] = letter;
+      renderQuestion();
+    }
+
+    /**
+     * Toggle "Ragu-ragu" flag on current question
+     */
+    function toggleFlag() {
+      flaggedQuestions[currentIndex] = !flaggedQuestions[currentIndex];
+      renderQuestion();
+    }
+
+    /**
+     * Navigation Helpers
+     */
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    /**
+     * Render Question Number Grid in Sidebar
+     */
+    function renderNavigator() {
+      const grid = document.getElementById('navigatorGrid');
+      grid.innerHTML = "";
+
+      activeQuestions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = "button";
+        btn.id = `nav-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        btn.className = "h-10 rounded-xl text-xs font-bold border transition flex items-center justify-center";
+        grid.appendChild(btn);
+      });
+
+      updateNavigatorHighlight();
+    }
+
+    /**
+     * Update Colors of Navigator Buttons
+     */
+    function updateNavigatorHighlight() {
+      activeQuestions.forEach((q, idx) => {
+        const btn = document.getElementById(`nav-btn-${idx}`);
+        if (!btn) return;
+
+        const isCurrent = idx === currentIndex;
+        const ans = userAnswers[idx];
+        const isFlagged = !!flaggedQuestions[idx];
+
+        let style = "bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+
+        if (ans !== undefined) {
+          if (quizMode === 'practice') {
+            if (ans === q.correctAnswer) {
+              style = "bg-emerald-500 border-emerald-600 text-white";
+            } else {
+              style = "bg-rose-500 border-rose-600 text-white";
+            }
+          } else {
+            style = "bg-indigo-600 border-indigo-600 text-white";
+          }
+        } else if (isFlagged) {
+          style = "bg-amber-400 border-amber-500 text-slate-900";
+        }
+
+        if (isCurrent) {
+          style += " ring-2 ring-offset-2 ring-indigo-600 dark:ring-offset-slate-900";
+        }
+
+        btn.className = `h-10 rounded-xl text-xs font-bold border transition flex items-center justify-center ${style}`;
+      });
+    }
+
+    /**
+     * Custom Modal System (Non-blocking replacement for confirm)
+     */
+    let pendingModalAction = null;
+
+    function openModal(title, message, confirmLabel, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.textContent = confirmLabel;
+      pendingModalAction = onConfirm;
+
+      const modal = document.getElementById('customModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingModalAction = null;
+    }
+
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      if (typeof pendingModalAction === 'function') {
+        pendingModalAction();
+      }
+      closeModal();
+    });
+
+    /**
+     * Prompt confirmation if restarting mid-quiz
+     */
+    function confirmRestartQuiz() {
+      openModal(
+        "Ulangi Kuis dari Awal?",
+        "Progres jawaban Anda pada sesi ini akan direset dan kuis dimulai kembali dari soal pertama.",
+        "Ya, Ulangi Kuis",
+        () => startQuiz('all')
+      );
+    }
+
+    /**
+     * Check unanswered questions before finishing
+     */
+    function attemptFinishQuiz() {
+      const total = activeQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const unanswered = total - answeredCount;
+
+      if (unanswered > 0) {
+        openModal(
+          "Masih Ada Soal Belum Dijawab",
+          `Anda masih memiliki ${unanswered} soal yang belum dijawab dari total ${total} soal. Tetap selesaikan dan hitung nilai sekarang?`,
+          "Selesai & Lihat Skor",
+          () => finishQuiz()
+        );
+      } else {
+        finishQuiz();
+      }
+    }
+
+    /**
+     * Calculate Results and Render Results Screen
+     */
+    function finishQuiz() {
+      const total = activeQuestions.length;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+      lastWrongOriginalIds = [];
+
+      activeQuestions.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans === undefined) {
+          unansweredCount++;
+          lastWrongOriginalIds.push(q.id);
+        } else if (ans === q.correctAnswer) {
+          correctCount++;
+        } else {
+          wrongCount++;
+          lastWrongOriginalIds.push(q.id);
+        }
+      });
+
+      const score = Math.round((correctCount / total) * 100);
+
+      // Update Summary Stats
+      document.getElementById('finalScoreText').textContent = score;
+      document.getElementById('statCorrect').textContent = correctCount;
+      document.getElementById('statWrong').textContent = wrongCount;
+      document.getElementById('statUnanswered').textContent = unansweredCount;
+
+      // Dynamic Headline based on score
+      const headline = document.getElementById('resultHeadline');
+      if (score === 100) {
+        headline.textContent = "Sempurna! Semua Jawaban Benar 🎉";
+      } else if (score >= 80) {
+        headline.textContent = "Luar Biasa! Hasil Sangat Memuaskan";
+      } else if (score >= 60) {
+        headline.textContent = "Cukup Baik! Terus Berlatih";
+      } else {
+        headline.textContent = "Tetap Semangat! Mari Ulangi Latihannya";
+      }
+
+      // Show/Hide "Latih Ulang Soal Salah" button
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      const missedTotal = wrongCount + unansweredCount;
+      if (missedTotal > 0) {
+        retryWrongBtn.classList.remove('hidden');
+        retryWrongBtn.classList.add('inline-flex');
+        document.getElementById('retryWrongBtnText').textContent = `Latih Ulang Soal Salah (${missedTotal})`;
+      } else {
+        retryWrongBtn.classList.add('hidden');
+        retryWrongBtn.classList.remove('inline-flex');
+      }
+
+      // Switch screens
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+      document.getElementById('headerResetBtn').classList.add('hidden');
+      document.getElementById('headerResetBtn').classList.remove('inline-flex');
+
+      currentReviewFilter = 'all';
+      filterReview('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Filter & Render Detailed Review Items
+     */
+    function filterReview(filterType) {
+      currentReviewFilter = filterType;
+
+      // Update tab button styles
+      const tabs = {
+        all: document.getElementById('filterAllBtn'),
+        wrong: document.getElementById('filterWrongBtn'),
+        correct: document.getElementById('filterCorrectBtn')
+      };
+
+      Object.entries(tabs).forEach(([key, btn]) => {
+        if (key === filterType) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+        }
+      });
+
+      const container = document.getElementById('reviewListContainer');
+      container.innerHTML = "";
+
+      let shownCount = 0;
+
+      activeQuestions.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.correctAnswer;
+
+        if (filterType === 'wrong' && isCorrect) return;
+        if (filterType === 'correct' && !isCorrect) return;
+
+        shownCount++;
+
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">✓ Benar</span>`
+          : userAns === undefined
+          ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">• Tidak Dijawab</span>`
+          : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">✕ Salah</span>`;
+
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        const optionsMarkup = letters.map(letter => {
+          const text = q.displayOptions[letter];
+          const isThisCorrect = letter === q.correctAnswer;
+          const isThisUser = letter === userAns;
+
+          let rowClass = "border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400";
+          let tag = "";
+
+          if (isThisCorrect) {
+            rowClass = "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-100 font-semibold";
+            tag = `<span class="ml-auto text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">Kunci Jawaban (${q.originalCorrectLetter})</span>`;
+          } else if (isThisUser) {
+            rowClass = "border-rose-500 bg-rose-50/70 dark:bg-rose-950/30 text-rose-950 dark:text-rose-100";
+            tag = `<span class="ml-auto text-xs font-bold text-rose-700 dark:text-rose-400 shrink-0">Pilihan Anda</span>`;
+          }
+
+          return `
+            <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-start gap-3 ${rowClass}">
+              <span class="font-bold shrink-0">${letter}.</span>
+              <span class="flex-1">${text}</span>
+              ${tag}
+            </div>
+          `;
+        }).join("");
+
+        const card = document.createElement('div');
+        card.className = "p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/60 space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                No. ${idx + 1} (Soal Asli #${q.id})
+              </span>
+              ${statusBadge}
+            </div>
+          </div>
+          ${q.lead ? `<p class="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400">${q.lead}</p>` : ''}
+          ${q.passageHTML ? `<div class="text-xs sm:text-sm">${q.passageHTML}</div>` : ''}
+          <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${q.prompt}</p>
+          <div class="space-y-2 pt-1">${optionsMarkup}</div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-sm text-slate-500 dark:text-slate-400">
+            Tidak ada soal dalam kategori filter ini.
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * Return to Initial Settings Screen
+     */
+    function backToHome() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+      document.getElementById('headerResetBtn').classList.add('hidden');
+      document.getElementById('headerResetBtn').classList.remove('inline-flex');
+      document.getElementById('headerSubtitle').textContent = "30 Soal Latihan & Evaluasi Interaktif";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Keyboard Shortcuts for Desktop Accessibility (A-E & Left/Right Arrows)
+     */
+    document.addEventListener('keydown', (e) => {
+      const quizVisible = !document.getElementById('quizScreen').classList.contains('hidden');
+      const modalVisible = !document.getElementById('customModal').classList.contains('hidden');
+      if (!quizVisible || modalVisible) return;
+
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D', 'E'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'ArrowRight') {
+        nextQuestion();
+      } else if (e.key === 'ArrowLeft') {
+        prevQuestion();
+      }
+    });
+  </script>
+</body>
+</html>

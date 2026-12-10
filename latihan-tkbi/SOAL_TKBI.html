@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif Latihan Soal TKBI</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Lora (untuk kenyamanan membaca teks panjang) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- ==================== HEADER UTAMA ==================== -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+                    TK
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Latihan Soal TKBI</h1>
+                    <p class="text-xs text-slate-500 truncate hidden sm:block">Tes Kemahiran Berbahasa Indonesia • 50 Butir Soal</p>
+                </div>
+            </div>
+
+            <!-- Kontrol Header Saat Kuis Aktif -->
+            <div id="quizHeaderControls" class="hidden items-center gap-2 sm:gap-3">
+                <!-- Timer Badge -->
+                <div id="timerDisplay" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200">
+                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span id="timerText">00:00</span>
+                </div>
+
+                <!-- Progres Terjawab -->
+                <div class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 font-semibold text-xs sm:text-sm border border-indigo-100">
+                    <span id="answeredCountBadge">0</span>/<span id="totalQuestionsBadge">50</span>
+                </div>
+
+                <!-- Tombol Navigasi Soal (Mobile) -->
+                <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" aria-label="Daftar Nomor Soal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+
+                <!-- Tombol Selesai -->
+                <button type="button" onclick="promptFinishQuiz()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+                    Selesai
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar Tipis di Bawah Header -->
+        <div id="topProgressBarContainer" class="hidden w-full h-1 bg-slate-100">
+            <div id="topProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- 1. LAYAR MULAI (BERANDA KUIS) -->
+        <section id="startScreen" class="max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-br from-indigo-700 via-indigo-800 to-slate-900 p-6 sm:p-10 text-white">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold tracking-wide uppercase mb-4">
+                        Kuis Interaktif & Evaluasi Mandiri
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+                        Latihan Soal Tes Kemahiran Berbahasa Indonesia (TKBI)
+                    </h2>
+                    <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Uji pemahaman kaidah bahasa Indonesia dan kemahiran membaca Anda melalui 50 butir soal pilihan ganda lengkap dengan teks bacaan dan kunci jawaban resmi. Dapat diulang kapan saja.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-8">
+                    <!-- Ringkasan Struktur Soal -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Bagian I (No. 1–25)</div>
+                            <div class="text-lg font-bold text-slate-900">Pemahaman Kaidah</div>
+                            <p class="text-xs text-slate-600 mt-1">Ejaan, tanda baca, kata baku, konjungsi, & kalimat efektif.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Bagian II (No. 26–50)</div>
+                            <div class="text-lg font-bold text-slate-900">Kemahiran Membaca</div>
+                            <p class="text-xs text-slate-600 mt-1">4 teks bacaan (Kelimutu, Cat Rumah, Kewarganegaraan, Antibiotik).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                            <div class="text-xs font-semibold text-indigo-600 uppercase tracking-wider mb-1">Standar Kelulusan</div>
+                            <div class="text-lg font-bold text-indigo-950">Kategori Madya (≥ 60)</div>
+                            <p class="text-xs text-indigo-800/80 mt-1">Minimal 30 jawaban benar dari 50 butir soal.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Mode Kuis -->
+                    <div class="space-y-4">
+                        <h3 class="text-base font-bold text-slate-900">Pengaturan Pengerjaan</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Pilihan Mode -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-slate-700">Mode Kuis</label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button type="button" id="btnModeExam" onclick="selectMode('exam')" class="p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 text-left transition">
+                                        <div class="font-bold text-sm text-indigo-950">Simulasi Ujian</div>
+                                        <div class="text-xs text-slate-600 mt-0.5">Skor & kunci tampil di akhir</div>
+                                    </button>
+                                    <button type="button" id="btnModePractice" onclick="selectMode('practice')" class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition">
+                                        <div class="font-bold text-sm text-slate-900">Mode Latihan</div>
+                                        <div class="text-xs text-slate-600 mt-0.5">Langsung cek kunci tiap soal</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Pilihan Waktu -->
+                            <div class="space-y-2">
+                                <label for="timerSelect" class="block text-sm font-semibold text-slate-700">Batas Waktu</label>
+                                <select id="timerSelect" class="w-full p-3.5 rounded-2xl border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="0">Tanpa Batas Waktu (Santai)</option>
+                                    <option value="3600">60 Menit (Standar UTS)</option>
+                                    <option value="5400">90 Menit</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Opsi Tambahan -->
+                        <div class="pt-1 flex flex-wrap items-center gap-6">
+                            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                                <input type="checkbox" id="shuffleQuestionsCheck" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300">
+                                <span class="text-sm text-slate-700 font-medium">Acak urutan soal (tetap dikelompokkan per bagian/bacaan)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Mulai -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                        <button type="button" onclick="startQuiz('all')" class="w-full sm:w-auto flex-1 py-4 px-8 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+                            <span>Mulai Kuis Sekarang (50 Soal)</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </button>
+                        <button type="button" onclick="toggleRubricModal(true)" class="w-full sm:w-auto py-4 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                            Kriteria Penilaian & Info UAS
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LAYAR PENGERJAAN KUIS -->
+        <section id="quizScreen" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Area Utama Soal & Bacaan (9 kolom di desktop) -->
+                <div class="lg:col-span-9 space-y-5">
+
+                    <!-- Banner Info Bagian -->
+                    <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                        <div class="flex items-center gap-2">
+                            <span id="sectionBadge" class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold uppercase tracking-wide">
+                                SOAL PEMAHAMAN KAIDAH
+                            </span>
+                            <span id="passageTitleBadge" class="hidden px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold">
+                                Bacaan 1
+                            </span>
+                        </div>
+                        <div class="text-xs font-medium text-slate-500">
+                            Mode: <span id="activeModeLabel" class="font-semibold text-slate-700">Simulasi Ujian</span>
+                        </div>
+                    </div>
+
+                    <!-- Container Bacaan + Soal (Split pada layar besar jika ada bacaan) -->
+                    <div id="questionWorkspace" class="grid grid-cols-1 gap-5">
+
+                        <!-- Kartu Bacaan (Muncul hanya pada Soal No. 26 - 50) -->
+                        <div id="passageCard" class="hidden bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                            <div class="bg-slate-100/90 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                    </svg>
+                                    <h3 id="passageHeading" class="font-bold text-sm text-slate-900">Bacaan 1</h3>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="adjustPassageFont(-1)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50" title="Perkecil Teks">A-</button>
+                                    <button type="button" onclick="adjustPassageFont(1)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50" title="Perbesar Teks">A+</button>
+                                    <button type="button" id="togglePassageBtn" onclick="togglePassageCollapse()" class="xl:hidden px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100">
+                                        Sembunyikan
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="passageBody" class="p-5 sm:p-6 max-h-[340px] xl:max-h-[560px] overflow-y-auto space-y-4 font-serif text-slate-800 text-[15px] leading-relaxed">
+                                <!-- Konten paragraf bacaan dirender via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Kartu Soal -->
+                        <div id="questionCard" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <!-- Header Nomor Soal & Tombol Ragu-ragu -->
+                                <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                                    <div class="flex items-center gap-2.5">
+                                        <span id="questionNumberPill" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-sm">
+                                            Soal 1 / 50
+                                        </span>
+                                        <span id="originalNumberNote" class="text-xs text-slate-400 hidden"></span>
+                                    </div>
+                                    <button type="button" id="flagButton" onclick="toggleFlagCurrent()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-800 text-xs font-semibold transition">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+                                        </svg>
+                                        <span id="flagButtonText">Tandai Ragu-ragu</span>
+                                    </button>
+                                </div>
+
+                                <!-- Teks Pertanyaan -->
+                                <div id="questionTextContainer" class="text-slate-900 text-base sm:text-lg font-medium leading-relaxed space-y-3 mb-6">
+                                    <!-- Konten pertanyaan dirender via JS -->
+                                </div>
+
+                                <!-- Pilihan Jawaban (A, B, C, D) -->
+                                <div id="optionsContainer" class="space-y-3">
+                                    <!-- Tombol opsi dirender via JS -->
+                                </div>
+
+                                <!-- Kotak Umpan Balik Instan (Khusus Mode Latihan) -->
+                                <div id="instantFeedbackBox" class="hidden mt-6 p-4 rounded-2xl border">
+                                    <div class="flex items-center gap-2 font-bold text-sm" id="instantFeedbackTitle"></div>
+                                    <p class="text-xs sm:text-sm mt-1" id="instantFeedbackDetail"></p>
+                                </div>
+                            </div>
+
+                            <!-- Navigasi Bawah Soal -->
+                            <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+                                <button type="button" id="prevBtn" onclick="navigateQuestion(-1)" class="px-4 sm:px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                                    </svg>
+                                    <span>Sebelumnya</span>
+                                </button>
+
+                                <button type="button" id="nextBtn" onclick="navigateQuestion(1)" class="px-5 sm:px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition">
+                                    <span id="nextBtnText">Selanjutnya</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Sidebar Navigasi Nomor Soal (Desktop - 3 kolom) -->
+                <aside class="hidden lg:block lg:col-span-3 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sticky top-24">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-sm text-slate-900">Navigasi Nomor Soal</h3>
+                        <span class="text-xs text-slate-500" id="sidebarAnsweredSummary">0/50</span>
+                    </div>
+
+                    <!-- Legenda Warna -->
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600 mb-4 pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Dijawab
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Belum
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded ring-2 ring-slate-900 bg-white inline-block"></span> Aktif
+                        </div>
+                    </div>
+
+                    <!-- Grid Nomor -->
+                    <div id="desktopNavGrid" class="grid grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+                        <!-- Tombol nomor dirender via JS -->
+                    </div>
+
+                    <button type="button" onclick="promptFinishQuiz()" class="mt-5 w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                        Selesai & Lihat Nilai
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR HASIL & PEMBAHASAN -->
+        <section id="resultScreen" class="hidden max-w-5xl mx-auto space-y-6">
+
+            <!-- Kartu Utama Skor & Predikat -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div id="resultBanner" class="p-6 sm:p-10 text-white bg-gradient-to-br from-indigo-700 to-slate-900">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="space-y-2">
+                            <div id="passStatusBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/20 text-white">
+                                STATUS KELULUSAN
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold" id="resultCategoryTitle">Kategori: Madya</h2>
+                            <p class="text-sm sm:text-base text-white/90 max-w-xl" id="resultRecommendationText">
+                                Keterangan kelulusan dan rekomendasi UAS TKBI.
+                            </p>
+                        </div>
+
+                        <!-- Lingkaran Skor -->
+                        <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-3xl p-5 sm:p-6 text-center shrink-0 min-w-[160px]">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-white/80">Skor Akhir</div>
+                            <div class="text-4xl sm:text-5xl font-black mt-1" id="finalScoreDisplay">0</div>
+                            <div class="text-xs text-white/80 mt-1">Skala 0 – 100</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistik Detail -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-center">
+                            <div class="text-2xl font-extrabold text-emerald-700" id="statCorrect">0</div>
+                            <div class="text-xs font-semibold text-emerald-800 mt-0.5">Jawaban Benar</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200/80 text-center">
+                            <div class="text-2xl font-extrabold text-rose-700" id="statIncorrect">0</div>
+                            <div class="text-xs font-semibold text-rose-800 mt-0.5">Jawaban Salah</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200 text-center">
+                            <div class="text-2xl font-extrabold text-slate-700" id="statUnanswered">0</div>
+                            <div class="text-xs font-semibold text-slate-600 mt-0.5">Tidak Dijawab</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 text-center">
+                            <div class="text-lg sm:text-xl font-extrabold text-indigo-800" id="statSectionBreakdown">0/25 • 0/25</div>
+                            <div class="text-xs font-semibold text-indigo-700 mt-0.5">Kaidah • Membaca</div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Ulangi Kuis -->
+                    <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                        <button type="button" onclick="restartQuizFull()" class="w-full sm:w-auto flex-1 py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            <span>Ulangi Kuis dari Awal</span>
+                        </button>
+                        <button type="button" id="retryWrongBtn" onclick="retryIncorrectOnly()" class="hidden w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                            <span>Latih Ulang Soal yang Salah (<span id="wrongCountBtn">0</span>)</span>
+                        </button>
+                        <button type="button" onclick="toggleRubricModal(true)" class="w-full sm:w-auto py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                            Tabel Kriteria TKBI
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tinjauan Jawaban & Kunci Jawaban -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Tinjauan Jawaban & Kunci Resmi</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Periksa perbandingan jawaban Anda dengan kunci jawaban dokumen TKBI.</p>
+                    </div>
+
+                    <!-- Filter Tinjauan -->
+                    <div class="flex flex-wrap gap-1.5" id="reviewFilterGroup">
+                        <button type="button" onclick="filterReview('all')" data-filter="all" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition">Semua</button>
+                        <button type="button" onclick="filterReview('correct')" data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Benar</button>
+                        <button type="button" onclick="filterReview('incorrect')" data-filter="incorrect" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Salah</button>
+                        <button type="button" onclick="filterReview('unanswered')" data-filter="unanswered" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Kosong</button>
+                    </div>
+                </div>
+
+                <!-- Daftar Item Tinjauan -->
+                <div id="reviewListContainer" class="space-y-4">
+                    <!-- Item dirender via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== DRAWER NAVIGASI SOAL (MOBILE) ==================== -->
+    <div id="mobileNavDrawer" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="toggleMobileNav()"></div>
+        <div class="fixed inset-x-0 bottom-0 bg-white rounded-t-3xl p-5 max-h-[82vh] flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-bold text-base text-slate-900">Daftar Nomor Soal</h3>
+                <button type="button" onclick="toggleMobileNav()" class="p-2 rounded-xl bg-slate-100 text-slate-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-slate-600 py-3">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Dijawab</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Belum</span>
+            </div>
+            <div id="mobileNavGrid" class="grid grid-cols-5 sm:grid-cols-8 gap-2 overflow-y-auto py-2">
+                <!-- Dirender via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI SELESAI ==================== -->
+    <div id="confirmFinishModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeConfirmModal()"></div>
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-slate-900">Selesaikan Kuis Sekarang?</h3>
+                <p id="confirmFinishMessage" class="text-sm text-slate-600 mt-1 leading-relaxed">
+                    Pastikan semua soal telah diperiksa sebelum melihat hasil akhir.
+                </p>
+            </div>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                    Kembali Mengerjakan
+                </button>
+                <button type="button" onclick="finishQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                    Ya, Selesai & Nilai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KRITERIA PENILAIAN TKBI & KETENTUAN UAS ==================== -->
+    <div id="rubricModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="toggleRubricModal(false)"></div>
+        <div class="relative bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">Kriteria Penilaian UTS TKBI & Ketentuan UAS</h3>
+                <button type="button" onclick="toggleRubricModal(false)" class="p-2 rounded-xl hover:bg-slate-200 text-slate-600 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-800 text-xs uppercase">
+                                <th class="py-3 px-4 font-bold">Kategori</th>
+                                <th class="py-3 px-4 font-bold">Rentang Skor</th>
+                                <th class="py-3 px-4 font-bold">Jumlah Soal Benar</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                            <tr class="bg-emerald-50/40"><td class="py-2.5 px-4 font-bold text-emerald-900">Istimewa</td><td class="py-2.5 px-4">90–100</td><td class="py-2.5 px-4">45 – 50 soal</td></tr>
+                            <tr class="bg-emerald-50/40"><td class="py-2.5 px-4 font-bold text-emerald-900">Sangat Unggul</td><td class="py-2.5 px-4">80–89</td><td class="py-2.5 px-4">40 – 44 soal</td></tr>
+                            <tr class="bg-emerald-50/40"><td class="py-2.5 px-4 font-bold text-emerald-900">Unggul</td><td class="py-2.5 px-4">70–79</td><td class="py-2.5 px-4">35 – 39 soal</td></tr>
+                            <tr class="bg-indigo-50/70"><td class="py-2.5 px-4 font-bold text-indigo-900">Madya (Batas Lulus)</td><td class="py-2.5 px-4 font-semibold">60–69</td><td class="py-2.5 px-4 font-semibold">30 – 34 soal</td></tr>
+                            <tr><td class="py-2.5 px-4 font-semibold text-amber-800">Semenjana</td><td class="py-2.5 px-4">50–59</td><td class="py-2.5 px-4">25 – 29 soal</td></tr>
+                            <tr><td class="py-2.5 px-4 font-semibold text-rose-800">Marginal</td><td class="py-2.5 px-4">40–49</td><td class="py-2.5 px-4">20 – 24 soal</td></tr>
+                            <tr><td class="py-2.5 px-4 font-semibold text-rose-900">Terbatas</td><td class="py-2.5 px-4">0–39</td><td class="py-2.5 px-4">0 – 19 soal</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs sm:text-sm">
+                    <p class="font-bold text-slate-900">Standarisasi Nilai TKBI Mahasiswa UIB pada Kategori Madya (60):</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li>Ujian Tengah Semester (UTS) dilaksanakan dalam bentuk Tes Kemahiran Berbahasa Indonesia (TKBI). Soal disajikan dalam bentuk objektif atau pilihan ganda sebanyak 50 butir. Mahasiswa dinyatakan lulus TKBI apabila mencapai kategori <strong>Madya</strong> atau memperoleh skor minimal <strong>60</strong>.</li>
+                        <li>Bagi mahasiswa yang <strong>lulus TKBI</strong> pada UTS, Ujian Akhir Semester (UAS) diberikan dalam bentuk tes esai tertulis dengan tulisan tangan, yang penilaiannya difokuskan pada kemahiran menulis.</li>
+                        <li>Sebaliknya, mahasiswa yang <strong>tidak lulus TKBI</strong> pada UTS atau memperoleh skor di bawah 60 wajib mengikuti TKBI kembali pada saat UAS.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="toggleRubricModal(false)" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT LOGIKA & DATA SOAL ==================== -->
+    <script>
+        /**
+         * DATA TEKS BACAAN (Bacaan 1 s.d. Bacaan 4)
+         * Dipertahankan utuh sesuai dokumen sumber.
+         */
+        const PASSAGES = {
+            1: {
+                title: "Bacaan 1",
+                instruction: "Jawablah soal-soal di bawah ini dengan membubuhkan tanda silang (X) pada pilihan jawaban (A), (B), (C), atau (D)!",
+                paragraphs: [
+                    "Saat hari masih gelap sejumlah turis telah berjalan menuju ke puncak Gunung Kelimutu, Ende, Nusa Tenggara Timur untuk menyaksikan suasana matahari terbit. Kabut putih tampak menyelimuti puncak gunung. Untuk menuju puncak Gunung Kelimutu, para wisatawan harus menyusuri jalan setapak. Beberapa saat kemudian, semburat sinar merah muncul dari arah timur. Saat sinar itu makin terang, tampaklah Danau Kelimutu yang berupa kawah di antara puncak gunung. Para wisatawan pun beramai-ramai mengambil gambar danau tersebut.",
+                    "Danau Kelimutu berada di ketinggian 1.640 meter di atas permukaan laut. Danau ini terletak 54.000 meter di sebelah timur kota Ende. Keunikan danau ini terletak pada ketiga danau di dalam satu kawasan itu. Ketiga danau yang dikenal sebagai danau tiga warna itu dihasilkan melalui proses vulkanis gunung api. Danau tersebut berwarna adalah merah, biru, dan putih. Warna itu berubah-ubah dalam jangka waktu tertentu. Warna-warni yang muncul dari danau- danau itu diduga terjadi karena aktivitas gunung api, pembiasan cahaya matahari, mikrobiota air, zat kimia terlarut, ganggang, dan pantulan warna dinding dan dasar danau, serta proses geokimia di dasar danau yang menghasilkan kandungan zat kimia tertentu di dalam air.",
+                    "Danau-danau yang berwarna-warni itu diberi nama lokal sesuai dengan keyakinan masyarakat setempat. Danau yang paling dalam, sekitar 127 meter dengan luas 5,5 ha, dinamai “Tiwu Nua Muri Koo Fai” yang bermakna ‘danau pemuda dan gadis‘. Di bagian tenggara, danau sedalam 64 meter dengan luas 4 ha dinamai “Tiwu Ata Polo” yang bermakna ‘danau yang memesona‘. Sekitar 500 meter dari puncak, terdapat “Tiwu Ata Mbupu” yang bermakna ‘danau orang tua‘ dengan luas 4,5 ha dan kedalaman 67 meter."
+                ],
+                source: "(Sumber: https://m.tempo.co/dengan penyesuaian)"
+            },
+            2: {
+                title: "Bacaan 2",
+                instruction: "Jawablah soal-soal di bawah ini dengan membubuhkan tanda silang (X) pada pilihan jawaban (A), (B), (C), atau (D).",
+                paragraphs: [
+                    "Sebelum membangun rumah, hendaknya kita mendesain atau mengonsepnya terlebih dahulu. Salah satu langkah dalam mendesain rumah adalah mengombinasi warna cat rumah. Pemilihan warna cat dinding rumah sangat penting karena warna cat dinding yang sangat indah dan serasi akan menimbulkan efek elegan dan mewah untuk setiap ruangan. Pengaplikasian satu jenis warna untuk keseluruhan dinding rumah dapat dilakukan. Akan tetapi, hal ini membuat rumah kita sangat membosankan. Oleh sebab itu, kita harus bisa mengombinasikan warna cat rumah supaya rumah tampak lebih segar, lebih hidup, dan lebih menawan.",
+                    "Di dalam ilmu fengsui sangat ditekankan agar kita memilih warna cat rumah dengan teliti. Menurut ilmu fengsui, warna tertentu merepresentasikan energi dan manfaat tertentu pula, bahkan dapat memengaruhi keharmonisan dan mood orang yang tinggal di rumah tersebut. Mengingat pentingnya pemilihan warna cat rumah, Anda dapat mencoba berbagai tips dan trik di bawah ini.",
+                    "Pemilihan warna bergantung pada desain rumah. Desain rumah mediteranian lebih cocok dengan warna pastel, seperti krem, cokelat, putih, hitam, dan emas. Bangunan dengan corak yang bergaya kontemporer minimalis memiliki lebih banyak pilihan warna, mulai dari warna gelap sampai warna cerah. Akan tetapi, rumah jenis ini tidak cocok dicat dengan warna krem, cokelat, putih, hitam, dan emas. Pemilihan warna juga memengaruhi luas ruangan. Untuk ruangan yang kecil sangat disarankan memilih dan mengombinasikan warna- warna yang cerah seperti warna putih pada dinding yang dikombinasikan dengan warna hitam atau abu-abu pada meja atau sofa. Warna abu- abu dapat diaplikasikan pada dinding dengan kombinasi putih pada langit-langit dan warna abu-abu gelap atau hitam untuk sofa. Ruangan yang besar dapat mengombinasikan warna ungu (violet), biru, dan hijau. Kombinasi warna tersebut akan menimbulkan efek yang kontras, tetapi tetap seimbang. Kombinasi warna kuning dan warna oranye memberi kesan rumah terlihat lebih harmonis, lembut, dan serasi."
+                ],
+                source: "(Sumber: http://tren-rumahminimalis.blogspot.co.id dengan penyesuaian)"
+            },
+            3: {
+                title: "Bacaan 3",
+                instruction: "",
+                paragraphs: [
+                    "Pemberian kewarganegaraan untuk orang asing yang berjasa kepada Negara Republik Indonesia atau dengan alasan kepentingan lain diatur dalam Pasal 20 Undang-Undang Nomor 12 Tahun 2006 tentang Kewarganegaraan Republik Indonesia. Presiden Republik Indonesia dapat memberikan kewarganegaraan kepada orang asing yang karena prestasi yang luar biasa di bidang kemanusiaan, ilmu pengetahuan dan teknologi, kebudayaan, dan lingkungan hidup. Pemberian kewarganegaraan juga dapat diberikan kepada orang asing yang berprestasi di bidang olahraga, yang telah mengharumkan Indonesia. Orang asing tersebut dinilai oleh negara telah dan dapat memberikan sumbangan yang luar biasa untuk kepentingan memantapkan kedaulatan negara.",
+                    "Usul pemberian kewarganegaraan diajukan kepada Menteri Hukum dan HAM oleh pimpinan lembaga negara, lembaga pemerintah, atau lembaga kemasyarakatan terkait secara tertulis dalam bahasa Indonesia di atas kertas bermaterai cukup. Usulan itu dilampiri dengan beberapa dokumen penting, yaitu foto kopi akte kelahiran, daftar riwayat hidup, surat pernyataan setia kepada Negara Kesatuan Republik Indonesia (NKRI) yang berdasarkan Pancasila dan UUD RI Tahun 1945, surat pernyataan bersedia menjadi warga negara Indonesia dan melepaskan kewarganegaraan asalnya, fotokopi paspor atau surat yang bersifat paspor yang masih berlaku, surat keterangan dari perwakilan negara orang asing yang diusulkan bahwa yang bersangkutan akan kehilangan kewarganegaraan yang dimilikinya setelah memperoleh kewarganegaraan RI, surat rekomendasi yang berisi pertimbangan bahwa orang asing yang diusulkan layak diberi kewarganegaraan karena jasanya atau alasan kepentingan negara, dan pasfoto berwarna ukuran 4 x 6 cm sebanyak enam lembar. Menteri Hukum dan HAM memeriksa persyaratan substantif pengusulan. Berdasarkan hasil pemeriksaan itu, Menteri Hukum dan Hak Asasi Manusia (HAM) meneruskan usul tersebut disertai dengan pertimbangan kepada Presiden.",
+                    "Setelah mendapatkan pertimbangan Dewan Perwakilan Rakyat (DPR), Presiden menetapkan Keputusan Presiden mengenai Pemberian Kewarganegaraan Republik Indonesia. Pejabat memanggil orang asing yang bersangkutan secara tertulis untuk mengucapkan sumpah atau menyatakan janji setia dalam waktu paling lama tiga bulan, yaitu sejak tanggal pemberitahuan petikan Keputusan Presiden dikirim kepada yang bersangkutan. Anak-anak orang asing itu, yang belum berusia 18 tahun atau belum kawin, ikut memperoleh status kewarganegaraan. Jika usulan ditolak, Presiden memberitahukan secara tertulis kepada Menteri Hukum dan HAM disertai dengan alasannya."
+                ],
+                source: "(Sumber: PP Nomor 2 Tahun 2007 http://jakarta.go.id/v2/news/2010/08/Tata- Cara-Pemberian-Kewarganegaraan-Kepada-Orang-Asing-Yang-Berjasa- Kepada-Negara-Republik-Indonesia dengan penyesuaian)"
+            },
+            4: {
+                title: "Bacaan 4",
+                instruction: "",
+                paragraphs: [
+                    "Sejak ditemukan oleh Alexander Flemming pada tahun 1920-an, penggunaan antibiotik kini sudah menyebar ke seluruh dunia. Ada berbagai antibiotik yang tersedia dengan beragam merk. Tiap jenis antibiotik hanya bekerja melawan bakteri atau parasit jenis tertentu. Biasanya, antibiotik dikelompokkan berdasarkan cara kerjanya. Itulah alasan antibiotik yang berbeda digunakan untuk mengobati jenis- jenis infeksi yang berbeda pula. Namun, kecenderungan yang terjadi adalah penggunaan antibiotik secara berlebihan justru menimbulkan kerugian bagi orang yang mengonsumsi antibiotik.",
+                    "Pilihan jenis antibiotik bergantung pada beberapa hal. Penggunanya, tujuan penggunaan, waktu penggunaan jenis bakteri yang dituju, bagian dari bakteri yang dituju, tujuan penggunaan,waktu penggunaan, cara penggunaan, efek yang ditimbulkan, kondisi ginjal dan hati pengguna, penggunaan obat lain secara bersamaan; dan catatan alergi pasien terhadap antibiotik merupakan factor yang menentukan pilihan tersebut.",
+                    "Penelitian yang dilakukan University of Utah terhadap dokter di Amerika Serikat menyimpulkan bahwa sekitar 60 persen dari resep antibiotik yang diberikan tergolong jenis antibiotik yang paling kuat. Antibiotik tersebut memiliki spektrum yang luas dengan kemampuan membunuh berbagai jenis bakteri. Sayangnya, lebih dari 25 persen dari kasus yang diteliti menunjukkan bahwa resep tersebut tidak berguna karena infeksi yang terjadi sebenarnya berasal dari virus. Dengan demikian, infeksi tidak perlu diobati dengan antibiotik.",
+                    "Bagaimana jika suatu hari antibiotik tidak lagi efektif melawan bakteri? Hal itu sungguh mengkhawatirkan. Selama ini antibiotik merupakan obat yang menjadi andalan dalam mengobati berbagai jenis penyakit yang disebabkan bakteri, mulai dari infeksi kulit dan telinga hingga infeksi darah yang mengancam jiwa. Bakteri mampu berkembang dengan sangat cepat. Bakteri juga mampu beradaptasi dan bertahan terhadap efek antibiotik. Hal ini yang disebut dengan resistensi antibiotik, yaitu antibiotik tidak mampu memusnahkan bakteri yang sebelumnya dapat ditangani.",
+                    "Penggunaan antibiotik berlebihan dan secara tidak tepat merupakan masalah yang dapat mendorong resistensi sekaligus berpotensi menimbulkan efek samping dan reaksi alergi. Resistensi antibiotik kini disebut sebagai masalah kesehatan global. Tidak seperti obat lain, penggunaan antibiotik memiliki konsekuensi yang lebih luas. Ketika seseorang menyalahgunakan antibiotik, berarti saat itu pula mikroorganisme yang resisten akan tercipta. Hal itu menyebabkan infeksi baru yang sulit diobati pada diri sendiri dan orang di sekitarnya. Oleh karena itu, bijaklah dalam mengonsumsi antibiotik demi melindungi kesehatan pribadi dan komunitas di sekitar."
+                ],
+                source: "(Sumber: http://www.alodokter.com dengan penyesuaian)"
+            }
+        };
+
+        /**
+         * DATA 50 SOAL & KUNCI JAWABAN RESMI
+         * Seluruh teks, opsi, dan kunci jawaban mengikuti dokumen secara persis.
+         */
+        const ALL_QUESTIONS = [
+            // --- SOAL PEMAHAMAN KAIDAH (1 - 25) ---
+            {
+                id: 1,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Penulisan judul yang tepat adalah ....",
+                options: {
+                    A: "Belajar Bahasa dan Budaya Indonesia di Bali",
+                    B: "Keramahan Orang Indonesia Kepada Orang Asing",
+                    C: "Pengaruh Pertukaran Budaya Terhadap Sikap Mahasiswa",
+                    D: "Beasiswa Dari Pemerintah Indonesia Untuk Mahasiswa Asing"
+                },
+                answer: "A"
+            },
+            {
+                id: 2,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Penggunaan tanda baca yang tepat terdapat di dalam kalimat ...",
+                options: {
+                    A: "Guru bertanya “Siapa pernah pergi ke Jepang?”",
+                    B: "“Saya tidak mau makan nasi”, katanya kepada ibunya.",
+                    C: "“Hati-hati menjaga perilaku,” ujarnya mengingatkan anaknya.",
+                    D: "Ayah berkata, “Hormati ibumu karena dialah yang melahirkan kamu”."
+                },
+                answer: "C"
+            },
+            {
+                id: 3,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Penulisan nama dengan gelar akademik yang tepat adalah ....",
+                options: {
+                    A: "Indah Padma, M. A.",
+                    B: "Ratnasari Padma M.M.",
+                    C: "Ahmad Purbawanto. M.Pd.",
+                    D: "Prof. Dr.Maman Suprapto, SH."
+                },
+                answer: "A"
+            },
+            {
+                id: 4,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Manakah kalimat yang menggunakan huruf kapital dengan tepat?",
+                options: {
+                    A: "Orang Indonesia percaya pada Tuhan yang Mahakuasa.",
+                    B: "Pada saat ini orang tertarik untuk datang ke Indonesia karena keislaman.",
+                    C: "Pemerintah Indonesia setiap tahun memberi Beasiswa kepada mahasiswa asing.",
+                    D: "Keinginan Bangsa Eropa untuk belajar bahasa Indonesia dimulai beberapa abad yang lalu."
+                },
+                answer: "B"
+            },
+            {
+                id: 5,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Penggunaan tanda baca yang tepat pada kalimat majemuk setara berikut adalah ...",
+                options: {
+                    A: "Dia tidak belajar tari Bali, tetapi belajar tari Betawi.",
+                    B: "Saya ingin memberi buku; namun uang saya belum cukup.",
+                    C: "Saya telah mengunjungi Taman Mini beberapa kali sedangkan, dia belum pernah sama sekali.",
+                    D: "Bukan keindahan alamnya. Melainkan keramahan orangnya yang menjadi daya tarik Indonesia."
+                },
+                answer: "A"
+            },
+            {
+                id: 6,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Manakah penulisan kata sapaan yang tepat?",
+                options: {
+                    A: "Apa ibu ingin berbicara dengan anak ibu yang duduk di sudut sana?",
+                    B: "Silakan saudara datang ke tempat ini minggu yang akan datang.",
+                    C: "Mengapa Bapak tidak datang pada pergelaran kesenian tadi malam?",
+                    D: "Bapak-bapak, mohon sampaikan ini kepada penonton anda."
+                },
+                answer: "C"
+            },
+            {
+                id: 7,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Penulisan penomoran judul yang tepat dalam sebuah daftar isi terdapat pada ....",
+                options: {
+                    A: "A Masyarakat Indonesia di Tengah Budaya Global",
+                    B: "1 Masyarakat Indonesia di Tengah Budaya Global",
+                    C: "1.1. Masyarakat Indonesia di Tengah Budaya Global",
+                    D: "1.1.1 Masyarakat Indonesia di Tengah Budaya Global"
+                },
+                answer: "D"
+            },
+            {
+                id: 8,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Tanda baca digunakan dengan tepat pada ...",
+                options: {
+                    A: "Indonesia memiliki sekitar 13,000 pulau.",
+                    B: "Inevieto, Anjani. 2016. Menuju Indonesia Sehat. Jakarta, Mensana.",
+                    C: "Dia menyelesaikan tes panjang itu dalam waktu 02.18.35.",
+                    D: "Calon pembeli telah menyetorkan uang sebanyak Rp.500.000,00."
+                },
+                answer: "C"
+            },
+            {
+                id: 9,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Manakah pembentukan kata yang tepat dalam kalimat berikut?",
+                options: {
+                    A: "Penerapan kurikulum baru mempengaruhi kinerja guru.",
+                    B: "Tidak ada yang lebih memesona selain keberhasilan siswa.",
+                    C: "Kita jangan hanya memerhatikan bagaimana guru bekerja.",
+                    D: "Apakah sebuah kurikulum mampu merubah dunia pendidikan?"
+                },
+                answer: "B"
+            },
+            {
+                id: 10,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Manakah konjungsi yang tepat untuk kalimat berikut?",
+                options: {
+                    A: "Murid kelas 7 akan mementaskan drama tari atau menjadi penonton.",
+                    B: "Baik guru atau murid menjawab pertanyaan dalam kuis itu dengan benar.",
+                    C: "Guru mendampingi para murid serta mengikuti kegiatan Jambore Kebahasaan di Cibubur.",
+                    D: "Mereka datang ke sekolah kami, namun memberi penjelasan tentang pentingnya menjaga kebersihan lingkungan."
+                },
+                answer: "A"
+            },
+            {
+                id: 11,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Kata bermakna konotasi terdapat dalam kalimat ...",
+                options: {
+                    A: "Ia belajar seni musik sejak di kelas 1 sekolah dasar.",
+                    B: "Alunan musik itu membelai telinga dan perasaannya.",
+                    C: "Seni musik dan seni tari tidak dapat dipisahkan dalam membangun harmoni.",
+                    D: "Sudah empat kali ini kelompok paduan suara itu menjuarai kompetisi di tingkat internasional."
+                },
+                answer: "B"
+            },
+            {
+                id: 12,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                stimulus: "Karena bermasalah dengan kandung kemih, ia harus sering ke kakus.",
+                prompt: "Kalimat tersebut menjadi berkonotasi positif jika diganti menjadi kalimat ...",
+                options: {
+                    A: "Karena bermasalah pipis, ia harus sering ke kamar mandi.",
+                    B: "Karena bermasalah dengan kencing, ia harus sering ke WC.",
+                    C: "Karena bermasalah dengan kandung kemih, ia harus sering ke toilet.",
+                    D: "Karena bermasalah dengan kandung kemih, ia harus sering ke belakang."
+                },
+                answer: "B"
+            },
+            {
+                id: 13,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                stimulus: "Patricia Ojeda dari Howard Hughes Medical Institute Medical Fellow di Universitas Chicago telah mengkaji hubungan bakteri dengan penurunan berat badan. ……. menemukan bahwa kita harus menyadari bahwa makanan apa pun yang masuk ke dalam perut kita akan mengubah bakteri di dalam usus.",
+                prompt: "Kata yang tidak tepat untuk mengisi bagian rumpang adalah …",
+                options: {
+                    A: "Dia",
+                    B: "Beliau",
+                    C: "Pasien itu",
+                    D: "Peneliti itu"
+                },
+                answer: "C"
+            },
+            {
+                id: 14,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                stimulus: "Patricia Ojeda dari Howard Hughes Medical Institute Medical Fellow di Universitas Chicago telah mengkaji hubungan bakteri dengan penurunan berat badan. Dia menemukan bahwa kita harus menyadari bahwa makanan apa pun yang masuk ke dalam perut kita akan mengubah bakteri di dalam usus.",
+                prompt: "Kalimat yang tepat untuk melanjutkan penggalan paragraf tersebut adalah ...",
+                options: {
+                    A: "Bakteri itu mengatur ekstraksi energi dari makanan yang kita konsumsi.",
+                    B: "Hal tersebut merupakan cara tubuh memproses makanan.",
+                    C: "Bakteri berhubungan dengan penurunan berat badan.",
+                    D: "Usus berperan dalam metabolisme."
+                },
+                answer: "B"
+            },
+            {
+                id: 15,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Pengganti yang tepat untuk kalimat bercetak tebal adalah ....",
+                stimulusHtml: "<strong>Berapa pukul mereka berangkat?</strong>",
+                options: {
+                    A: "Jam berangkat mereka berapa?",
+                    B: "Mereka berangkat berapa pukul?",
+                    C: "Pukul berapa mereka berangkat?",
+                    D: "Jam berapakah mereka akan berangkat?"
+                },
+                answer: "C"
+            },
+            {
+                id: 16,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Manakah kata yang tepat untuk menggantikan kata bercetak tebal berikut?",
+                stimulusHtml: "<strong>Kwalitas</strong> tekstil buatan Indonesia sangat tinggi sehingga disukai di <strong>mancanegara</strong>.",
+                options: {
+                    A: "kualiti - manca negara",
+                    B: "kwalitas - manca negara",
+                    C: "kualiti - mancanegara",
+                    D: "kualitas – mancanegara"
+                },
+                answer: "D"
+            },
+            {
+                id: 17,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Ia memulai <strong>karier</strong> sebagai penyiar radio lokal sebelum akhirnya menjadi <strong>jurnalis</strong> internasional.",
+                options: {
+                    A: "karier – jurnalis",
+                    B: "karir – jurnalis",
+                    C: "karir – wartawan",
+                    D: "karier – wartawan"
+                },
+                answer: "A"
+            },
+            {
+                id: 18,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Pihak sekolah akan <strong>mensosialisasikan</strong> aturan baru kepada seluruh <strong>siswa</strong> dan orang tua.",
+                options: {
+                    A: "mensosialisasikan – siswa",
+                    B: "mensosialisasi – siswa-siswi",
+                    C: "menyosialisasikan – siswa",
+                    D: "menyosialisasi – siswa-siswi"
+                },
+                answer: "C"
+            },
+            {
+                id: 19,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Manakah kata yang tepat untuk menggantikan kata bercetak tebal berikut?",
+                stimulusHtml: "<strong>Aktifitas</strong> mahasiswa <strong>di luar</strong> kampus perlu diarahkan agar tetap bernilai positif.",
+                options: {
+                    A: "aktivitas – diluar",
+                    B: "aktivitas – di luar",
+                    C: "aktifitas – diluar",
+                    D: "aktifitas – di luar"
+                },
+                answer: "B"
+            },
+            {
+                id: 20,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Proyek ini tidak akan berjalan tanpa <strong>kerjasama</strong> antara tim pengembang dan <strong>manajemen</strong>.",
+                options: {
+                    A: "kerja sama – manajemen",
+                    B: "kerjasama – managemen",
+                    C: "kerja sama – menejemen",
+                    D: "kerjasama – menejemen"
+                },
+                answer: "A"
+            },
+            {
+                id: 21,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                stimulusHtml: "Perusahaan itu mengalami kerugian <strong>karna</strong> <strong>resiko</strong> bisnis yang tidak dihitung dengan <strong>mateng</strong>.",
+                prompt: "Perbaikan penulisan kata yang salah adalah….",
+                options: {
+                    A: "kerana - resiko – matang",
+                    B: "karena - resiko – masak",
+                    C: "kerna - risko – masak",
+                    D: "karena - risiko – matang"
+                },
+                answer: "D"
+            },
+            {
+                id: 22,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Manakah kata yang tepat untuk menggantikan kata bercetak tebal berikut?",
+                stimulusHtml: "Agar menjadi insan mandiri, anak-anak harus mampu <strong>menyuci</strong> pakaian, memasak makanan sederhana, dan <strong>bebenahan</strong> tanpa bantuan orang lain.",
+                options: {
+                    A: "mencuci - bebenah",
+                    B: "mencuci – berbenah-benahan",
+                    C: "menyuci – berbenah",
+                    D: "enyucikan – berbenahan"
+                },
+                answer: "A"
+            },
+            {
+                id: 23,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Manakah kata yang tepat untuk menggantikan kata bercetak tebal berikut?",
+                stimulusHtml: "Laporan perjalanan tiga hari yang lalu harus <strong>dihaturkan</strong> secepatnya <strong>ke</strong> guru.",
+                options: {
+                    A: "dikirim - pada",
+                    B: "diberikan - pada",
+                    C: "dikasih - ke",
+                    D: "disampaikan – kepada"
+                },
+                answer: "D"
+            },
+            {
+                id: 24,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Manakah kata yang tepat untuk menggantikan bagian bercetak tebal berikut?",
+                stimulusHtml: "Pegawai baru <strong>memunyai</strong> hak dan kewajiban yang <strong>sama banyak dengan</strong> pegawai baru.",
+                options: {
+                    A: "mempunyai - sama dengan",
+                    B: "punya - sama dengan",
+                    C: "mempunyai - sama banyaknya dengan",
+                    D: "punya - sama banyaknya dengan"
+                },
+                answer: "C"
+            },
+            {
+                id: 25,
+                section: "SOAL PEMAHAMAN KAIDAH",
+                passageId: null,
+                prompt: "Pengganti yang tepat untuk bagian kalimat yang bercetak tebal adalah....",
+                stimulusHtml: "Agar terhindar dari kejahatan, anak-anak disarankan untuk <strong>jangan bermain jauh dari rumah, melainkan</strong> hanya di lingkungan sekitar rumah.",
+                options: {
+                    A: "tidak bermain jauh dari rumah, tetapi",
+                    B: "janganlah bermain jauh dari rumah, tetapi",
+                    C: "bukan bermain jauh dari rumah, melainkan",
+                    D: "tidak boleh untuk bermain jauh dari rumah, melainkan"
+                },
+                answer: "A"
+            },
+
+            // --- SOAL KEMAHIRAN MEMBACA: BACAAN 1 (26 - 31) ---
+            {
+                id: 26,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 1,
+                prompt: "Danau Kelimutu terletak di sebelah ...",
+                options: {
+                    A: "timur kota Ende.",
+                    B: "selatan kota Ende.",
+                    C: "pusat kota Ende.",
+                    D: "barat kota Ende."
+                },
+                answer: "A"
+            },
+            {
+                id: 27,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 1,
+                prompt: "Danau Kelimutu berada di ketinggian ... meter.",
+                options: {
+                    A: "64",
+                    B: "127",
+                    C: "1.640",
+                    D: "54.000"
+                },
+                answer: "C"
+            },
+            {
+                id: 28,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 1,
+                prompt: "Di antara tiga danau di Kelimutu, danau yang paling luas adalah...",
+                options: {
+                    A: "Tiwu Ata Polo.",
+                    B: "Tiwu Nua Muri Koo Fai.",
+                    C: "Tiwu AtaKoo Fai.",
+                    D: "Tiwu Ata Mbupu."
+                },
+                answer: "B"
+            },
+            {
+                id: 29,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 1,
+                prompt: "Mengapa banyak wisatawan berjalan menuju puncak Gunung Kelimutu pada malam hari?",
+                options: {
+                    A: "Para wisatawan ingin menikmati kabut putih.",
+                    B: "Para wisatawan ingin menikmati udara malam.",
+                    C: "Para wisatawan ingin menyaksikan bintang dari puncak gunung.",
+                    D: "Para wisatawan ingin menyaksikan suasana matahari terbit."
+                },
+                answer: "D"
+            },
+            {
+                id: 30,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 1,
+                prompt: "Perubahan warna danau dihasilkan melalui proses vulkanis karena…",
+                options: {
+                    A: "Danau mengandung biota laut.",
+                    B: "Danau diselimuti kabut setiap hari.",
+                    C: "Danau berada di antara gunung berapi.",
+                    D: "Danau berada di dalam kawah gunung berapi."
+                },
+                answer: "D"
+            },
+            {
+                id: 31,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 1,
+                prompt: "Pernyataan manakah yang tidak sesuai dengan bacaan?",
+                options: {
+                    A: "Satu puncak Gunung Kelimutu memiliki tiga danau.",
+                    B: "Danau di Gunung Kelimutu memiliki warna yang berbeda.",
+                    C: "Gunung Kelimutu menarik bagi para wisatawan.",
+                    D: "Berjalan kaki adalah satu-satunya cara menuju puncak Gunung Kelimutu."
+                },
+                answer: "A"
+            },
+
+            // --- SOAL KEMAHIRAN MEMBACA: BACAAN 2 (32 - 37) ---
+            {
+                id: 32,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 2,
+                prompt: "Berdasarkan bacaan tersebut, hal-hal yang tidak perlu diperhatikan dalam membangun rumah adalah ....",
+                options: {
+                    A: "cat rumah",
+                    B: "konsep rumah",
+                    C: "desain rumah",
+                    D: "lingkungan rumah"
+                },
+                answer: "B"
+            },
+            {
+                id: 33,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 2,
+                prompt: "Menurut bacaan di atas pemilihan warna cat tidak berhubungan dengan ….",
+                options: {
+                    A: "fengsui",
+                    B: "efek rumah",
+                    C: "desain rumah",
+                    D: "ukuran ruangan"
+                },
+                answer: "B"
+            },
+            {
+                id: 34,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 2,
+                prompt: "Manakah kombinasi warna yang menimbulkan efek serasi?",
+                options: {
+                    A: "Biru dan hijau.",
+                    B: "Kuning dan biru.",
+                    C: "Oranye dan hijau",
+                    D: "Kuning dan oranye"
+                },
+                answer: "D"
+            },
+            {
+                id: 35,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 2,
+                prompt: "Cat warna gelap dapat dikombinasikan dengan warna ... pada bangunan.",
+                options: {
+                    A: "abu-abu",
+                    B: "hitam",
+                    C: "putih",
+                    D: "emas"
+                },
+                answer: "C"
+            },
+            {
+                id: 36,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 2,
+                prompt: "Pikiran utama pada paragraf kedua adalah ....",
+                options: {
+                    A: "peranan ilmu fengsui",
+                    B: "tips dan trik pemilihan warna",
+                    C: "alasan mengombinasikan warna cat",
+                    D: "pengaplikasian satu warna dinding rumah"
+                },
+                answer: "A"
+            },
+            {
+                id: 37,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 2,
+                prompt: "Apa persamaan pewarnaan rumah mediteranian dengan rumah minimalis?",
+                options: {
+                    A: "Dapat dicat dengan warna gelap sampai cerah",
+                    B: "Pewarnaan tertentu menghasilkan kesan menawan dan mewah",
+                    C: "Warna kuning untuk keduanya membangkitkan mood penghuninya",
+                    D: "Cat yang gelap menghasilkan nuansa lebih segar dan lebih hidup"
+                },
+                answer: "A"
+            },
+
+            // --- SOAL KEMAHIRAN MEMBACA: BACAAN 3 (38 - 45) ---
+            {
+                id: 38,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 3,
+                prompt: "Kebijakan tentang kewarganegaraan Republik Indonesia diatur dalam …",
+                options: {
+                    A: "Keputusan Presiden Republik Indonesia.",
+                    B: "Keputusan Menteri Hukum dan HAM.",
+                    C: "Konstitusi Republik Indonesia Serikat.",
+                    D: "Undang-Undang Dasar Republik Indonesia."
+                },
+                answer: "D"
+            },
+            {
+                id: 39,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 3,
+                prompt: "Kewarganegaraan Republik Indonesia diberikan oleh Presiden setelah memperoleh pertimbangan dari ...",
+                options: {
+                    A: "Majelis Perwakilan Rakyat.",
+                    B: "Dewan Perwakilan Rakyat.",
+                    C: "Mahkamah Konstitusi.",
+                    D: "Kantor Imigrasi."
+                },
+                answer: "B"
+            },
+            {
+                id: 40,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 3,
+                prompt: "Usul pemberian kewarganegaraan diajukan kepada Menteri Hukum dan HAM oleh ...",
+                options: {
+                    A: "pimpinan lembaga negara.",
+                    B: "pimpinan lembaga legislatif.",
+                    C: "pimpinan lembaga eksekutif.",
+                    D: "pimpinan lembaga organisasi."
+                },
+                answer: "A"
+            },
+            {
+                id: 41,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 3,
+                prompt: "Agar seorang WNA dapat memperoleh kewarganegaraan Indonesia, negara asal WNA harus mengeluarkan ...",
+                options: {
+                    A: "surat keterangan dari perwakilan negara Indonesia yang diusulkan bahwa yang bersangkutan akan kehilangan kewarganegaraan yang dimilikinya setelah memperoleh kewarganegaraan RI.",
+                    B: "surat keterangan dari perwakilan negara orang asing yang diusulkan bahwa yang bersangkutan akan kehilangan kewarganegaraan yang dimilikinya setelah memperoleh kewarganegaraan RI.",
+                    C: "surat keterangan dari perwakilan negara Indonesia yang mengusulkan bahwa yang bersangkutan akan kehilangan kewarganegaraan yang dimilikinya setelah memperoleh kewarganegaraan RI.",
+                    D: "surat keterangan dari perwakilan negara orang asing yang mengusulkan bahwa yang bersangkutan akan tetap memiliki kewarganegaraan yang dimilikinya setelah memperoleh kewarganegaraan RI."
+                },
+                answer: "B"
+            },
+            {
+                id: 42,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 3,
+                prompt: "Surat pernyataan bersedia menjadi warga negara Indonesia dan melepaskan kewarganegaraan asalnya menandakan bahwa ...",
+                options: {
+                    A: "seseorang hanya akan memiliki satu kewarganegaraan setelah melepaskan kewarganegaraan aslinya.",
+                    B: "seseorang berhak memiliih antara kewarganegaraan di negara baru atau kewarganegaraan aslinya.",
+                    C: "seseorang akan mendapat hak istimewa untuk mendapatkan dwikewarganegaraan baru dan aslinya.",
+                    D: "seseorang bebas memilih salah satu kewarganegaraan baru setelah melepas kewarganegaraan aslinya."
+                },
+                answer: "A"
+            },
+            {
+                id: 43,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 3,
+                prompt: "Seseorang yang hendak mengganti kewarganegaraan tidak memiliki surat rekomendasi ketika mengurus kewarganegaraan baru. Hal itu menunjukkan bahwa …",
+                options: {
+                    A: "yang bersangkutan memiliki permasalahan pemindahan kewarganegaraan",
+                    B: "yang bersangkutan tidak layak mendapatkan kewarganegaraan",
+                    C: "yang bersangkutan memiliki kasus yang berkaitan dengan kewarganegaraan",
+                    D: "yang bersangkutan diharuskan melepaskan status dwikewarganegaraan"
+                },
+                answer: "B"
+            },
+            {
+                id: 44,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 3,
+                prompt: "Seorang WNA yang hendak mengganti kewarganegaraan mendapatkan pemberitahuan mengenai Keputusan Presiden bahwa pemberian Kewarganegaraan Republik Indonesia kepada dirinya dianggap tidak sah. Hal itu menunjukkan bahwa …",
+                options: {
+                    A: "yang bersangkutan tidak melaksanakan tahapan terakhir proses pergantian kewarganegaraan.",
+                    B: "yang bersangkutan tidak melaksanakan tahapan dengan runtut sesuai dengan aturan kewarganegaraan.",
+                    C: "yang bersangkutan mengurus kewarganegaraan dengan status kewarganegaraan lama yang masih aktif.",
+                    D: "yang bersangkutan memiliki dwikewarganegaraan sehingga keputusan presiden dianggap tidak sah."
+                },
+                answer: "A"
+            },
+            {
+                id: 45,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 3,
+                prompt: "Dari teks bacaan dapat ditarik kesimpulan bahwa orang asing dapat menjadi warga negara Indonesia apabila ...",
+                options: {
+                    A: "Tidak memiliki jasa kepada negara Indonesia, tidak memiliki surat rekomendasi, dan memiliki surat keterangan dari perwakilan negara orang asing.",
+                    B: "Memiliki jasa kepada negara Indonesia, memiliki surat rekomendasi, tetapi tidak memiliki surat keterangan dari perwakilan negara orang asing.",
+                    C: "Memiliki jasa kepada negara Indonesia, memiliki surat rekomendasi, dan memiliki surat keterangan dari perwakilan negara orang asing.",
+                    D: "Tidak memiliki jasa kepada negara Indonesia, memiliki surat rekomendasi, tetapi tidak memiliki surat keterangan dari perwakilan negara orang asing."
+                },
+                answer: "C"
+            },
+
+            // --- SOAL KEMAHIRAN MEMBACA: BACAAN 4 (46 - 50) ---
+            {
+                id: 46,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 4,
+                prompt: "Tiap jenis antibiotik bekerja melawan ...",
+                options: {
+                    A: "Semua jenis bakteri.",
+                    B: "Bakteri jenis tertentu.",
+                    C: "Beberapa jenis bakteri.",
+                    D: "Beberapa jenis parasit."
+                },
+                answer: "B"
+            },
+            {
+                id: 47,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 4,
+                prompt: "Pengelompokan antibiotik didasarkan atas ...",
+                options: {
+                    A: "cara kerjanya.",
+                    B: "cara penggunaannya.",
+                    C: "tujuan penggunaannya.",
+                    D: "efek yang ditimbulkannya."
+                },
+                answer: "A"
+            },
+            {
+                id: 48,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 4,
+                prompt: "Pemilihan jenis antibiotik tidak dipengaruhi oleh ...",
+                options: {
+                    A: "jenis bakteri.",
+                    B: "penggunanya.",
+                    C: "ketersediaannya.",
+                    D: "kondisi ginjal pengguna."
+                },
+                answer: "C"
+            },
+            {
+                id: 49,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 4,
+                prompt: "Pernyataan yang sesuai dengan bacaan adalah ...",
+                options: {
+                    A: "bakteri tidak dapat berkembang dengan cepat.",
+                    B: "pemilihan penggunaan antibiotik dipengaruhi banyak hal.",
+                    C: "antibiotik ditemukan oleh Alexander Flemming sebelum tahun 1920.",
+                    D: "penelitian yang dilakukan menandakan bahwa pengunaan antibiotik sudah tepat sasaran."
+                },
+                answer: "B"
+            },
+            {
+                id: 50,
+                section: "SOAL KEMAHIRAN MEMBACA",
+                passageId: 4,
+                prompt: "Hal yang tidak menyebabkan resistensi antibiotik adalah...",
+                options: {
+                    A: "Kemampuan Bakteri Berkembang Dengan Sangat Cepat.",
+                    B: "Penggunaan Antibiotik Yang Berlebihan Dan Tidak Tepat.",
+                    C: "Kemampuan Bakteri Beradaptasi Dan Bertahan Terhadap Efek Antibiotik.",
+                    D: "Ketidakmampuan Antibiotik Memusnahkan Bakteri Yang Sebelumnya Dapat Ditangani."
+                },
+                answer: "A"
+            }
+        ];
+
+        /**
+         * STATE APLIKASI KUIS
+         */
+        let quizState = {
+            mode: 'exam', // 'exam' | 'practice'
+            shuffleQuestions: false,
+            timerSeconds: 0,
+            remainingSeconds: 0,
+            timerInterval: null,
+            activeQuestions: [],
+            currentIndex: 0,
+            answers: {}, // { questionId: 'A' | 'B' | 'C' | 'D' }
+            flagged: new Set(),
+            passageFontSize: 15,
+            passageCollapsed: false,
+            lastIncorrectIds: []
+        };
+
+        /**
+         * MEMILIH MODE KUIS DI HALAMAN AWAL
+         */
+        function selectMode(mode) {
+            quizState.mode = mode;
+            const btnExam = document.getElementById('btnModeExam');
+            const btnPractice = document.getElementById('btnModePractice');
+
+            if (mode === 'exam') {
+                btnExam.className = "p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 text-left transition";
+                btnPractice.className = "p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition";
+            } else {
+                btnPractice.className = "p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 text-left transition";
+                btnExam.className = "p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition";
+            }
+        }
+
+        /**
+         * HELPER PENGACAK ARRAY (FISHER-YATES)
+         */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /**
+         * MEMULAI KUIS (SEMUA SOAL ATAU SUBSET SOAL SALAH)
+         */
+        function startQuiz(scope = 'all') {
+            clearInterval(quizState.timerInterval);
+
+            quizState.shuffleQuestions = document.getElementById('shuffleQuestionsCheck').checked;
+            quizState.timerSeconds = parseInt(document.getElementById('timerSelect').value, 10) || 0;
+            quizState.answers = {};
+            quizState.flagged = new Set();
+            quizState.currentIndex = 0;
+            quizState.passageCollapsed = false;
+
+            let selectedList = [];
+            if (scope === 'incorrect' && quizState.lastIncorrectIds.length > 0) {
+                selectedList = ALL_QUESTIONS.filter(q => quizState.lastIncorrectIds.includes(q.id));
+            } else {
+                if (quizState.shuffleQuestions) {
+                    // Acak di dalam masing-masing kelompok (Kaidah, Bacaan 1, 2, 3, 4) agar bacaan tetap teratur
+                    const kaidah = shuffleArray(ALL_QUESTIONS.filter(q => q.passageId === null));
+                    const b1 = shuffleArray(ALL_QUESTIONS.filter(q => q.passageId === 1));
+                    const b2 = shuffleArray(ALL_QUESTIONS.filter(q => q.passageId === 2));
+                    const b3 = shuffleArray(ALL_QUESTIONS.filter(q => q.passageId === 3));
+                    const b4 = shuffleArray(ALL_QUESTIONS.filter(q => q.passageId === 4));
+                    selectedList = [...kaidah, ...b1, ...b2, ...b3, ...b4];
+                } else {
+                    selectedList = [...ALL_QUESTIONS];
+                }
+            }
+
+            quizState.activeQuestions = selectedList;
+
+            // Update Tampilan Layar
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('quizHeaderControls').classList.remove('hidden');
+            document.getElementById('quizHeaderControls').classList.add('flex');
+            document.getElementById('topProgressBarContainer').classList.remove('hidden');
+
+            document.getElementById('activeModeLabel').textContent =
+                quizState.mode === 'exam' ? 'Simulasi Ujian' : 'Mode Latihan (Langsung Cek Kunci)';
+            document.getElementById('totalQuestionsBadge').textContent = quizState.activeQuestions.length;
+
+            // Setup Timer jika dipilih
+            const timerDisplay = document.getElementById('timerDisplay');
+            if (quizState.timerSeconds > 0) {
+                quizState.remainingSeconds = quizState.timerSeconds;
+                timerDisplay.classList.remove('hidden');
+                timerDisplay.classList.add('flex');
+                updateTimerUI();
+                quizState.timerInterval = setInterval(() => {
+                    quizState.remainingSeconds--;
+                    updateTimerUI();
+                    if (quizState.remainingSeconds <= 0) {
+                        clearInterval(quizState.timerInterval);
+                        finishQuiz();
+                    }
+                }, 1000);
+            } else {
+                timerDisplay.classList.add('hidden');
+                timerDisplay.classList.remove('flex');
+            }
+
+            renderNavGrids();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * UPDATE TAMPILAN WAKTU
+         */
+        function updateTimerUI() {
+            const mins = Math.floor(quizState.remainingSeconds / 60);
+            const secs = quizState.remainingSeconds % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const timerText = document.getElementById('timerText');
+            const timerDisplay = document.getElementById('timerDisplay');
+            timerText.textContent = formatted;
+
+            if (quizState.remainingSeconds <= 300) {
+                timerDisplay.classList.remove('bg-slate-100', 'text-slate-700');
+                timerDisplay.classList.add('bg-rose-100', 'text-rose-800', 'border-rose-200');
+            } else {
+                timerDisplay.classList.add('bg-slate-100', 'text-slate-700');
+                timerDisplay.classList.remove('bg-rose-100', 'text-rose-800', 'border-rose-200');
+            }
+        }
+
+        /**
+         * MERENDER SOAL AKTIF KE LAYAR
+         */
+        function renderCurrentQuestion() {
+            const q = quizState.activeQuestions[quizState.currentIndex];
+            const total = quizState.activeQuestions.length;
+            const userAnswer = quizState.answers[q.id] || null;
+            const isFlagged = quizState.flagged.has(q.id);
+
+            // Badge Bagian & Nomor Soal
+            document.getElementById('sectionBadge').textContent = q.section;
+            document.getElementById('questionNumberPill').textContent = `Soal ${quizState.currentIndex + 1} / ${total}`;
+
+            const origNote = document.getElementById('originalNumberNote');
+            if (quizState.shuffleQuestions || total < ALL_QUESTIONS.length) {
+                origNote.textContent = `(Nomor asli: #${q.id})`;
+                origNote.classList.remove('hidden');
+            } else {
+                origNote.classList.add('hidden');
+            }
+
+            // Kelola Tampilan Teks Bacaan (Jika Soal Kemahiran Membaca)
+            const workspace = document.getElementById('questionWorkspace');
+            const passageCard = document.getElementById('passageCard');
+            const passageTitleBadge = document.getElementById('passageTitleBadge');
+
+            if (q.passageId && PASSAGES[q.passageId]) {
+                const passage = PASSAGES[q.passageId];
+                workspace.classList.add('xl:grid-cols-12');
+                passageCard.classList.remove('hidden');
+                passageCard.classList.add('xl:col-span-6');
+                document.getElementById('questionCard').classList.add('xl:col-span-6');
+
+                passageTitleBadge.textContent = passage.title;
+                passageTitleBadge.classList.remove('hidden');
+                document.getElementById('passageHeading').textContent = passage.title;
+
+                const passageBody = document.getElementById('passageBody');
+                passageBody.style.fontSize = `${quizState.passageFontSize}px`;
+                passageBody.innerHTML = passage.paragraphs
+                    .map(p => `<p class="indent-6 text-justify">${p}</p>`)
+                    .join('') +
+                    `<p class="text-xs font-sans text-slate-500 pt-2 border-t border-slate-100">${passage.source}</p>` +
+                    (passage.instruction ? `<p class="text-xs font-sans font-semibold text-indigo-800 bg-indigo-50/70 p-3 rounded-xl">${passage.instruction}</p>` : '');
+
+                if (quizState.passageCollapsed) {
+                    passageBody.classList.add('hidden');
+                    document.getElementById('togglePassageBtn').textContent = 'Tampilkan Bacaan';
+                } else {
+                    passageBody.classList.remove('hidden');
+                    document.getElementById('togglePassageBtn').textContent = 'Sembunyikan';
+                }
+            } else {
+                workspace.classList.remove('xl:grid-cols-12');
+                passageCard.classList.add('hidden');
+                passageCard.classList.remove('xl:col-span-6');
+                document.getElementById('questionCard').classList.remove('xl:col-span-6');
+                passageTitleBadge.classList.add('hidden');
+            }
+
+            // Render Stimulus & Teks Pertanyaan
+            const qContainer = document.getElementById('questionTextContainer');
+            let questionHTML = '';
+            if (q.stimulus) {
+                questionHTML += `<div class="p-4 rounded-2xl bg-slate-50 border-l-4 border-indigo-500 text-slate-800 text-sm sm:text-base leading-relaxed">${q.stimulus}</div>`;
+            }
+            if (q.stimulusHtml) {
+                questionHTML += `<div class="p-4 rounded-2xl bg-slate-50 border-l-4 border-indigo-500 text-slate-800 text-sm sm:text-base leading-relaxed">${q.stimulusHtml}</div>`;
+            }
+            questionHTML += `<p class="font-semibold text-slate-900">${q.prompt}</p>`;
+            qContainer.innerHTML = questionHTML;
+
+            // Render Pilihan Jawaban (A, B, C, D)
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            ['A', 'B', 'C', 'D'].forEach(optKey => {
+                const optText = q.options[optKey];
+                const isSelected = userAnswer === optKey;
+                const isCorrectKey = q.answer === optKey;
+
+                let btnClass = "w-full p-4 rounded-2xl border-2 text-left flex items-start gap-3.5 transition cursor-pointer ";
+                let badgeClass = "w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition ";
+
+                if (quizState.mode === 'practice' && userAnswer !== null) {
+                    // Mode Latihan: langsung tampilkan benar/salah setelah dijawab
+                    if (isCorrectKey) {
+                        btnClass += "border-emerald-500 bg-emerald-50/80 text-emerald-950";
+                        badgeClass += "bg-emerald-600 text-white";
+                    } else if (isSelected && !isCorrectKey) {
+                        btnClass += "border-rose-500 bg-rose-50/80 text-rose-950";
+                        badgeClass += "bg-rose-600 text-white";
+                    } else {
+                        btnClass += "border-slate-200 bg-white text-slate-500 opacity-75";
+                        badgeClass += "bg-slate-100 text-slate-500";
+                    }
+                } else {
+                    // Mode Simulasi Ujian atau belum dijawab
+                    if (isSelected) {
+                        btnClass += "border-indigo-600 bg-indigo-50/70 text-indigo-950 shadow-xs";
+                        badgeClass += "bg-indigo-600 text-white";
+                    } else {
+                        btnClass += "border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50/80 text-slate-800";
+                        badgeClass += "bg-slate-100 text-slate-700";
+                    }
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = btnClass;
+                btn.onclick = () => selectAnswer(optKey);
+                btn.innerHTML = `
+                    <span class="${badgeClass}">${optKey}</span>
+                    <span class="text-sm sm:text-base leading-relaxed pt-0.5 flex-1">${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Kotak Umpan Balik Instan (Mode Latihan)
+            const feedbackBox = document.getElementById('instantFeedbackBox');
+            if (quizState.mode === 'practice' && userAnswer !== null) {
+                feedbackBox.classList.remove('hidden');
+                const isRight = userAnswer === q.answer;
+                if (isRight) {
+                    feedbackBox.className = "mt-6 p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900";
+                    document.getElementById('instantFeedbackTitle').textContent = "✓ Jawaban Anda Benar!";
+                    document.getElementById('instantFeedbackDetail').textContent = `Kunci Jawaban Resmi: ${q.answer}. ${q.options[q.answer]}`;
+                } else {
+                    feedbackBox.className = "mt-6 p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-900";
+                    document.getElementById('instantFeedbackTitle').textContent = `✕ Jawaban Anda Kurang Tepat (Anda memilih ${userAnswer})`;
+                    document.getElementById('instantFeedbackDetail').textContent = `Kunci Jawaban Resmi: ${q.answer}. ${q.options[q.answer]}`;
+                }
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Update Status Tombol Ragu-ragu
+            const flagBtn = document.getElementById('flagButton');
+            const flagText = document.getElementById('flagButtonText');
+            if (isFlagged) {
+                flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-100 text-amber-900 text-xs font-bold transition";
+                flagText.textContent = "Ditandai Ragu-ragu";
+            } else {
+                flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-800 text-xs font-semibold transition";
+                flagText.textContent = "Tandai Ragu-ragu";
+            }
+
+            // Update Tombol Navigasi Bawah
+            document.getElementById('prevBtn').disabled = quizState.currentIndex === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            const nextBtnText = document.getElementById('nextBtnText');
+            if (quizState.currentIndex === total - 1) {
+                nextBtnText.textContent = "Selesai & Lihat Nilai";
+                nextBtn.className = "px-5 sm:px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-sm transition";
+            } else {
+                nextBtnText.textContent = "Selanjutnya";
+                nextBtn.className = "px-5 sm:px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition";
+            }
+
+            updateProgressIndicators();
+            renderNavGrids();
+        }
+
+        /**
+         * MEMILIH JAWABAN
+         */
+        function selectAnswer(optKey) {
+            const q = quizState.activeQuestions[quizState.currentIndex];
+            quizState.answers[q.id] = optKey;
+            renderCurrentQuestion();
+        }
+
+        /**
+         * TANDAI RAGU-RAGU
+         */
+        function toggleFlagCurrent() {
+            const q = quizState.activeQuestions[quizState.currentIndex];
+            if (quizState.flagged.has(q.id)) {
+                quizState.flagged.delete(q.id);
+            } else {
+                quizState.flagged.add(q.id);
+            }
+            renderCurrentQuestion();
+        }
+
+        /**
+         * PINDAH SOAL SEBELUMNYA / SELANJUTNYA
+         */
+        function navigateQuestion(step) {
+            const nextIdx = quizState.currentIndex + step;
+            if (nextIdx >= quizState.activeQuestions.length) {
+                promptFinishQuiz();
+                return;
+            }
+            if (nextIdx >= 0 && nextIdx < quizState.activeQuestions.length) {
+                quizState.currentIndex = nextIdx;
+                renderCurrentQuestion();
+                // Scroll halus ke kartu soal di mobile
+                if (window.innerWidth < 1024) {
+                    document.getElementById('questionCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+        }
+
+        /**
+         * LOMPAT KE NOMOR TERTENTU
+         */
+        function jumpToQuestion(index) {
+            quizState.currentIndex = index;
+            renderCurrentQuestion();
+            // Tutup drawer mobile jika terbuka
+            document.getElementById('mobileNavDrawer').classList.add('hidden');
+        }
+
+        /**
+         * UPDATE INDIKATOR PROGRES
+         */
+        function updateProgressIndicators() {
+            const total = quizState.activeQuestions.length;
+            const answeredCount = Object.keys(quizState.answers).length;
+            document.getElementById('answeredCountBadge').textContent = answeredCount;
+            document.getElementById('sidebarAnsweredSummary').textContent = `${answeredCount}/${total}`;
+
+            const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+            document.getElementById('topProgressBar').style.width = `${pct}%`;
+        }
+
+        /**
+         * MERENDER GRID NAVIGASI NOMOR SOAL (DESKTOP & MOBILE)
+         */
+        function renderNavGrids() {
+            const desktopGrid = document.getElementById('desktopNavGrid');
+            const mobileGrid = document.getElementById('mobileNavGrid');
+            desktopGrid.innerHTML = '';
+            mobileGrid.innerHTML = '';
+
+            quizState.activeQuestions.forEach((q, idx) => {
+                const isCurrent = idx === quizState.currentIndex;
+                const isAnswered = Boolean(quizState.answers[q.id]);
+                const isFlagged = quizState.flagged.has(q.id);
+
+                let baseStyle = "h-10 rounded-xl font-bold text-xs flex items-center justify-center transition cursor-pointer ";
+                if (isFlagged) {
+                    baseStyle += "bg-amber-400 text-amber-950 hover:bg-amber-500 ";
+                } else if (isAnswered) {
+                    baseStyle += "bg-indigo-600 text-white hover:bg-indigo-700 ";
+                } else {
+                    baseStyle += "bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 ";
+                }
+
+                if (isCurrent) {
+                    baseStyle += "ring-2 ring-offset-1 ring-slate-900 ";
+                }
+
+                const btnDesktop = document.createElement('button');
+                btnDesktop.type = 'button';
+                btnDesktop.className = baseStyle;
+                btnDesktop.textContent = idx + 1;
+                btnDesktop.onclick = () => jumpToQuestion(idx);
+                desktopGrid.appendChild(btnDesktop);
+
+                const btnMobile = document.createElement('button');
+                btnMobile.type = 'button';
+                btnMobile.className = baseStyle;
+                btnMobile.textContent = idx + 1;
+                btnMobile.onclick = () => jumpToQuestion(idx);
+                mobileGrid.appendChild(btnMobile);
+            });
+        }
+
+        /**
+         * KONTROL BACAAN (FONT SIZE & COLLAPSE DI LAYAR KECIL)
+         */
+        function adjustPassageFont(delta) {
+            quizState.passageFontSize = Math.min(21, Math.max(13, quizState.passageFontSize + delta));
+            document.getElementById('passageBody').style.fontSize = `${quizState.passageFontSize}px`;
+        }
+
+        function togglePassageCollapse() {
+            quizState.passageCollapsed = !quizState.passageCollapsed;
+            const body = document.getElementById('passageBody');
+            const btn = document.getElementById('togglePassageBtn');
+            if (quizState.passageCollapsed) {
+                body.classList.add('hidden');
+                btn.textContent = 'Tampilkan Bacaan';
+            } else {
+                body.classList.remove('hidden');
+                btn.textContent = 'Sembunyikan';
+            }
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobileNavDrawer').classList.toggle('hidden');
+        }
+
+        /**
+         * KONFIRMASI SELESAI KUIS (CUSTOM MODAL - TANPA ALERT/CONFIRM)
+         */
+        function promptFinishQuiz() {
+            const total = quizState.activeQuestions.length;
+            const answered = Object.keys(quizState.answers).length;
+            const unanswered = total - answered;
+            const flaggedCount = quizState.flagged.size;
+
+            let msg = `Anda telah menjawab ${answered} dari ${total} soal.`;
+            if (unanswered > 0 || flaggedCount > 0) {
+                msg += ` Masih terdapat ${unanswered} soal belum dijawab` +
+                    (flaggedCount > 0 ? ` dan ${flaggedCount} soal ditandai ragu-ragu.` : `.`);
+            } else {
+                msg += ` Semua soal sudah dijawab. Yakin ingin mengakhiri dan melihat skor?`;
+            }
+
+            document.getElementById('confirmFinishMessage').textContent = msg;
+            const modal = document.getElementById('confirmFinishModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmFinishModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * MENGHITUNG SKOR & MENAMPILKAN HALAMAN HASIL
+         */
+        function finishQuiz() {
+            closeConfirmModal();
+            clearInterval(quizState.timerInterval);
+
+            const total = quizState.activeQuestions.length;
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let unansweredCount = 0;
+            let kaidahCorrect = 0;
+            let membacaCorrect = 0;
+            const wrongIds = [];
+
+            quizState.activeQuestions.forEach(q => {
+                const chosen = quizState.answers[q.id];
+                if (!chosen) {
+                    unansweredCount++;
+                    wrongIds.push(q.id);
+                } else if (chosen === q.answer) {
+                    correctCount++;
+                    if (q.id <= 25) kaidahCorrect++;
+                    else membacaCorrect++;
+                } else {
+                    incorrectCount++;
+                    wrongIds.push(q.id);
+                }
+            });
+
+            quizState.lastIncorrectIds = wrongIds;
+
+            // Skala nilai 0 - 100
+            const score = Math.round((correctCount / total) * 100);
+
+            // Tentukan Kategori TKBI sesuai tabel dokumen
+            let category = "";
+            let isPassed = score >= 60;
+            if (score >= 90) category = "Istimewa";
+            else if (score >= 80) category = "Sangat Unggul";
+            else if (score >= 70) category = "Unggul";
+            else if (score >= 60) category = "Madya";
+            else if (score >= 50) category = "Semenjana";
+            else if (score >= 40) category = "Marginal";
+            else category = "Terbatas";
+
+            // Tampilkan layar hasil
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('quizHeaderControls').classList.add('hidden');
+            document.getElementById('quizHeaderControls').classList.remove('flex');
+            document.getElementById('topProgressBarContainer').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            const banner = document.getElementById('resultBanner');
+            const passBadge = document.getElementById('passStatusBadge');
+            const recText = document.getElementById('resultRecommendationText');
+
+            if (total === 50) {
+                if (isPassed) {
+                    banner.className = "p-6 sm:p-10 text-white bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900";
+                    passBadge.textContent = "✓ LULUS STANDAR TKBI (≥ 60)";
+                    recText.textContent = `Selamat! Anda mencapai kategori ${category} (standar minimal kelulusan UIB adalah Madya / skor 60). Pada UAS, Anda berhak mengikuti tes esai tertulis.`;
+                } else {
+                    banner.className = "p-6 sm:p-10 text-white bg-gradient-to-br from-rose-600 via-rose-800 to-slate-900";
+                    passBadge.textContent = "✕ BELUM MENCAPAI BATAS LULUS (MADYA / 60)";
+                    recText.textContent = `Skor Anda berada pada kategori ${category} (di bawah skor minimal 60 / 30 soal benar). Sesuai ketentuan, peserta yang memperoleh skor di bawah 60 wajib mengikuti TKBI kembali saat UAS. Silakan ulangi latihan untuk meningkatkan skor Anda!`;
+                }
+            } else {
+                banner.className = "p-6 sm:p-10 text-white bg-gradient-to-br from-indigo-700 to-slate-900";
+                passBadge.textContent = "HASIL LATIHAN ULANG SOAL SALAH";
+                recText.textContent = `Anda berhasil menjawab benar ${correctCount} dari ${total} soal latihan ulang.`;
+            }
+
+            document.getElementById('resultCategoryTitle').textContent = `Kategori: ${category}`;
+            document.getElementById('finalScoreDisplay').textContent = score;
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statIncorrect').textContent = incorrectCount;
+            document.getElementById('statUnanswered').textContent = unansweredCount;
+            document.getElementById('statSectionBreakdown').textContent =
+                total === 50 ? `${kaidahCorrect}/25 • ${membacaCorrect}/25` : `${correctCount}/${total}`;
+
+            // Tombol Latih Ulang Soal yang Salah
+            const retryWrongBtn = document.getElementById('retryWrongBtn');
+            if (wrongIds.length > 0) {
+                retryWrongBtn.classList.remove('hidden');
+                retryWrongBtn.classList.add('flex');
+                document.getElementById('wrongCountBtn').textContent = wrongIds.length;
+            } else {
+                retryWrongBtn.classList.add('hidden');
+                retryWrongBtn.classList.remove('flex');
+            }
+
+            filterReview('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * MERENDER DAFTAR TINJAUAN JAWABAN & KUNCI RESMI
+         */
+        function filterReview(filterType) {
+            // Update tombol filter aktif
+            document.querySelectorAll('.review-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = "review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition";
+                } else {
+                    btn.className = "review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                }
+            });
+
+            const container = document.getElementById('reviewListContainer');
+            container.innerHTML = '';
+
+            const filtered = quizState.activeQuestions.filter(q => {
+                const chosen = quizState.answers[q.id];
+                if (filterType === 'correct') return chosen === q.answer;
+                if (filterType === 'incorrect') return chosen && chosen !== q.answer;
+                if (filterType === 'unanswered') return !chosen;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">Tidak ada soal pada kategori filter ini.</div>`;
+                return;
+            }
+
+            filtered.forEach(q => {
+                const chosen = quizState.answers[q.id];
+                const isCorrect = chosen === q.answer;
+                const isUnanswered = !chosen;
+
+                let statusBadge = '';
+                let cardBorder = 'border-slate-200';
+                if (isCorrect) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Benar</span>`;
+                    cardBorder = 'border-emerald-200';
+                } else if (isUnanswered) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">• Tidak Dijawab</span>`;
+                } else {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">✕ Salah</span>`;
+                    cardBorder = 'border-rose-200';
+                }
+
+                const optionsHtml = ['A', 'B', 'C', 'D'].map(optKey => {
+                    const isKey = optKey === q.answer;
+                    const isUser = optKey === chosen;
+                    let rowStyle = "p-3 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ";
+
+                    if (isKey) {
+                        rowStyle += "bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold";
+                    } else if (isUser && !isKey) {
+                        rowStyle += "bg-rose-50 border-rose-400 text-rose-950";
+                    } else {
+                        rowStyle += "bg-white border-slate-100 text-slate-600";
+                    }
+
+                    let tag = '';
+                    if (isKey) tag += `<span class="ml-auto shrink-0 px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold uppercase">Kunci Jawaban</span>`;
+                    if (isUser && !isKey) tag += `<span class="ml-auto shrink-0 px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold uppercase">Pilihan Anda</span>`;
+                    if (isUser && isKey) tag += `<span class="ml-auto shrink-0 px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold uppercase">Pilihan Anda</span>`;
+
+                    return `
+                        <div class="${rowStyle}">
+                            <span class="font-bold shrink-0">${optKey}.</span>
+                            <span class="flex-1">${q.options[optKey]}</span>
+                            ${tag}
+                        </div>
+                    `;
+                }).join('');
+
+                const item = document.createElement('div');
+                item.className = `p-5 rounded-2xl border ${cardBorder} bg-slate-50/40 space-y-3`;
+                item.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold">Soal #${q.id}</span>
+                            <span class="text-xs font-medium text-slate-500">${q.passageId ? `Kemahiran Membaca (Bacaan ${q.passageId})` : 'Pemahaman Kaidah'}</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    ${q.stimulus ? `<div class="p-3 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-700">${q.stimulus}</div>` : ''}
+                    ${q.stimulusHtml ? `<div class="p-3 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-700">${q.stimulusHtml}</div>` : ''}
+                    <p class="font-semibold text-sm sm:text-base text-slate-900">${q.prompt}</p>
+                    <div class="space-y-2 pt-1">${optionsHtml}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        /**
+         * ULANGI KUIS DARI AWAL (KEMBALI KE LAYAR PENGATURAN)
+         */
+        function restartQuizFull() {
+            clearInterval(quizState.timerInterval);
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * LATIH ULANG KHUSUS SOAL YANG SALAH / KOSONG
+         */
+        function retryIncorrectOnly() {
+            startQuiz('incorrect');
+        }
+
+        /**
+         * MODAL KRITERIA PENILAIAN
+         */
+        function toggleRubricModal(show) {
+            const modal = document.getElementById('rubricModal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        /**
+         * DUKUNGAN PINTASAN KEYBOARD (A/B/C/D & PANAH KIRI/KANAN)
+         */
+        document.addEventListener('keydown', (e) => {
+            const quizVisible = !document.getElementById('quizScreen').classList.contains('hidden');
+            const confirmOpen = !document.getElementById('confirmFinishModal').classList.contains('hidden');
+            if (!quizVisible || confirmOpen) return;
+
+            const key = e.key.toUpperCase();
+            if (['A', 'B', 'C', 'D'].includes(key)) {
+                selectAnswer(key);
+            } else if (e.key === 'ArrowRight') {
+                navigateQuestion(1);
+            } else if (e.key === 'ArrowLeft') {
+                navigateQuestion(-1);
+            }
+        });
+    </script>
+</body>
+</html>

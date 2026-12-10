@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif Bahasa Indonesia — Soal TKA 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for reading panels and question grid */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .passage-text p {
+      margin-bottom: 0.9rem;
+      line-height: 1.75;
+    }
+    .passage-text p:last-child {
+      margin-bottom: 0;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+          TKA
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Kuis Bahasa Indonesia — TKA 2027</h1>
+          <p class="text-xs text-slate-500 truncate" id="header-subtitle">30 Soal • Pilihan Ganda, Kompleks & Tabel Kategori</p>
+        </div>
+      </div>
+
+      <!-- Status & Controls (Visible during Quiz & Review) -->
+      <div id="header-controls" class="hidden items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Timer Badge -->
+        <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-display">00:00</span>
+        </div>
+
+        <!-- Progress Counter -->
+        <div class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-100">
+          <span id="answered-count">0</span> / 30 <span class="hidden sm:inline">Terjawab</span>
+        </div>
+
+        <!-- Question Grid Toggle Button -->
+        <button type="button" onclick="toggleDrawer(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-300 shadow-sm transition">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span class="hidden sm:inline">Nomor Soal</span>
+        </button>
+
+        <!-- Repeat / Reset Button -->
+        <button type="button" onclick="openConfirmModal('reset')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200 transition" title="Ulangi Kuis dari Awal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Ulangi</span>
+        </button>
+      </div>
+    </div>
+    <!-- Thin Progress Bar -->
+    <div id="top-progress-container" class="hidden w-full bg-slate-200 h-1">
+      <div id="top-progress-bar" class="bg-indigo-600 h-1 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== 1. START / INTRO SCREEN ==================== -->
+    <section id="start-screen" class="max-w-3xl mx-auto animate-fade-in">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-blue-700 px-6 sm:px-10 py-8 sm:py-10 text-white">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold mb-4">
+            Latihan Interaktif Berbasis CBT
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+            Soal Bahasa Indonesia — TKA 2027
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Uji pemahaman membaca teks informasi, karya sastra (cerpen & puisi), bagan konseptual, serta kebahasaan dan kata serapan secara interaktif. Dapat diulang kapan saja tanpa batas.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-10 space-y-6">
+          <!-- Info Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Jumlah Soal</div>
+              <div class="text-2xl font-extrabold text-slate-900">30 Butir</div>
+              <div class="text-xs text-slate-600 mt-1">Lengkap dengan teks bacaan & bagan</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Tipe Soal</div>
+              <div class="text-lg font-extrabold text-slate-900">3 Format TKA</div>
+              <div class="text-xs text-slate-600 mt-1">PG Tunggal, PG Kompleks, & Tabel B/S</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Pengulangan</div>
+              <div class="text-lg font-extrabold text-emerald-700">Tak Terbatas</div>
+              <div class="text-xs text-slate-600 mt-1">Skor otomatis & kunci jawaban lengkap</div>
+            </div>
+          </div>
+
+          <!-- Mode Selection -->
+          <div class="space-y-3">
+            <label class="block text-sm font-bold text-slate-800">Pilih Mode Pengerjaan:</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="mode-btn-exam" onclick="selectMode('exam')" class="text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-indigo-950 text-sm">Mode Simulasi Ujian</span>
+                  <span class="w-4 h-4 rounded-full border-4 border-indigo-600 bg-white"></span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Kerjakan seluruh 30 soal terlebih dahulu, lalu lihat skor akhir dan ulasan kunci jawaban setelah selesai.
+                </p>
+              </button>
+
+              <button type="button" id="mode-btn-practice" onclick="selectMode('practice')" class="text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-300 bg-white transition">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-slate-900 text-sm">Mode Latihan (Cek Langsung)</span>
+                  <span class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white"></span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Tersedia tombol <strong>"Cek Jawaban"</strong> di setiap soal untuk langsung mengetahui kunci jawaban saat berlatih.
+                </p>
+              </button>
+            </div>
+          </div>
+
+          <!-- History Banner (if user already attempted) -->
+          <div id="previous-attempt-banner" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-emerald-900">
+              <span class="font-bold">Riwayat Terakhir:</span> Skor <span id="prev-score-text" class="font-extrabold">0</span>/30 (<span id="prev-percent-text">0%</span>)
+            </div>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Siap diulang</span>
+          </div>
+
+          <!-- Start Action -->
+          <div class="pt-2">
+            <button type="button" onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+              <span>Mulai Kerjakan Kuis</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="hidden animate-fade-in">
+      <div id="quiz-layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Reading Passage (Shown only when question has a passage) -->
+        <div id="passage-column" class="lg:col-span-6 bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden lg:sticky lg:top-20">
+          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+              <h3 id="passage-label" class="text-xs sm:text-sm font-bold text-slate-800">Teks Bacaan</h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="adjustFontSize(-1)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100" title="Perkecil Teks">A-</button>
+              <button type="button" onclick="adjustFontSize(1)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100" title="Perbesar Teks">A+</button>
+              <button type="button" onclick="toggleMobilePassage()" id="toggle-passage-btn" class="lg:hidden px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold">
+                Sembunyikan
+              </button>
+            </div>
+          </div>
+          <div id="passage-body" class="p-5 sm:p-6 max-h-[55vh] lg:max-h-[calc(100vh-11rem)] overflow-y-auto font-serif text-slate-800 text-[15px] passage-text">
+            <!-- Passage HTML injected here -->
+          </div>
+        </div>
+
+        <!-- Right Column (or Full Centered Column when no passage): Question Card -->
+        <div id="question-column" class="lg:col-span-6 space-y-4">
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7">
+            <!-- Question Header Metadata -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-extrabold">
+                  Soal No. <span id="q-number">1</span>
+                </span>
+                <span id="q-type-badge" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
+                  Pilihan Ganda
+                </span>
+              </div>
+
+              <!-- Flag Doubtful Toggle -->
+              <button type="button" id="flag-btn" onclick="toggleFlag()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-800 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <span id="flag-btn-text">Ragu-ragu</span>
+              </button>
+            </div>
+
+            <!-- Question Stem -->
+            <div id="q-stem" class="text-slate-900 text-sm sm:text-base font-medium leading-relaxed mb-6 space-y-3">
+              <!-- Stem injected here -->
+            </div>
+
+            <!-- Options / Matrix Area -->
+            <div id="q-options-container" class="space-y-3">
+              <!-- Options injected here -->
+            </div>
+
+            <!-- Instant Check Feedback Box (Practice Mode or Review) -->
+            <div id="instant-feedback-box" class="hidden mt-6 p-4 rounded-2xl border text-sm">
+              <!-- Feedback injected here -->
+            </div>
+
+            <!-- Practice Mode Check Button -->
+            <div id="practice-check-wrapper" class="hidden mt-5 pt-4 border-t border-slate-100 flex justify-end">
+              <button type="button" onclick="checkCurrentQuestion()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                Cek Jawaban Soal Ini
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Bar -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 flex items-center justify-between gap-3">
+            <button type="button" id="prev-btn" onclick="navigateQuestion(-1)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 text-xs sm:text-sm font-bold transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <button type="button" onclick="toggleDrawer(true)" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 transition">
+              <span id="nav-progress-label">Soal 1 dari 30</span>
+            </button>
+
+            <button type="button" id="next-btn" onclick="navigateQuestion(1)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              <span>Selanjutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button type="button" id="finish-btn" onclick="openConfirmModal('submit')" class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              <span>Selesai & Nilai</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS & REVIEW SCREEN ==================== -->
+    <section id="result-screen" class="hidden max-w-5xl mx-auto space-y-6 animate-fade-in">
+      <!-- Score Summary Card -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 px-6 sm:px-10 py-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-left space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+              Hasil Evaluasi Kuis TKA 2027
+            </span>
+            <h2 id="result-grade-title" class="text-2xl sm:text-3xl font-extrabold">Luar Biasa!</h2>
+            <p id="result-grade-desc" class="text-slate-300 text-sm max-w-lg">
+              Anda telah menyelesaikan seluruh soal Bahasa Indonesia. Periksa rincian jawaban dan pembahasan di bawah ini.
+            </p>
+          </div>
+
+          <!-- Score Circle -->
+          <div class="flex items-center gap-5 bg-white/10 backdrop-blur px-6 py-4 rounded-2xl border border-white/15 shrink-0">
+            <div class="text-center">
+              <div class="text-xs uppercase tracking-wider text-indigo-200 font-semibold">Nilai Akhir</div>
+              <div id="result-score-percent" class="text-4xl sm:text-5xl font-black text-white mt-0.5">0</div>
+            </div>
+            <div class="h-12 w-px bg-white/20"></div>
+            <div class="space-y-1 text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-emerald-300 font-semibold">
+                <span>✓ Benar:</span>
+                <span id="result-correct-count" class="font-extrabold">0</span>
+              </div>
+              <div class="flex items-center gap-2 text-rose-300 font-semibold">
+                <span>✕ Salah:</span>
+                <span id="result-wrong-count" class="font-extrabold">0</span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-300">
+                <span>⏱ Waktu:</span>
+                <span id="result-time-taken" class="font-semibold">00:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Repeat & Filter Bar -->
+        <div class="p-4 sm:px-8 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="filterReview('all')" id="filter-all" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold transition">
+              Semua Soal (30)
+            </button>
+            <button type="button" onclick="filterReview('correct')" id="filter-correct" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-bold transition">
+              Benar (<span id="filter-correct-num">0</span>)
+            </button>
+            <button type="button" onclick="filterReview('wrong')" id="filter-wrong" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-bold transition">
+              Salah (<span id="filter-wrong-num">0</span>)
+            </button>
+          </div>
+
+          <button type="button" onclick="restartQuizImmediate()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Ulangi Kuis Sekarang</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div id="review-list" class="space-y-4">
+        <!-- Review cards injected here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== QUESTION NAVIGATOR DRAWER ==================== -->
+  <div id="nav-drawer-backdrop" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs hidden" onclick="toggleDrawer(false)"></div>
+  <aside id="nav-drawer" class="fixed top-0 right-0 z-50 h-full w-80 sm:w-96 bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h3 class="font-bold text-slate-900 text-base">Daftar Nomor Soal</h3>
+        <p class="text-xs text-slate-500">Klik nomor untuk berpindah cepat</p>
+      </div>
+      <button type="button" onclick="toggleDrawer(false)" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Legend -->
+    <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-2 text-xs text-slate-600">
+      <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-indigo-600"></span> Sedang dibuka</div>
+      <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-500"></span> Sudah dijawab</div>
+      <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-amber-400"></span> Ragu-ragu</div>
+      <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-white border border-slate-300"></span> Belum dijawab</div>
+    </div>
+
+    <!-- Number Grid -->
+    <div class="p-5 flex-1 overflow-y-auto">
+      <div id="question-grid" class="grid grid-cols-5 gap-2.5">
+        <!-- 30 buttons generated by JS -->
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-slate-200 bg-slate-50">
+      <button type="button" onclick="toggleDrawer(false); openConfirmModal('submit');" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+        Kumpulkan & Lihat Hasil
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade-in">
+      <div id="modal-icon" class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-2">Konfirmasi</h3>
+      <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-6">Apakah Anda yakin?</p>
+      <div class="flex items-center justify-end gap-3">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+          Batal
+        </button>
+        <button type="button" id="modal-confirm-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DIAGRAM ZOOM MODAL (FOR QUESTION 11) ==================== -->
+  <div id="diagram-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-xs" onclick="closeDiagramModal()">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-3">
+        <h4 id="diagram-modal-title" class="font-bold text-slate-900 text-base">Perbesar Bagan</h4>
+        <button type="button" onclick="closeDiagramModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="diagram-modal-content" class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- ==================== QUIZ DATA & LOGIC ==================== -->
+  <script>
+    // 1. Shared Reading Passages (Preserved verbatim from Soal TKA 2027.docx)
+    const PASSAGES = {
+      p1_4: {
+        title: 'Bacalah Teks berikut untuk soal nomor 1 s.d. 4',
+        html: `
+          <p>Lautan mengalami ancaman pemanasan dan menjadi semakin asam karena kita terus memompa lebih banyak CO<sub>2</sub> ke atmosfer. Selain itu, lautan juga menghadapi ancaman lain dari manusia, yakni penggunaan plastik. Kehidupan modern saat ini didominasi oleh kemasan makanan berbahan plastik yang diolah dengan teknologi tinggi dan digunakan setiap hari oleh masyarakat. Dalam sebuah laporan telah disebutkan bahwa pada tahun 2050 sampah plastik di laut akan lebih banyak daripada jumlah ikan apabila kecenderungan ini terus berlanjut. Hal tersebut merupakan sebuah ancaman besar.</p>
+          <p>Dibutuhkan tindakan skala besar untuk berpindah dari kecenderungan tersebut mengingat banyak pihak yang terlibat dalam bidang pekerjaan ini. Masyarakat sektor swasta dan masyarakat sipil perlu mobilisasi untuk menangkap peluang ekonomi lain di luar dari pengelolaan plastik.</p>
+          <p>Solusi tersebut tidak mudah. Fakta bahwa harga minyak yang rendah mengakibatkan biaya yang dibutuhkan untuk daur ulang plastik jauh lebih mahal daripada memproduksi yang baru. Kondisi lain yang menunjukkan ekonomi di negara berkembang tumbuh lebih besar menjadikan penggunaan plastik juga meningkat. Solusi yang dibutuhkan adalah cara kita menggunakan plastik. Misalnya dengan mengurangi penggunaan plastik dalam kemasan atau menggunakannya kembali sebanyak yang kita bisa.</p>
+          <p>Produsen plastik juga dapat membantu dalam pengelolaan plastik, seperti memproduksi barang-barang plastik yang dapat digunakan kembali atau beralih ke plastik yang dapat dijadikan kompos. Solusi apa pun akan membawa perubahan besar dalam cara menggunakan produk yang terbuat dari plastik.</p>
+        `
+      },
+      p5_7: {
+        title: 'Bacalah Teks berikut untuk soal nomor 5 s.d. 7',
+        html: `
+          <p>“E...gurumu itu orang desa ini juga. Pasti tahu bahwa saat ini musim <em>maddongi</em> (mengusir burung saat buah padi mulai menguning). Besok kau menghadap, sampaikan bahwa kau membantu Ayah di sawah. Nah, pasti gurumu mengerti mengapa kamu tidak ke sekolah.”</p>
+          <p>Aku terpana. Jawaban Ayah benar-benar membuatku hampir menangis histeris. Bagaimana tidak. Lomba semakin dekat, sementara masih banyak materi yang belum aku paham. Terbayang aku akan hancur dan tidak bisa bersaing dengan siswa sekolah lain. Ingin rasanya aku berteriak agar Ayahku tahu bagaimana kacaunya pikiranku. Namun, aku sadar bahwa ini adalah perbuatan yang tidak akan menyelesaikan masalah. Malah akan semakin membuat Ayahku geram. Otakku terus berpikir untuk mencari solusi terbaik. Sambil berjalan mengikuti Ayah dari belakang, aku mulai menyusun strategi. “Bagaimana kalau aku ke rumah <em>iyye</em>-ku (nenek), menyampaikan masalahku ini. Ya, hanya dia yang mampu menundukkan Ayah.”</p>
+          <p>Esok harinya, sepulang sekolah, kuayunkan sepedaku menuju rumah <em>iyye</em>-ku.</p>
+          <p>“Kenapa kamu lesu?” <em>Iyye</em> menanyakan keadaanku. Aku pun menceritakan semuanya kepada <em>iyye</em>.</p>
+          <p>“Ya sudah, tidak usah sedih. Nanti kusampaikan pada ayahmu. Kau ke dalam, makan dulu, baru pulang,” ujar <em>iyye</em>-ku.</p>
+          <p class="text-right italic text-slate-600 text-sm mt-2">(<em>Piala di Atas Dangau</em>, Muhammad Isrul, dengan penyesuaian)</p>
+        `
+      },
+      p8_10: {
+        title: 'Teks untuk soal nomor 8 s.d. 10',
+        html: `
+          <div class="mb-4 pb-4 border-b border-slate-200">
+            <h4 class="font-sans font-bold text-indigo-900 text-sm uppercase tracking-wide mb-2">Teks 1</h4>
+            <p>Rhodamin B adalah zat pewarna yang tersedia di pasar untuk industri tekstil. Zat ini sering disalahgunakan sebagai zat pewarna makanan dan kosmetik di berbagai negara. Jenis makanan yang mengandung Rhodamin B di antaranya kerupuk, terasi, dan makanan ringan. Zat ini juga banyak ditemukan pada kembang gula, sirup, manisan, dawet, bubur, ikan asap, dan cendol. Tampilan makanan yang menggunakan zat ini cenderung menarik dan terkesan menawarkan cita rasa tinggi sehingga ketika harga jualnya tidak semahal tampilannya, banyak yang tertarik untuk membeli dan mengonsumsinya. Zat ini paling berbahaya bila dikonsumsi karena menyebabkan gangguan pada fungsi hati, bahkan kanker hati. Apabila mengonsumsi makanan yang mengandung Rhodamin B, dalam tubuh akan terjadi penumpukan lemak sehingga lama-kelamaan jumlahnya akan terus bertambah. Dampaknya baru akan kelihatan setelah puluhan tahun kemudian. Jika sudah masuk dalam tubuh, akan mengendap pada jaringan hati dan lemak, tidak dapat dikeluarkan, dan dalam jangka waktu lama bisa bersifat karsinogenik.</p>
+          </div>
+          <div>
+            <h4 class="font-sans font-bold text-indigo-900 text-sm uppercase tracking-wide mb-2">Teks 2</h4>
+            <p>Rhodamin B berbentuk serbuk kristal, berwarna hijau atau ungu kemerahan, tidak berbau, dan dalam larutan akan berwarna merah terang berpendar atau berfluoresensi. Rhodamin B merupakan zat warna golongan <em>xanthenes dyes</em>, dan digunakan pada industri tekstil dan kertas, sebagai pewarna kain, kosmetika, produk pembersih mulut, dan sabun. Rhodamin B memiliki berbagai nama lain, antara lain: <em>Tetra ethyl rhodamin</em>; <em>Rheoninine B, D, &amp; C</em>; <em>Red No. 19</em>; <em>Food Red 15</em>; <em>ADC Rhodamine B</em>; <em>Aizen Rhodamine</em>; dan <em>Brilliant Pink B</em>. Rhodamin B mengandung senyawa klorin (Cl) yang merupakan senyawa halogen yang berbahaya dan reaktif. Jika tertelan, senyawa ini akan berusaha mencapai kestabilan dalam tubuh dengan cara mengikat senyawa lain dalam tubuh. Mengonsumsi bahan pangan yang mengandung Rhodamin B dalam jangka panjang dapat terakumulasi di dalam tubuh dan dapat menyebabkan gejala pembesaran hati dan ginjal, gangguan fungsi hati, kerusakan hati, gangguan fisiologis tubuh, bahkan dapat menyebabkan timbulnya kanker hati.</p>
+          </div>
+        `
+      },
+      p11_13: {
+        title: 'Teks Bacaan (Soal Nomor 11 s.d. 13)',
+        html: `
+          <h4 class="font-sans font-bold text-slate-900 text-base mb-3">Dampak Ekonomi Digital terhadap Pertumbuhan Usaha Kecil dan Menengah (UKM)</h4>
+          <p>Ekonomi digital telah membawa perubahan besar dalam berbagai aspek bisnis, terutama bagi Usaha Kecil dan Menengah (UKM). Dengan adanya teknologi digital, UKM kini memiliki peluang lebih besar untuk berkembang dan bersaing di pasar yang lebih luas. Transformasi ini didorong oleh beberapa faktor utama, seperti perkembangan <em>e-commerce</em>, sistem pembayaran digital, pemasaran berbasis data, serta pemanfaatan teknologi berbasis kecerdasan buatan (<em>artificial intelligence</em>).</p>
+          <p>Salah satu perubahan signifikan dalam ekonomi digital adalah kemudahan akses ke platform <em>e-commerce</em>. UKM yang sebelumnya hanya mengandalkan toko fisik kini dapat menjual produknya melalui berbagai <em>marketplace</em> daring. Hal ini memungkinkan mereka menjangkau konsumen di luar wilayah lokal, bahkan hingga ke pasar internasional. Dengan biaya operasional yang lebih rendah dibandingkan toko fisik, UKM dapat mengalokasikan dana untuk inovasi dan peningkatan kualitas produk. Selain itu, sistem pengiriman yang semakin efisien memungkinkan UKM memenuhi pesanan dengan lebih cepat dan tepat waktu.</p>
+          <p>Selain akses pasar yang lebih luas, sistem pembayaran digital juga telah meningkatkan efisiensi transaksi keuangan. Penggunaan dompet digital dan pembayaran nontunai tidak hanya mempermudah konsumen dalam berbelanja, tetapi juga membantu UKM dalam mencatat keuangan secara lebih akurat. Keuntungan lain dari ekonomi digital adalah strategi pemasaran berbasis data. Melalui analisis data pelanggan, UKM dapat memahami tren pasar dan perilaku konsumen dengan lebih baik. Misalnya, penggunaan iklan digital yang ditargetkan memungkinkan UKM menjangkau segmen pasar yang lebih spesifik sehingga efektivitas promosi meningkat.</p>
+          <p>Meskipun menawarkan banyak manfaat, transformasi digital juga menghadirkan tantangan. UKM harus mampu beradaptasi dengan perkembangan teknologi dan meningkatkan literasi digital agar tetap kompetitif. Selain itu, keamanan data menjadi aspek penting yang harus diperhatikan dalam menjalankan bisnis secara digital untuk menghindari risiko peretasan dan penyalahgunaan informasi pelanggan. Dengan segala peluang dan tantangannya, ekonomi digital telah menjadi faktor kunci dalam mendorong pertumbuhan UKM. Jika dikelola dengan baik, digitalisasi dapat menjadi pendorong utama bagi keberlanjutan dan daya saing usaha kecil di era modern ini.</p>
+          <p class="text-xs font-sans text-slate-500 mt-2">(Sumber: Kementerian Koperasi dan UKM Republik Indonesia)</p>
+        `
+      },
+      p14_16: {
+        title: 'Teks Bacaan (Soal Nomor 14 s.d. 16)',
+        html: `
+          <p>Hampir 25 tahun lalu kami berpisah karena keluarga saya harus <em>boyongan</em> ke kota tempat kerja Ayah yang baru di luar pulau. Tak satupun barang tertinggal di rumah lama. Begitu juga dengan sahabatku, kami harus berpisah.</p>
+          <p>Bertemu dengannya setelah sekian lama, mengingatkan kembali pada pengalaman kami dahulu. Pengalaman yang menjadikan dia, walau tidak setiap waktu, selalu lekat di ingatan saya. Tentu dia mengingatnya pula, bahkan saya yakin rasa yang diidapnya lebih besar efeknya. Karena sebagai seorang sahabat, dia jelas jauh lebih tulus dan setia daripada saya. Tak terasa mata saya mulai berkaca-kaca.</p>
+          <p>Saat malam itu saya berada di sini, memperhatikannya belajar. Selesai belajar, dia menyuruh saya pulang karena hendak pergi mencari jangkrik. Saya langsung menyatakan ingin ikut, tapi dia keberatan. Ayah dan ibunya pun melarang. Saya sering mendengar cerita mengasyikan anak-anak beramai-ramai berangkat ke sawah selepas isya untuk mencari jangkrik. Sayang, Ayah tidak pernah membolehkan saya. Tapi malam itu saya nekat dan sahabat saya itu akhirnya tidak kuasa menolak. ”Tidak ganti baju?” tanya saya heran begitu dia langsung memimpin untuk berangkat. Itu hari Jumat. Seragam coklat Pramuka yang dikenakannya sejak pagi masih akan terpakai untuk bersekolah sehari lagi. Dia memang tidak memiliki banyak pakaian hingga seragam sekolah biasa dipakai kapan saja. Tapi memakainya untuk pergi ke sawah mencari jangkrik, rasanya sangat tidak elok.</p>
+          <p>Saya mengambil alih obor dari tangannya. Rasanya belum terlalu lama kami berada di sana dan bumbung baru terisi beberapa ekor jangkrik ketika tiba-tiba angin berubah perangai. Kaget, pantat obor itu justru saya angkat tinggi-tinggi sehingga minyak mendorong sumbunya terlepas. Api dengan cepat berpindah membakar punggung saya! Terdengar teriakannya sembari melepaskan seragam coklatnya untuk dipakai menyabet punggung saya. Baju yang saya kenakan habis sepertiganya. Sahabat saya itu tanggap melingkupi tubuh saya dengan seragam coklatnya melihat saya mulai menangis dan menggigil antara kesakitan dan kedinginan. Sadar saya membutuhkan pertolongan secepatnya, dia menggendong saya lalu berlari sembari membujuk-bujuk saya untuk tetap tenang. Napasnya memburu kelelahan, tapi rasa tanggung jawab yang besar seperti memberinya kekuatan berlipat untuk tetap bersama saya.</p>
+          <p class="text-right italic text-slate-600 text-sm mt-2">(Kutipan Cerpen <em>Seragam</em> karya Aris Kurniawan Basuki dengan penyesuaian)</p>
+        `
+      },
+      p17_20: {
+        title: 'Teks untuk soal nomor 17 s.d. 20!',
+        html: `
+          <p>(1) Perubahan iklim yang semakin nyata dan ancaman terhadap kelestarian bumi menuntut kita untuk mencari solusi efektif dalam menjaga keseimbangan alam. (2) Salah satu solusi yang paling menjanjikan adalah penggunaan teknologi hijau. (3) Teknologi hijau juga dikenal sebagai teknologi ramah lingkungan. (4) Teknologi ini merupakan inovasi yang dirancang untuk mengatasi berbagai tantangan lingkungan global, terutama terkait dengan perubahan iklim.</p>
+          <p>(1) Perubahan iklim, yang dipicu oleh peningkatan emisi gas rumah kaca akibat aktivitas manusia, menyebabkan cuaca ekstrem, suhu global yang meningkat, dan naiknya permukaan air laut. (2) Hal tersebut juga memicu deforestasi, polusi, dan mengancam keberagaman hayati di seluruh dunia. (3) Oleh karena itu, kita harus mengambil langkah tegas agar dampak perubahan iklim ini tidak semakin parah. (4) Teknologi hijau seperti energi terbarukan (tenaga surya, angin) dapat mengurangi ketergantungan pada bahan bakar fosil yang menjadi penyebab utama emisi gas rumah kaca planet ini.</p>
+          <p>(1) Teknologi hijau juga sangat penting dalam upaya adaptasi terhadap dampak perubahan iklim yang sudah tidak bisa dihindari. (2) Sistem pertanian presisi, infrastruktur tahan bencana alam, serta teknologi untuk menginvestigasi banjir dan kekeringan adalah contoh bagaimana teknologi hijau bisa membantu masyarakat beradaptasi dengan kondisi yang berubah.</p>
+          <p>(1) Dengan kondisi bumi yang semakin menghadapi tantangan besar, seperti pemanasan global, polusi, kelangkaan sumber daya, dan hilangnya keanekaragaman hayati, penerapan teknologi hijau adalah keharusan. (2) Melalui teknologi hijau, kita dapat mengurangi dampak negatif terhadap lingkungan dan memperbaiki kualitas hidup.</p>
+          <p class="text-xs font-sans text-slate-500 mt-2">Sumber: https://www.rri.co.id/iptek/1281411/</p>
+        `
+      },
+      p21_23: {
+        title: 'Kutipan puisi untuk soal nomor 21-23!',
+        html: `
+          <div class="bg-slate-50/80 p-5 rounded-2xl border border-slate-200/80">
+            <h4 class="font-bold text-slate-900 text-lg mb-4">Huesca</h4>
+            <div class="space-y-4 text-slate-800 leading-relaxed">
+              <div>
+                <div>jiwa di dunia yang hilang jiwa</div>
+                <div>jiwa sayang, kenangan padamu adalah derita di sisiku</div>
+                <div>bayangan yang bikin tinjauan beku</div>
+              </div>
+              <div>
+                <div>angin bangkit ketika senja ngingatkan musim gugur akan tiba</div>
+                <div>aku cemas bisa kehilangan kau</div>
+                <div>aku cemas pada kecemasanku sendiri</div>
+              </div>
+              <div>
+                <div>di batu penghabisan ke Huesca</div>
+                <div>batas terakhir dari kebanggaan kita</div>
+                <div>kenanglah sayang, dengan mesra</div>
+                <div>kau kubayangkan di sisiku ada</div>
+              </div>
+              <div>
+                <div>dan jika untung malang menghamparkan aku dalam kuburan dangkal</div>
+                <div>ingatlah sebisamu segala yang indah dan cintaku yang kekal</div>
+              </div>
+            </div>
+            <p class="text-xs font-sans italic text-slate-500 mt-5">(Puisi <em>Huesca</em> karya John Cornford diterjemahkan oleh Chairil Anwar)</p>
+          </div>
+        `
+      }
+    };
+
+    // 2. Crisp Inline SVG Diagrams for Question 11 (Reproducing images A - E accurately)
+    const DIAGRAMS_Q11 = {
+      A: `
+        <svg viewBox="0 0 560 320" class="w-full h-auto max-h-60 mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+            </marker>
+          </defs>
+          <!-- Center Circle -->
+          <circle cx="280" cy="160" r="64" fill="#e8eff7" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="280" y="155" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="16" fill="#0f172a">Ekonomi</text>
+          <text x="280" y="177" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="16" fill="#0f172a">Digital</text>
+
+          <!-- Top Left Box -->
+          <rect x="20" y="22" width="165" height="72" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="102" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Dampak</text>
+          <text x="102" y="73" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">ekonomi digital</text>
+          <line x1="125" y1="94" x2="215" y2="136" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowA)"/>
+
+          <!-- Top Right Box -->
+          <rect x="375" y="22" width="165" height="72" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="457" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Manfaat teknis</text>
+          <text x="457" y="73" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">yang diperoleh</text>
+          <line x1="435" y1="94" x2="345" y2="136" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowA)"/>
+
+          <!-- Bottom Left Box -->
+          <rect x="20" y="218" width="175" height="82" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="107" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Tantangan</text>
+          <text x="107" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">adaptasi teknologi</text>
+          <text x="107" y="280" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">dan keamanan</text>
+          <text x="107" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">digital</text>
+          <line x1="125" y1="218" x2="215" y2="182" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowA)"/>
+
+          <!-- Bottom Right Box -->
+          <rect x="370" y="218" width="170" height="82" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="455" y="247" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Peluang</text>
+          <text x="455" y="266" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">pertumbuhan dan</text>
+          <text x="455" y="285" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">berkelanjutan UKM</text>
+          <line x1="435" y1="218" x2="345" y2="182" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowA)"/>
+        </svg>
+      `,
+      B: `
+        <svg viewBox="0 0 560 320" class="w-full h-auto max-h-60 mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+            </marker>
+          </defs>
+          <circle cx="280" cy="160" r="64" fill="#e8eff7" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="280" y="155" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="16" fill="#0f172a">Peluang</text>
+          <text x="280" y="177" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="16" fill="#0f172a">UKM</text>
+
+          <rect x="20" y="22" width="165" height="74" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="102" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Dukungan</text>
+          <text x="102" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">pemerintah</text>
+          <text x="102" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">daerah</text>
+          <line x1="125" y1="96" x2="215" y2="136" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowB)"/>
+
+          <rect x="375" y="22" width="165" height="74" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="457" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Promosi</text>
+          <text x="457" y="74" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">pariwisata lokal</text>
+          <line x1="435" y1="96" x2="345" y2="136" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowB)"/>
+
+          <rect x="20" y="220" width="165" height="74" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="102" y="253" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Peningkatan</text>
+          <text x="102" y="272" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">ekspor</text>
+          <line x1="125" y1="220" x2="215" y2="182" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowB)"/>
+
+          <rect x="375" y="220" width="165" height="74" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="457" y="253" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Digitalisasi</text>
+          <text x="457" y="272" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">layanan publik</text>
+          <line x1="435" y1="220" x2="345" y2="182" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowB)"/>
+        </svg>
+      `,
+      C: `
+        <svg viewBox="0 0 560 360" class="w-full h-auto max-h-64 mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+            </marker>
+          </defs>
+          <!-- Top Box -->
+          <rect x="200" y="12" width="160" height="58" rx="12" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="280" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Akses</text>
+          <text x="280" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-style="italic" font-size="13.5" fill="#0f172a">marketplace</text>
+          <line x1="280" y1="70" x2="280" y2="104" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arrowC)"/>
+
+          <!-- Center Circle -->
+          <circle cx="280" cy="172" r="64" fill="#e8eff7" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="280" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13.5" fill="#0f172a">Ekonomi</text>
+          <text x="280" y="169" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13.5" fill="#0f172a">berbasis</text>
+          <text x="280" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13.5" fill="#0f172a">teknologi</text>
+          <text x="280" y="203" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13.5" fill="#0f172a">informasi</text>
+
+          <!-- Left Box -->
+          <rect x="18" y="142" width="155" height="60" rx="12" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="95" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Pertumbuhan</text>
+          <text x="95" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">UKM</text>
+          <line x1="216" y1="172" x2="177" y2="172" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arrowC)"/>
+
+          <!-- Right Top Box -->
+          <rect x="387" y="138" width="155" height="60" rx="12" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="464" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Pembayaran</text>
+          <text x="464" y="182" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">nontunai</text>
+          <line x1="344" y1="168" x2="383" y2="168" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arrowC)"/>
+
+          <!-- Right Bottom Box -->
+          <rect x="387" y="222" width="155" height="60" rx="12" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="464" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Analisis prilaku</text>
+          <text x="464" y="266" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">konsumen</text>
+          <line x1="464" y1="198" x2="464" y2="222" stroke="#0f172a" stroke-width="2.2"/>
+
+          <!-- Bottom Box -->
+          <rect x="200" y="286" width="160" height="58" rx="12" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="280" y="312" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Keterbatasan</text>
+          <text x="280" y="330" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">jangkauan</text>
+          <line x1="280" y1="236" x2="280" y2="282" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arrowC)"/>
+
+          <!-- Connecting L-arrows to bottom box -->
+          <polyline points="95,202 95,315 196,315" fill="none" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arrowC)"/>
+          <polyline points="464,282 464,315 364,315" fill="none" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arrowC)"/>
+        </svg>
+      `,
+      D: `
+        <svg viewBox="0 0 560 340" class="w-full h-auto max-h-60 mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Connectors -->
+          <line x1="280" y1="86" x2="280" y2="112" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="168" y1="172" x2="218" y2="172" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="342" y1="172" x2="392" y2="172" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="280" y1="234" x2="280" y2="262" stroke="#0f172a" stroke-width="2.2"/>
+          <line x1="328" y1="212" x2="398" y2="256" stroke="#0f172a" stroke-width="2.2"/>
+
+          <!-- Center Circle -->
+          <circle cx="280" cy="172" r="62" fill="#e8eff7" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="280" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14.5" fill="#0f172a">Peluang</text>
+          <text x="280" y="175" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14.5" fill="#0f172a">UKM</text>
+          <text x="280" y="194" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14.5" fill="#0f172a">tradisional</text>
+
+          <!-- Top Oval -->
+          <ellipse cx="280" cy="52" rx="76" ry="34" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="280" y="57" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Toko fisik</text>
+
+          <!-- Left Oval -->
+          <ellipse cx="92" cy="172" rx="76" ry="36" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="92" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Solusi pelatihan</text>
+          <text x="92" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-style="italic" font-size="13.5" fill="#0f172a">offline</text>
+
+          <!-- Right Oval -->
+          <ellipse cx="468" cy="172" rx="76" ry="36" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="468" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Penjualan</text>
+          <text x="468" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">langsung</text>
+
+          <!-- Bottom Oval -->
+          <ellipse cx="280" cy="296" rx="76" ry="34" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="280" y="292" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Tantangan</text>
+          <text x="280" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">digitalisasi</text>
+
+          <!-- Bottom Right Oval -->
+          <ellipse cx="458" cy="276" rx="74" ry="34" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="458" y="272" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">Ketepatan</text>
+          <text x="458" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="#0f172a">jangkauan</text>
+        </svg>
+      `,
+      E: `
+        <svg viewBox="0 0 560 340" class="w-full h-auto max-h-60 mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Connectors -->
+          <line x1="280" y1="82" x2="280" y2="108" stroke="#0f172a" stroke-width="2.4"/>
+          <line x1="170" y1="170" x2="218" y2="170" stroke="#0f172a" stroke-width="2.4"/>
+          <line x1="342" y1="170" x2="390" y2="170" stroke="#0f172a" stroke-width="2.4"/>
+          <line x1="280" y1="232" x2="280" y2="258" stroke="#0f172a" stroke-width="2.4"/>
+
+          <!-- Center Circle -->
+          <circle cx="280" cy="170" r="62" fill="#e8eff7" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="280" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="16" fill="#0f172a">Inovasi</text>
+          <text x="280" y="187" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="16" fill="#0f172a">UKM</text>
+
+          <!-- Top Box -->
+          <rect x="200" y="18" width="160" height="64" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="280" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-style="italic" font-size="14.5" fill="#0f172a">e-Commerce</text>
+
+          <!-- Left Box -->
+          <rect x="14" y="138" width="156" height="64" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="92" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Literasi</text>
+          <text x="92" y="185" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Keuangan</text>
+
+          <!-- Right Box -->
+          <rect x="390" y="138" width="156" height="64" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="468" y="175" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Promosi digital</text>
+
+          <!-- Bottom Box -->
+          <rect x="200" y="258" width="160" height="64" rx="14" fill="#e8eff7" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="280" y="286" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">Sertifikasi halal</text>
+          <text x="280" y="305" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">produk lokal</text>
+        </svg>
+      `
+    };
+
+    // 3. Complete 30 Questions Array (Preserving exact texts, options, tables, and answer keys)
+    const QUESTIONS = [
+      {
+        id: 1,
+        passageId: 'p1_4',
+        type: 'single',
+        stem: '<p>Makna istilah <em>mobilisasi</em> pada paragraf kedua teks tersebut adalah ....</p>',
+        options: [
+          { key: 'A', text: 'bergerak bersama' },
+          { key: 'B', text: 'melangkah cepat' },
+          { key: 'C', text: 'beradu cepat' },
+          { key: 'D', text: 'mengatur bersama' },
+          { key: 'E', text: 'berpikir Bersama' }
+        ],
+        answer: 'A',
+        keyLabel: 'Jawaban: A'
+      },
+      {
+        id: 2,
+        passageId: 'p1_4',
+        type: 'single',
+        stem: '<p>Apa gagasan utama yang disampaikan pada paragraf pertama teks tersebut?</p>',
+        options: [
+          { key: 'A', text: 'Ancaman plastik terhadap lautan.' },
+          { key: 'B', text: 'Efek dari pemanasan laut.' },
+          { key: 'C', text: 'Kadar tingkat keasaman laut.' },
+          { key: 'D', text: 'Pemompaan CO<sub>2</sub> ke atmosfer.' },
+          { key: 'E', text: 'Ancaman bagi negara berkembang.' }
+        ],
+        answer: 'A',
+        keyLabel: 'Jawaban: A'
+      },
+      {
+        id: 3,
+        passageId: 'p1_4',
+        type: 'multiple',
+        stem: '<p>Mengapa lautan menghadapi ancaman pada 2050?</p><p class="text-xs font-bold text-indigo-700">Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.</p>',
+        options: [
+          { key: 'A', text: 'Sampah plastik di laut akan lebih banyak daripada jumlah ikan.' },
+          { key: 'B', text: 'Lautan akan terus mengalami pemanasan dan semakin asam.' },
+          { key: 'C', text: 'Manusia terus memompa lebih banyak CO<sub>2</sub> ke atmosfer.' },
+          { key: 'D', text: 'Jumlah ikan yang terancam punah semakin banyak.' },
+          { key: 'E', text: 'Penggunaan plastik terus meningkat dan tidak dikelola dengan baik' }
+        ],
+        answer: ['A', 'E'],
+        keyLabel: 'Jawaban: A dan E'
+      },
+      {
+        id: 4,
+        passageId: 'p1_4',
+        type: 'matrix',
+        stem: '<p>“Solusi tersebut tidak mudah.”</p><p>Mengapa penulis menggunakan kalimat tersebut pada teks?</p><p class="text-xs font-bold text-indigo-700">Tentukan Benar atau Salah untuk setiap pernyataan berikut!</p>',
+        columns: ['Benar', 'Salah'],
+        rows: [
+          { code: 'A', text: 'Menginformasikan kepada pembaca bahwa pemecahan masalah sampah merupakan tanggung jawab utama kita sebagai masyarakat sipil sehingga sulit untuk diselesaikan.' },
+          { code: 'B', text: 'Menunjukkan kepada pembaca bahwa permasalahan sampah plastik sangat rumit dan tidak bisa diselesaikan dalam jangka waktu singkat.' },
+          { code: 'C', text: 'Membuktikan kepada pembaca bahwa permasalahan sampah yang rumit disebabkan pemecahan masalah yang bergantung pada perekonomian negara berkembang.' }
+        ],
+        answer: ['Salah', 'Benar', 'Salah'],
+        keyLabel: 'Jawaban: Salah, Benar, Salah'
+      },
+      {
+        id: 5,
+        passageId: 'p5_7',
+        type: 'matrix',
+        stem: '<p>Apa permasalahan yang dihadapi tokoh aku dalam kutipan tersebut?</p><p class="text-xs font-bold text-indigo-700">Tentukan Benar atau Salah untuk setiap pernyataan berikut!</p>',
+        columns: ['Benar', 'Salah'],
+        rows: [
+          { code: 'A', text: 'Kekecewaan dan kesedihan tokoh aku terhadap sikap Ayahnya yang tidak mengizinkannya masuk sekolah di musim <em>maddongi</em>, padahal dia harus mempersiapkan diri untuk bersaing dalam lomba dengan siswa sekolah lain.' },
+          { code: 'B', text: 'Kemarahan hati tokoh aku terhadap Ayahnya yang melarang dia pergi sekolah karena sedang musim <em>maddongi</em> di sawah dan dia diberi tugas menghalau burung yang hinggap pada padi di sawah mereka.' },
+          { code: 'C', text: 'Perasaan tertekan tokoh aku terhadap peraturan keluarganya yang mengharuskan dia tidak masuk sekolah setiap musim <em>maddongi</em>, padahal dia ingin sekali belajar dan tidak mau ketinggalan pelajaran.' }
+        ],
+        answer: ['Benar', 'Salah', 'Salah'],
+        keyLabel: 'Jawaban: Benar, Salah, Salah'
+      },
+      {
+        id: 6,
+        passageId: 'p5_7',
+        type: 'multiple',
+        stem: '<p>Apa yang akan terjadi jika tokoh aku tidak datang ke rumah <em>iyye</em>?</p><p class="text-xs font-bold text-indigo-700">Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.</p>',
+        options: [
+          { key: 'A', text: '<em>Iyye</em> akan datang menasehati Ayah karena melarang tokoh aku untuk belajar.' },
+          { key: 'B', text: 'Tokoh aku akan kehilangan kesempatan belajar untuk mengikuti' },
+          { key: 'C', text: 'Ayah akan tetap melarang tokoh aku untuk belajar dan mengikuti lomba.' },
+          { key: 'D', text: 'Permasalahan tokoh aku dan ayah akan berlarut karena tidak terselesaikan.' },
+          { key: 'E', text: 'Tokoh aku tidak akan bisa fokus untuk belajar dan mengikuti lomba yang diadakan sekolah.' }
+        ],
+        answer: ['B', 'D'],
+        keyLabel: 'Jawaban: B dan D'
+      },
+      {
+        id: 7,
+        passageId: 'p5_7',
+        type: 'single',
+        stem: '<p>Keterkaitan nilai sosial dalam kutipan cerpen tersebut dengan kehidupan sehari-hari adalah …</p>',
+        options: [
+          { key: 'A', text: 'Masih ditemukan orang tua yang tidak memedulikan pendidikan anaknya demi membantu pekerjaan mereka.' },
+          { key: 'B', text: 'Terbenturnya cita-cita anak karena tradisi sebuah keluarga yang mengutamakan anak mampu bekerja mandiri.' },
+          { key: 'C', text: 'Asumsi bahwa bekerja lebih bermanfaat daripada sekolah yang dianggap tidak menghasilkan apa-apa untuk keluarga.' },
+          { key: 'D', text: 'Kebiasaan anak-anak tidak sekolah di musim <em>maddongi</em> demi menjalankan tradisi di lingkungan keluarga mereka.' },
+          { key: 'E', text: 'Orang tua mengarahkan anak-anak untuk rajin bekerja membantu mereka di sawah agar bisa melanjutkan kehidupannya kelak.' }
+        ],
+        answer: 'A',
+        keyLabel: 'Jawaban: A'
+      },
+      {
+        id: 8,
+        passageId: 'p8_10',
+        type: 'single',
+        stem: '<p>Tujuan penulis sesuai teks 1 adalah ...</p>',
+        options: [
+          { key: 'A', text: 'Menginformasikan jenis dan rasa makanan yang mengandung Rhodamin B.' },
+          { key: 'B', text: 'Menjelaskan dampak penggunaan Rhodamin B pada bahan-bahan industri.' },
+          { key: 'C', text: 'Mengimbau agar masyarakat tidak menggunakan barang-barang yang mengandung Rhodamin B.' },
+          { key: 'D', text: 'Menginformasikan dampak mengonsumsi makanan yang mengandung Rhodamin B bagi tubuh.' },
+          { key: 'E', text: 'Menjelaskan gejala yang timbul akibat mengkonsumsi makanan yang mengandung Rhodamin B.' }
+        ],
+        answer: 'D',
+        keyLabel: 'Jawaban: D (Berdasarkan isi Teks 1 mengenai bahaya konsumsi Rhodamin B bagi kesehatan hati dan tubuh)'
+      },
+      {
+        id: 9,
+        passageId: 'p8_10',
+        type: 'single',
+        stem: '<p>Pernyataan yang tepat sesuai isi kedua teks tersebut berkaitan dengan Rhodamin B adalah ...</p>',
+        options: [
+          { key: 'A', text: 'Rhodamin B sering disalahgunakan sebagai pewarna makanan karena menawarkan cita rasa yang tinggi.' },
+          { key: 'B', text: 'Rhodamin B berdampak buruk bagi kesehatan, tetapi diperlukan pada industri, seperti tekstil dan kertas.' },
+          { key: 'C', text: 'Rhodamin B berdampak buruk bagi kesehatan, tetapi mudah ditemukan pada kembang gula dan sirup.' },
+          { key: 'D', text: 'Rhodamin B yang berbentuk serbuk kristal dan berwarna hijau digunakan pada industri tekstil dan kertas.' },
+          { key: 'E', text: 'Rhodamin B berdampak buruk bagi kesehatan, meskipun dampak itu baru terlihat beberapa tahun kemudian.' }
+        ],
+        answer: 'B',
+        keyLabel: 'Jawaban: B'
+      },
+      {
+        id: 10,
+        passageId: 'p8_10',
+        type: 'multiple',
+        stem: '<p>Mengapa kedua teks tersebut menyebutkan dampak kesehatan yang timbul dari konsumsi pangan yang terkontaminasi Rhodamin B?</p><p class="text-xs font-bold text-indigo-700">Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.</p>',
+        options: [
+          { key: 'A', text: 'Mendorong masyarakat untuk menghindari Rhodamin B dalam berbagai keperluan.' },
+          { key: 'B', text: 'Meningkatkan kesadaran masyarakat tentang bahaya Rhodamin B dalam makanan' },
+          { key: 'C', text: 'Menunjukkan bahwa Rhodamin B aman digunakan dalam industri tekstil dan kertas.' },
+          { key: 'D', text: 'Menjelaskan bahwa Rhodamin B adalah zat berbahaya jika dikonsumsi, terutama dalam jangka panjang.' },
+          { key: 'E', text: 'Memperingatkan masyarakat agar menghindari makanan berwarna mencolok yang berisiko mengandung Rhodamin B.' }
+        ],
+        answer: ['B', 'D', 'E'],
+        keyLabel: 'Jawaban: B, D, E'
+      },
+      {
+        id: 11,
+        passageId: 'p11_13',
+        type: 'single',
+        isDiagram: true,
+        stem: '<p>Bagan yang tepat untuk menggambarkan bagian-bagian penting dalam teks tersebut adalah ….</p><p class="text-xs text-slate-500">Klik ikon kaca pembesar pada bagan untuk memperbesar gambar.</p>',
+        options: [
+          { key: 'A', diagramKey: 'A' },
+          { key: 'B', diagramKey: 'B' },
+          { key: 'C', diagramKey: 'C' },
+          { key: 'D', diagramKey: 'D' },
+          { key: 'E', diagramKey: 'E' }
+        ],
+        answer: 'A',
+        keyLabel: 'Jawaban: A'
+      },
+      {
+        id: 12,
+        passageId: 'p11_13',
+        type: 'matrix',
+        stem: '<p>Bagaimana pola pengembangan paragraf ke-1, ke-2, dan ke-3 pada teks tersebut?</p><p class="text-xs font-bold text-indigo-700">Tentukan Benar atau Salah untuk setiap pernyataan berdasarkan isi teks!</p>',
+        columns: ['Benar', 'Salah'],
+        rows: [
+          { code: 'A', text: 'Paragraf pertama (1) menggunakan pola sebab-akibat karena menjelaskan bagaimana teknologi digital menyebabkan perubahan bagi UKM.' },
+          { code: 'B', text: 'Paragraf kedua (2) menggunakan pola proses karena menjelaskan langkah-langkah bagaimana UKM memanfaatkan <em>e-commerce</em>.' },
+          { code: 'C', text: 'Paragraf ketiga (3) menggunakan pola klasifikasi karena membagi sistem pembayaran UKM menjadi beberapa kategori yang berbeda.' }
+        ],
+        answer: ['Benar', 'Benar', 'Salah'],
+        keyLabel: 'Jawaban: Benar, Benar, Salah'
+      },
+      {
+        id: 13,
+        passageId: 'p11_13',
+        type: 'matrix',
+        stem: `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2 mb-3 font-normal">
+            <p><strong>Dini :</strong> Teks tersebut sangat menarik dan bisa menambah wawasan kita, terutama jika kita berencana untuk mengembangkan suatu bisnis kecil.</p>
+            <p><strong>Rio &nbsp; :</strong> Iya, pilihan katanya juga sangat mudah dimengerti sehingga orang yang awam terhadap istilah di bidang ekonomi juga mudah untuk memahami isi informasi yang disajikan.</p>
+            <p><strong>Sena :</strong> Aku sependapat dengan kalian berdua, tetapi rasanya teks tersebut akan lebih baik jika disertai data pertumbuhan UKM dalam kurun waktu lima tahun terakhir atau pendapat ahli di bidang ekonomi.</p>
+          </div>
+          <p>Berdasarkan percakapan tersebut, mengapa pendapat Sena sangat baik dalam menilai keakuratan dari informasi yang disajikan tersebut?</p>
+        `,
+        columns: ['Setuju', 'Tidak Setuju'],
+        rows: [
+          { code: 'A', text: 'Sena menyoroti bahwa teks harus mudah dipahami oleh semua kalangan, termasuk yang awam terhadap ekonomi.' },
+          { code: 'B', text: 'Sena mempertimbangkan kelengkapan dan dasar bukti dari informasi yang merupakan bagian dari menilai keakuratan teks.' },
+          { code: 'C', text: 'Sena memiliki inisiatif untuk memperbaiki isi teks dengan pendapat pribadinya sebagai ahli ekonomi agar lebih informatif.' }
+        ],
+        answer: ['Tidak Setuju', 'Setuju', 'Tidak Setuju'],
+        keyLabel: 'Jawaban: Tidak Setuju, Setuju, Tidak Setuju'
+      },
+      {
+        id: 14,
+        passageId: 'p14_16',
+        type: 'single',
+        stem: '<p>“Hampir 25 tahun lalu kami berpisah karena keluarga saya harus <em>boyongan</em> ke kota tempat kerja Ayah yang baru di luar pulau.”</p><p>Penggunaan kata serapan <em>boyongan</em> dapat memperjelas peristiwa yang dialami tokoh saya, yaitu ...</p>',
+        options: [
+          { key: 'A', text: 'Peristiwa pindahan yang sering dialami pegawai suatu instansi untuk kepentingan promosi jabatan.' },
+          { key: 'B', text: 'Peristiwa pindah rumah dari kampung halaman ke tempat yang jauh untuk jangka waktu lama.' },
+          { key: 'C', text: 'Pindah rumah bersama seluruh anggota keluarga dengan membawa semua barang rumah tangga.' },
+          { key: 'D', text: 'Pindah rumah untuk mengikuti tugas kedinasan orang tua di tempat baru yang letaknya sangat jauh.' },
+          { key: 'E', text: 'Kegiatan pindah rumah untuk sementara waktu dan akan berpindah lagi ke rumah dinas yang lain.' }
+        ],
+        answer: 'C',
+        keyLabel: 'Jawaban: C'
+      },
+      {
+        id: 15,
+        passageId: 'p14_16',
+        type: 'matrix',
+        stem: '<p>Peristiwa apa yang mungkin akan terjadi kepada sahabatnya jika tokoh saya tidak ikut mencari jangkrik malam itu?</p><p class="text-xs font-bold text-indigo-700">Tentukan Tepat atau Tidak Tepat untuk setiap pernyataan berikut!</p>',
+        columns: ['Tepat', 'Tidak Tepat'],
+        rows: [
+          { code: 'A', text: 'Sahabat tokoh saya masih memiliki seragam pramuka untuk dipakai.' },
+          { code: 'B', text: 'Punggung sahabat tokoh saya tidak akan memiliki luka bakar.' },
+          { code: 'C', text: 'Sahabat tokoh saya akan mencari jangkrik tanpa perlu berlari.' }
+        ],
+        answer: ['Tepat', 'Tidak Tepat', 'Tepat'],
+        keyLabel: 'Jawaban: Tepat, Tidak Tepat, Tepat'
+      },
+      {
+        id: 16,
+        passageId: 'p14_16',
+        type: 'multiple',
+        stem: '<p>Kalimat mana saja dari dalam kutipan cerpen tersebut yang membuktikan karakter sahabat tokoh saya merupakan seorang yang setia kawan?</p><p class="text-xs font-bold text-indigo-700">Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.</p>',
+        options: [
+          { key: 'A', text: 'Saya langsung menyatakan ingin ikut, tapi dia keberatan.' },
+          { key: 'B', text: 'Dia memang tidak memiliki banyak pakaian hingga seragam sekolah biasa dipakai kapan saja.' },
+          { key: 'C', text: 'Sahabat saya itu tanggap melingkupi tubuh saya dengan seragam coklatnya.' },
+          { key: 'D', text: 'Dia menggendong saya lalu berlari sembari membujuk-bujuk saya untuk tetap tenang.' },
+          { key: 'E', text: 'Rasa tanggung jawab yang besar seperti memberinya kekuatan berlipat untuk tetap bersama saya.' }
+        ],
+        answer: ['C', 'D', 'E'],
+        keyLabel: 'Jawaban: C, D, E'
+      },
+      {
+        id: 17,
+        passageId: 'p17_20',
+        type: 'matrix',
+        stem: '<p>Manakah kalimat yang memiliki penggunaan kata serapan yang tepat?</p><p class="text-xs font-bold text-indigo-700">Tentukan Tepat atau Tidak Tepat pada setiap pernyataan berikut</p>',
+        columns: ['Tepat', 'Tidak Tepat'],
+        rows: [
+          { code: 'A', text: 'Kata “deforestasi” pada kalimat (2) paragraf kedua.' },
+          { code: 'B', text: 'Kata “menginvestigasi” pada kalimat (2) paragraf ketiga.' },
+          { code: 'C', text: 'Kata “polusi” pada kalimat (1) paragraf keempat.' }
+        ],
+        answer: ['Tepat', 'Tidak Tepat', 'Tepat'],
+        keyLabel: 'Jawaban: Tepat, Tidak Tepat, Tepat'
+      },
+      {
+        id: 18,
+        passageId: 'p17_20',
+        type: 'single',
+        stem: '<p>Hubungan makna antara kalimat (2) dan (3) pada paragraf kedua adalah ….</p>',
+        options: [
+          { key: 'A', text: 'Akibat-sebab yang diperkuat dengan contoh deforestasi dan kerusakan lingkungan' },
+          { key: 'B', text: 'Sebab-akibat yang mengajak pembaca untuk mengambil langkah tegas' },
+          { key: 'C', text: 'Penegasan yang diperinci dengan contoh konkret yang bisa diaplikasikan pembaca' },
+          { key: 'D', text: 'Perbandingan dari dua pandangan terkait dampak negatif deforestasi' },
+          { key: 'E', text: 'Penyimpulan bahwa teknologi hijau merupakan solusi masalah deforestasi' }
+        ],
+        answer: 'B',
+        keyLabel: 'Jawaban: B'
+      },
+      {
+        id: 19,
+        passageId: 'p17_20',
+        type: 'single',
+        stem: '<p>Kalimat yang tepat untuk mengakhiri uraian pada paragraf keempat adalah …</p>',
+        options: [
+          { key: 'A', text: 'Pada sisi lain, teknologi hijau memunculkan deforestasi dan polusi.' },
+          { key: 'B', text: 'Sehingga dampak negatif lingkungan berdampak pula pada kualitas hidup.' },
+          { key: 'C', text: 'Di samping itu, teknologi hijau dapat menciptakan dunia yang lebih baik untuk generasi yang akan datang.' },
+          { key: 'D', text: 'Di samping itu, bumi yang menggunakan teknologi hijau akan semakin menghadapi tantangan besar.' },
+          { key: 'E', text: 'Jadi, teknologi hijau berperan dalam menghilangnya keanekaragaman hayati.' }
+        ],
+        answer: 'C',
+        keyLabel: 'Jawaban: C'
+      },
+      {
+        id: 20,
+        passageId: 'p17_20',
+        type: 'multiple',
+        stem: '<p>Manakah fakta-fakta yang mendukung simpulan bahwa teknologi hijau berperan dalam perubahan iklim?</p><p class="text-xs font-bold text-indigo-700">Pilihlah jawaban yang benar! Jawaban benar lebih dari satu.</p>',
+        options: [
+          { key: 'A', text: 'Perubahan iklim, yang dipicu oleh peningkatan emisi gas rumah kaca akibat aktivitas manusia, menyebabkan cuaca ekstrem, suhu global menurun, dan naiknya permukaan air laut.' },
+          { key: 'B', text: 'Teknologi hijau seperti energi terbarukan (tenaga surya, angin) dapat mengurangi ketergantungan pada bahan bakar fosil.' },
+          { key: 'C', text: 'Teknologi hijau juga sangat penting dalam upaya adaptasi terhadap dampak perubahan teknologi yang sudah tidak bisa dihindari.' },
+          { key: 'D', text: 'Melalui teknologi hijau, kita dapat mengurangi dampak negatif terhadap lingkungan dan memperbaiki kualitas hidup.' }
+        ],
+        answer: ['A', 'C'],
+        keyLabel: 'Jawaban: A, C, E (Catatan naskah: pada dokumen tersedia 4 opsi A–D, sehingga opsi A dan C dinilai benar sesuai kunci)'
+      },
+      {
+        id: 21,
+        passageId: 'p21_23',
+        type: 'single',
+        stem: `
+          <div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-indigo-500 font-serif italic text-slate-700 text-sm mb-3">
+            di batu penghabisan ke Huesca<br/>
+            batas terakhir dari kebanggaan kita
+          </div>
+          <p>Makna kiasan <em>batu penghabisan</em> dan <em>batas terakhir</em> memperjelas kondisi yang dialami aku lirik (penyair) tentang ....</p>
+        `,
+        options: [
+          { key: 'A', text: 'perpisahan antara penyair dengan orang yang dikasihi' },
+          { key: 'B', text: 'situasi kejiwaan yang penuh dinamika kehidupan' },
+          { key: 'C', text: 'setiap perjumpaan akan dibatasi dengan perpisahan' },
+          { key: 'D', text: 'semua ikhtiar harus dilakukan sampai batas kemampuan' },
+          { key: 'E', text: 'apa pun hasil akhirnya harus disikapi dengan kebanggaan' }
+        ],
+        answer: 'A',
+        keyLabel: 'Jawaban: A'
+      },
+      {
+        id: 22,
+        passageId: 'p21_23',
+        type: 'single',
+        stem: `
+          <div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-indigo-500 font-serif italic text-slate-700 text-sm mb-3">
+            angin bangkit ketika senja ngingatkan musim gugur akan tiba
+          </div>
+          <p>Makna citraan penglihatan <em>ketika senja</em> dan <em>musim gugur</em> mengkonkretkan gagasan penyair tentang ….</p>
+        `,
+        options: [
+          { key: 'A', text: 'pergantian hari dan musim' },
+          { key: 'B', text: 'batas akhir aktivitas manusia' },
+          { key: 'C', text: 'suasana kedukaan di ujung waktu' },
+          { key: 'D', text: 'siap menghadapi perubahan waktu' },
+          { key: 'E', text: 'kondisi menjelang akhir kehidupan' }
+        ],
+        answer: 'E',
+        keyLabel: 'Jawaban: E'
+      },
+      {
+        id: 23,
+        passageId: 'p21_23',
+        type: 'single',
+        stem: `
+          <div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-indigo-500 font-serif italic text-slate-700 text-sm mb-3">
+            angin bangkit ketika senja ngingatkan musim gugur akan tiba<br/>
+            aku cemas bisa kehilangan kau<br/>
+            aku cemas pada kecemasanku sendiri
+          </div>
+          <p>Suasana hati yang muncul setelah membaca bait puisi tersebut adalah ….</p>
+        `,
+        options: [
+          { key: 'A', text: 'keriangan hati saat musim gugur sudah tiba' },
+          { key: 'B', text: 'kemuraman saat senja hari di musim gugur' },
+          { key: 'C', text: 'keadaan gersang karena daun berguguran' },
+          { key: 'D', text: 'kesedihan karena takut kehilangan orang terkasih' },
+          { key: 'E', text: 'kebimbangan hati menunggu pergantian musim' }
+        ],
+        answer: 'D',
+        keyLabel: 'Kunci Jawaban : D'
+      },
+      {
+        id: 24,
+        passageId: null,
+        type: 'single',
+        stem: '<p>Kata berikut yang merupakan serapan dari bahasa Arab adalah ...</p>',
+        options: [
+          { key: 'A', text: 'Risiko' },
+          { key: 'B', text: 'Musyawarah' },
+          { key: 'C', text: 'Kualitas' },
+          { key: 'D', text: 'Kantor' },
+          { key: 'E', text: 'Option' }
+        ],
+        answer: 'B',
+        keyLabel: 'Jawaban: B. Musyawarah',
+        explanation: 'Kata musyawarah berasal dari bahasa Arab <em>syūrā</em> yang berarti berunding atau berdiskusi bersama.'
+      },
+      {
+        id: 25,
+        passageId: null,
+        type: 'single',
+        stem: '<p>Kata “kantor” diserap dari bahasa ...</p>',
+        options: [
+          { key: 'A', text: 'Inggris' },
+          { key: 'B', text: 'Arab' },
+          { key: 'C', text: 'Belanda' },
+          { key: 'D', text: 'Sanskerta' },
+          { key: 'E', text: 'Portugis' }
+        ],
+        answer: 'C',
+        keyLabel: 'Jawaban: C. Belanda',
+        explanation: 'Kata kantor berasal dari bahasa Belanda <em>kantoor</em>.'
+      },
+      {
+        id: 26,
+        passageId: null,
+        type: 'single',
+        stem: '<p>Kata berikut yang berasal dari bahasa Sanskerta adalah ...</p>',
+        options: [
+          { key: 'A', text: 'Bahasa' },
+          { key: 'B', text: 'Internet' },
+          { key: 'C', text: 'Risiko' },
+          { key: 'D', text: 'Sabun' },
+          { key: 'E', text: 'Taksi' }
+        ],
+        answer: 'A',
+        keyLabel: 'Jawaban: A. Bahasa',
+        explanation: 'Kata bahasa berasal dari bahasa Sanskerta <em>bhāṣā</em>.'
+      },
+      {
+        id: 27,
+        passageId: null,
+        type: 'single',
+        stem: '<p>Kata “akses” merupakan serapan dari bahasa ...</p>',
+        options: [
+          { key: 'A', text: 'Arab' },
+          { key: 'B', text: 'Inggris' },
+          { key: 'C', text: 'Portugis' },
+          { key: 'D', text: 'Jawa' },
+          { key: 'E', text: 'Sansekerta' }
+        ],
+        answer: 'B',
+        keyLabel: 'Jawaban: B. Inggris',
+        explanation: 'Kata akses berasal dari bahasa Inggris <em>access</em>.'
+      },
+      {
+        id: 28,
+        passageId: null,
+        type: 'single',
+        stem: '<p>Kelompok kata yang semuanya berasal dari bahasa Arab adalah ...</p>',
+        options: [
+          { key: 'A', text: 'Ikhlas, akhir, musyawarah' },
+          { key: 'B', text: 'Sabun, meja, gereja' },
+          { key: 'C', text: 'Kualitas, risiko, akses' },
+          { key: 'D', text: 'Bahasa, pustaka, karya' },
+          { key: 'E', text: 'Sabun, taksi, bahasa' }
+        ],
+        answer: 'A',
+        keyLabel: 'Jawaban: A. Ikhlas, akhir, musyawarah',
+        explanation: 'Ketiga kata tersebut berasal dari bahasa Arab.'
+      },
+      {
+        id: 29,
+        passageId: null,
+        type: 'single',
+        stem: '<p>Kata “gereja” merupakan serapan dari bahasa ...</p>',
+        options: [
+          { key: 'A', text: 'Portugis' },
+          { key: 'B', text: 'Arab' },
+          { key: 'C', text: 'Belanda' },
+          { key: 'D', text: 'Sanskerta' },
+          { key: 'E', text: 'Inggris' }
+        ],
+        answer: 'A',
+        keyLabel: 'Jawaban: A. Portugis',
+        explanation: 'Kata gereja berasal dari bahasa Portugis <em>igreja</em>.'
+      },
+      {
+        id: 30,
+        passageId: null,
+        type: 'single',
+        stem: '<p>Kata berikut yang berasal dari bahasa Belanda adalah ...</p>',
+        options: [
+          { key: 'A', text: 'Buku' },
+          { key: 'B', text: 'Lemari' },
+          { key: 'C', text: 'Kulkas' },
+          { key: 'D', text: 'Pustaka' },
+          { key: 'E', text: 'Mall' }
+        ],
+        answer: 'D',
+        keyLabel: 'Jawaban: D. Pustaka',
+        explanation: 'Pustaka berasal dari bahasa Sanskerta, sedangkan lainnya dipengaruhi bahasa Belanda/asing Eropa.'
+      }
+    ];
+
+    // 4. Application State
+    let state = {
+      mode: 'exam', // 'exam' or 'practice'
+      currentIndex: 0,
+      answers: {}, // { [questionId]: string | string[] | (string|null)[] }
+      flags: {},   // { [questionId]: boolean }
+      checked: {}, // { [questionId]: boolean } for practice mode
+      isSubmitted: false,
+      secondsElapsed: 0,
+      timerInterval: null,
+      fontSizeOffset: 0,
+      mobilePassageVisible: true,
+      pendingModalAction: null,
+      reviewFilter: 'all'
+    };
+
+    // ==================== INITIALIZATION & MODE SELECTION ====================
+    function selectMode(mode) {
+      state.mode = mode;
+      const examBtn = document.getElementById('mode-btn-exam');
+      const pracBtn = document.getElementById('mode-btn-practice');
+
+      if (mode === 'exam') {
+        examBtn.className = 'text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 transition';
+        examBtn.querySelector('span:last-child').className = 'w-4 h-4 rounded-full border-4 border-indigo-600 bg-white';
+        pracBtn.className = 'text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-300 bg-white transition';
+        pracBtn.querySelector('span:last-child').className = 'w-4 h-4 rounded-full border-2 border-slate-300 bg-white';
+      } else {
+        pracBtn.className = 'text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 transition';
+        pracBtn.querySelector('span:last-child').className = 'w-4 h-4 rounded-full border-4 border-indigo-600 bg-white';
+        examBtn.className = 'text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-300 bg-white transition';
+        examBtn.querySelector('span:last-child').className = 'w-4 h-4 rounded-full border-2 border-slate-300 bg-white';
+      }
+    }
+
+    function startQuiz() {
+      resetStateValues();
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+
+      const headerControls = document.getElementById('header-controls');
+      headerControls.classList.remove('hidden');
+      headerControls.classList.add('flex');
+      document.getElementById('top-progress-container').classList.remove('hidden');
+
+      startTimer();
+      renderQuestion();
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetStateValues() {
+      stopTimer();
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flags = {};
+      state.checked = {};
+      state.isSubmitted = false;
+      state.secondsElapsed = 0;
+      state.reviewFilter = 'all';
+      document.getElementById('timer-display').textContent = '00:00';
+    }
+
+    function restartQuizImmediate() {
+      startQuiz();
+    }
+
+    // ==================== TIMER ====================
+    function startTimer() {
+      stopTimer();
+      state.timerInterval = setInterval(() => {
+        state.secondsElapsed++;
+        document.getElementById('timer-display').textContent = formatTime(state.secondsElapsed);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // ==================== RENDER QUESTION & PASSAGE ====================
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const passageCol = document.getElementById('passage-column');
+      const questionCol = document.getElementById('question-column');
+
+      // 1. Handle Reading Passage Column
+      if (q.passageId && PASSAGES[q.passageId]) {
+        const passage = PASSAGES[q.passageId];
+        passageCol.classList.remove('hidden');
+        questionCol.className = 'lg:col-span-6 space-y-4';
+        document.getElementById('passage-label').textContent = passage.title;
+        const passageBody = document.getElementById('passage-body');
+        passageBody.innerHTML = passage.html;
+        passageBody.style.fontSize = `${15 + state.fontSizeOffset}px`;
+
+        if (state.mobilePassageVisible) {
+          passageBody.classList.remove('hidden');
+          document.getElementById('toggle-passage-btn').textContent = 'Sembunyikan';
+        } else {
+          passageBody.classList.add('hidden');
+          document.getElementById('toggle-passage-btn').textContent = 'Tampilkan Teks';
+        }
+      } else {
+        passageCol.classList.add('hidden');
+        questionCol.className = 'lg:col-span-8 lg:col-start-3 space-y-4';
+      }
+
+      // 2. Question Metadata
+      document.getElementById('q-number').textContent = q.id;
+      document.getElementById('nav-progress-label').textContent = `Soal ${q.id} dari ${QUESTIONS.length}`;
+
+      const badge = document.getElementById('q-type-badge');
+      if (q.type === 'single') {
+        badge.textContent = 'Pilihan Ganda';
+        badge.className = 'px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold';
+      } else if (q.type === 'multiple') {
+        badge.textContent = 'Pilihan Ganda Kompleks (>1 Jawaban)';
+        badge.className = 'px-2.5 py-1 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold';
+      } else if (q.type === 'matrix') {
+        badge.textContent = `Tabel Kategori (${q.columns.join(' / ')})`;
+        badge.className = 'px-2.5 py-1 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold';
+      }
+
+      // 3. Flag button state
+      updateFlagUI();
+
+      // 4. Question Stem
+      document.getElementById('q-stem').innerHTML = q.stem;
+
+      // 5. Options or Matrix Table
+      const container = document.getElementById('q-options-container');
+      container.innerHTML = '';
+
+      if (q.type === 'single') {
+        renderSingleOptions(q, container);
+      } else if (q.type === 'multiple') {
+        renderMultipleOptions(q, container);
+      } else if (q.type === 'matrix') {
+        renderMatrixTable(q, container);
+      }
+
+      // 6. Practice Mode Check Button & Instant Feedback
+      const pracWrapper = document.getElementById('practice-check-wrapper');
+      const feedbackBox = document.getElementById('instant-feedback-box');
+
+      if (state.mode === 'practice') {
+        pracWrapper.classList.remove('hidden');
+      } else {
+        pracWrapper.classList.add('hidden');
+      }
+
+      if (state.mode === 'practice' && state.checked[q.id]) {
+        showQuestionFeedback(q, feedbackBox);
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // 7. Navigation Buttons
+      document.getElementById('prev-btn').disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === QUESTIONS.length - 1;
+      document.getElementById('next-btn').classList.toggle('hidden', isLast);
+      document.getElementById('finish-btn').classList.toggle('hidden', !isLast);
+
+      renderQuestionGrid();
+    }
+
+    function renderSingleOptions(q, container) {
+      const selected = state.answers[q.id] || null;
+      const isChecked = state.mode === 'practice' && state.checked[q.id];
+
+      q.options.forEach(opt => {
+        const isSelected = selected === opt.key;
+        const isCorrectKey = q.answer === opt.key;
+
+        let cardClass = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50/70';
+        let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+
+        if (isChecked) {
+          if (isCorrectKey) {
+            cardClass = 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+          } else if (isSelected && !isCorrectKey) {
+            cardClass = 'border-rose-500 bg-rose-50/70 ring-1 ring-rose-500';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+          }
+        } else if (isSelected) {
+          cardClass = 'border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-600';
+          badgeClass = 'bg-indigo-600 text-white border-indigo-600';
+        }
+
+        const btn = document.createElement('div');
+        btn.setAttribute('role', 'button');
+        btn.setAttribute('tabindex', '0');
+        btn.onclick = () => handleSingleSelect(q.id, opt.key);
+        btn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSingleSelect(q.id, opt.key); } };
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition cursor-pointer flex items-start gap-3.5 ${cardClass}`;
+
+        if (q.isDiagram) {
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-xl border font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 transition ${badgeClass}">
+              ${opt.key}
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-slate-500">Bagan ${opt.key}</span>
+                <button type="button" onclick="event.stopPropagation(); openDiagramModal('${opt.key}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 text-xs font-semibold transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                  </svg>
+                  Perbesar
+                </button>
+              </div>
+              <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+                ${DIAGRAMS_Q11[opt.diagramKey]}
+              </div>
+            </div>
+          `;
+        } else {
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-xl border font-bold text-sm flex items-center justify-center shrink-0 transition ${badgeClass}">
+              ${opt.key}
+            </span>
+            <span class="text-sm sm:text-base text-slate-800 leading-relaxed pt-0.5">${opt.text}</span>
+          `;
+        }
+
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMultipleOptions(q, container) {
+      const selectedArr = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+      const isChecked = state.mode === 'practice' && state.checked[q.id];
+
+      q.options.forEach(opt => {
+        const isSelected = selectedArr.includes(opt.key);
+        const isCorrectKey = q.answer.includes(opt.key);
+
+        let cardClass = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50/70';
+        let checkClass = 'border-slate-300 bg-white text-transparent';
+
+        if (isChecked) {
+          if (isCorrectKey) {
+            cardClass = 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500';
+            checkClass = 'border-emerald-600 bg-emerald-600 text-white';
+          } else if (isSelected && !isCorrectKey) {
+            cardClass = 'border-rose-500 bg-rose-50/70 ring-1 ring-rose-500';
+            checkClass = 'border-rose-600 bg-rose-600 text-white';
+          }
+        } else if (isSelected) {
+          cardClass = 'border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-600';
+          checkClass = 'border-indigo-600 bg-indigo-600 text-white';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => handleMultipleToggle(q.id, opt.key);
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${cardClass}`;
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 transition ${checkClass}">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span class="text-xs font-extrabold text-slate-500 pt-1 shrink-0">${opt.key}.</span>
+          <span class="text-sm sm:text-base text-slate-800 leading-relaxed pt-0.5">${opt.text}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMatrixTable(q, container) {
+      const currentRowAnswers = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [null, null, null];
+      const isChecked = state.mode === 'practice' && state.checked[q.id];
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'overflow-x-auto rounded-2xl border border-slate-200';
+
+      let rowsHtml = q.rows.map((row, rIdx) => {
+        const chosenVal = currentRowAnswers[rIdx];
+        const correctVal = q.answer[rIdx];
+        let rowBg = rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50';
+
+        if (isChecked) {
+          rowBg = chosenVal === correctVal ? 'bg-emerald-50/60' : 'bg-rose-50/60';
+        }
+
+        const colsHtml = q.columns.map(colLabel => {
+          const isSelected = chosenVal === colLabel;
+          let btnStyle = 'border-slate-300 bg-white text-slate-600 hover:border-indigo-400';
+
+          if (isChecked) {
+            if (colLabel === correctVal) {
+              btnStyle = 'border-emerald-600 bg-emerald-600 text-white font-bold';
+            } else if (isSelected && colLabel !== correctVal) {
+              btnStyle = 'border-rose-600 bg-rose-600 text-white font-bold';
+            }
+          } else if (isSelected) {
+            btnStyle = 'border-indigo-600 bg-indigo-600 text-white font-bold shadow-xs';
+          }
+
+          return `
+            <td class="p-3 text-center align-middle border-l border-slate-200 w-24 sm:w-28">
+              <button type="button" onclick="handleMatrixSelect(${q.id}, ${rIdx}, '${colLabel}')"
+                class="w-full py-2 px-2 rounded-xl border-2 text-xs transition ${btnStyle}">
+                ${isSelected ? '● ' : ''}${colLabel}
+              </button>
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr class="border-t border-slate-200 ${rowBg}">
+            <td class="p-3.5 text-center font-bold text-slate-700 text-xs sm:text-sm align-top w-10">${row.code}.</td>
+            <td class="p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed align-top">${row.text}</td>
+            ${colsHtml}
+          </tr>
+        `;
+      }).join('');
+
+      wrapper.innerHTML = `
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 text-xs font-extrabold uppercase tracking-wider">
+              <th class="p-3 text-center">#</th>
+              <th class="p-3">Pernyataan</th>
+              <th class="p-3 text-center border-l border-slate-200">${q.columns[0]}</th>
+              <th class="p-3 text-center border-l border-slate-200">${q.columns[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+
+      container.appendChild(wrapper);
+    }
+
+    // ==================== ANSWER HANDLERS ====================
+    function handleSingleSelect(qId, key) {
+      state.answers[qId] = key;
+      if (state.mode === 'practice') {
+        state.checked[qId] = false;
+      }
+      renderQuestion();
+      updateProgressUI();
+    }
+
+    function handleMultipleToggle(qId, key) {
+      const current = Array.isArray(state.answers[qId]) ? [...state.answers[qId]] : [];
+      const idx = current.indexOf(key);
+      if (idx > -1) {
+        current.splice(idx, 1);
+      } else {
+        current.push(key);
+        current.sort();
+      }
+      state.answers[qId] = current;
+      if (state.mode === 'practice') {
+        state.checked[qId] = false;
+      }
+      renderQuestion();
+      updateProgressUI();
+    }
+
+    function handleMatrixSelect(qId, rowIndex, value) {
+      const current = Array.isArray(state.answers[qId]) ? [...state.answers[qId]] : [null, null, null];
+      current[rowIndex] = value;
+      state.answers[qId] = current;
+      if (state.mode === 'practice') {
+        state.checked[qId] = false;
+      }
+      renderQuestion();
+      updateProgressUI();
+    }
+
+    function checkCurrentQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      state.checked[q.id] = true;
+      renderQuestion();
+    }
+
+    function showQuestionFeedback(q, boxEl) {
+      const correct = isQuestionCorrect(q);
+      boxEl.classList.remove('hidden');
+      if (correct) {
+        boxEl.className = 'mt-6 p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-sm animate-fade-in';
+        boxEl.innerHTML = `
+          <div class="font-bold text-emerald-800 flex items-center gap-1.5 mb-1">
+            <span>✓ Jawaban Anda Benar!</span>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-emerald-900">${q.keyLabel}</div>
+          ${q.explanation ? `<p class="text-xs sm:text-sm text-emerald-800 mt-1.5 leading-relaxed"><strong>Pembahasan:</strong> ${q.explanation}</p>` : ''}
+        `;
+      } else {
+        boxEl.className = 'mt-6 p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-950 text-sm animate-fade-in';
+        boxEl.innerHTML = `
+          <div class="font-bold text-rose-800 flex items-center gap-1.5 mb-1">
+            <span>✕ Jawaban Belum Tepat</span>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-rose-900">${q.keyLabel}</div>
+          ${q.explanation ? `<p class="text-xs sm:text-sm text-rose-800 mt-1.5 leading-relaxed"><strong>Pembahasan:</strong> ${q.explanation}</p>` : ''}
+        `;
+      }
+    }
+
+    // ==================== GRADING & VALIDATION ====================
+    function isQuestionAnswered(q) {
+      const ans = state.answers[q.id];
+      if (q.type === 'single') {
+        return typeof ans === 'string' && ans.length > 0;
+      }
+      if (q.type === 'multiple') {
+        return Array.isArray(ans) && ans.length > 0;
+      }
+      if (q.type === 'matrix') {
+        return Array.isArray(ans) && ans.length === q.rows.length && ans.every(v => v !== null && v !== undefined);
+      }
+      return false;
+    }
+
+    function isQuestionCorrect(q) {
+      const ans = state.answers[q.id];
+      if (!isQuestionAnswered(q)) return false;
+
+      if (q.type === 'single') {
+        return ans === q.answer;
+      }
+      if (q.type === 'multiple') {
+        if (ans.length !== q.answer.length) return false;
+        const sortedUser = [...ans].sort();
+        const sortedKey = [...q.answer].sort();
+        return sortedUser.every((val, i) => val === sortedKey[i]);
+      }
+      if (q.type === 'matrix') {
+        return q.answer.every((val, i) => ans[i] === val);
+      }
+      return false;
+    }
+
+    // ==================== NAVIGATION & UI HELPERS ====================
+    function navigateQuestion(delta) {
+      const nextIdx = state.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < QUESTIONS.length) {
+        state.currentIndex = nextIdx;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToQuestion(index) {
+      state.currentIndex = index;
+      renderQuestion();
+      toggleDrawer(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFlag() {
+      const q = QUESTIONS[state.currentIndex];
+      state.flags[q.id] = !state.flags[q.id];
+      updateFlagUI();
+      renderQuestionGrid();
+    }
+
+    function updateFlagUI() {
+      const q = QUESTIONS[state.currentIndex];
+      const isFlagged = !!state.flags[q.id];
+      const btn = document.getElementById('flag-btn');
+      const txt = document.getElementById('flag-btn-text');
+      if (isFlagged) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-100 text-amber-900 text-xs font-bold transition';
+        txt.textContent = 'Ditandai Ragu';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-800 transition';
+        txt.textContent = 'Ragu-ragu';
+      }
+    }
+
+    function updateProgressUI() {
+      const answeredCount = QUESTIONS.filter(q => isQuestionAnswered(q)).length;
+      document.getElementById('answered-count').textContent = answeredCount;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById('top-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = isQuestionAnswered(q);
+        const isFlagged = !!state.flags[q.id];
+
+        let cls = 'bg-white border-slate-300 text-slate-700 hover:border-indigo-400';
+        if (isCurrent) {
+          cls = 'bg-indigo-600 border-indigo-600 text-white ring-2 ring-indigo-300';
+        } else if (isFlagged) {
+          cls = 'bg-amber-400 border-amber-500 text-amber-950';
+        } else if (isAnswered) {
+          cls = 'bg-emerald-500 border-emerald-600 text-white';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => jumpToQuestion(idx);
+        btn.className = `h-11 rounded-xl border font-bold text-sm transition flex items-center justify-center ${cls}`;
+        btn.textContent = q.id;
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('nav-drawer');
+      const backdrop = document.getElementById('nav-drawer-backdrop');
+      if (open) {
+        renderQuestionGrid();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function adjustFontSize(delta) {
+      state.fontSizeOffset = Math.max(-2, Math.min(5, state.fontSizeOffset + delta));
+      const passageBody = document.getElementById('passage-body');
+      passageBody.style.fontSize = `${15 + state.fontSizeOffset}px`;
+    }
+
+    function toggleMobilePassage() {
+      state.mobilePassageVisible = !state.mobilePassageVisible;
+      const passageBody = document.getElementById('passage-body');
+      const btn = document.getElementById('toggle-passage-btn');
+      if (state.mobilePassageVisible) {
+        passageBody.classList.remove('hidden');
+        btn.textContent = 'Sembunyikan';
+      } else {
+        passageBody.classList.add('hidden');
+        btn.textContent = 'Tampilkan Teks';
+      }
+    }
+
+    // ==================== MODALS (CUSTOM REPLACEMENT FOR ALERT/CONFIRM) ====================
+    function openConfirmModal(action) {
+      state.pendingModalAction = action;
+      const modal = document.getElementById('confirm-modal');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-desc');
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+
+      if (action === 'submit') {
+        const answeredCount = QUESTIONS.filter(q => isQuestionAnswered(q)).length;
+        const unanswered = QUESTIONS.length - answeredCount;
+        title.textContent = 'Kumpulkan & Lihat Hasil?';
+        desc.textContent = unanswered > 0
+          ? `Anda telah menjawab ${answeredCount} dari 30 soal (masih ada ${unanswered} soal belum terjawab). Yakin ingin mengakhiri kuis sekarang?`
+          : 'Selamat! Seluruh 30 soal telah Anda jawab. Klik "Ya, Lihat Nilai" untuk memeriksa hasil dan kunci jawaban.';
+        confirmBtn.textContent = 'Ya, Lihat Nilai';
+        confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition';
+        confirmBtn.onclick = () => {
+          closeConfirmModal();
+          submitQuiz();
+        };
+      } else if (action === 'reset') {
+        title.textContent = 'Ulangi Kuis dari Awal?';
+        desc.textContent = 'Semua jawaban dan waktu pengerjaan saat ini akan diatur ulang ke awal sehingga Anda dapat mengerjakan kuis kembali.';
+        confirmBtn.textContent = 'Ya, Ulangi Kuis';
+        confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition';
+        confirmBtn.onclick = () => {
+          closeConfirmModal();
+          startQuiz();
+        };
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openDiagramModal(optionKey) {
+      const modal = document.getElementById('diagram-modal');
+      document.getElementById('diagram-modal-title').textContent = `Detail Bagan Pilihan ${optionKey}`;
+      document.getElementById('diagram-modal-content').innerHTML = DIAGRAMS_Q11[optionKey];
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDiagramModal() {
+      const modal = document.getElementById('diagram-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== SUBMIT & RESULTS REVIEW ====================
+    function submitQuiz() {
+      stopTimer();
+      state.isSubmitted = true;
+
+      let correctCount = 0;
+      QUESTIONS.forEach(q => {
+        if (isQuestionCorrect(q)) correctCount++;
+      });
+
+      const wrongCount = QUESTIONS.length - correctCount;
+      const percent = Math.round((correctCount / QUESTIONS.length) * 100);
+
+      // Update Start screen history banner for next repeat
+      document.getElementById('previous-attempt-banner').classList.remove('hidden');
+      document.getElementById('prev-score-text').textContent = correctCount;
+      document.getElementById('prev-percent-text').textContent = `${percent}%`;
+
+      // Populate Result Summary
+      document.getElementById('result-score-percent').textContent = percent;
+      document.getElementById('result-correct-count').textContent = `${correctCount} / 30`;
+      document.getElementById('result-wrong-count').textContent = `${wrongCount} / 30`;
+      document.getElementById('result-time-taken').textContent = formatTime(state.secondsElapsed);
+
+      document.getElementById('filter-correct-num').textContent = correctCount;
+      document.getElementById('filter-wrong-num').textContent = wrongCount;
+
+      const gradeTitle = document.getElementById('result-grade-title');
+      const gradeDesc = document.getElementById('result-grade-desc');
+      if (percent >= 85) {
+        gradeTitle.textContent = 'Sangat Memuaskan!';
+        gradeDesc.textContent = 'Pemahaman bacaan, analisis sastra, dan penguasaan kebahasaan Anda sangat baik.';
+      } else if (percent >= 70) {
+        gradeTitle.textContent = 'Hasil Baik!';
+        gradeDesc.textContent = 'Sebagian besar soal sudah terjawab tepat. Tinjau kembali beberapa butir yang masih keliru.';
+      } else {
+        gradeTitle.textContent = 'Terus Berlatih!';
+        gradeDesc.textContent = 'Pelajari kunci jawaban di bawah ini, lalu klik "Ulangi Kuis Sekarang" untuk meningkatkan skor Anda.';
+      }
+
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      filterReview('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterReview(filterType) {
+      state.reviewFilter = filterType;
+
+      // Update filter button styles
+      ['all', 'correct', 'wrong'].forEach(type => {
+        const btn = document.getElementById(`filter-${type}`);
+        if (type === filterType) {
+          btn.className = 'px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold transition';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-bold transition';
+        }
+      });
+
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+
+      QUESTIONS.forEach(q => {
+        const isCorrect = isQuestionCorrect(q);
+        if (filterType === 'correct' && !isCorrect) return;
+        if (filterType === 'wrong' && isCorrect) return;
+
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-3xl shadow-sm border-2 p-5 sm:p-7 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'}`;
+
+        const userAnswerFormatted = formatUserAnswerSummary(q);
+
+        let detailContent = '';
+        if (q.type === 'single') {
+          detailContent = `
+            <div class="space-y-2 mt-4">
+              ${q.options.map(opt => {
+                const isUser = state.answers[q.id] === opt.key;
+                const isKey = q.answer === opt.key;
+                let rowStyle = 'border-slate-200 bg-slate-50/50 text-slate-700';
+                let tag = '';
+                if (isKey) {
+                  rowStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                  tag = '<span class="ml-auto px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold shrink-0">Kunci Jawaban</span>';
+                } else if (isUser && !isKey) {
+                  rowStyle = 'border-rose-400 bg-rose-50 text-rose-950';
+                  tag = '<span class="ml-auto px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-bold shrink-0">Pilihan Anda</span>';
+                }
+                return `
+                  <div class="p-3 rounded-xl border flex items-start gap-2.5 text-xs sm:text-sm ${rowStyle}">
+                    <span class="font-bold shrink-0">${opt.key}.</span>
+                    <div class="flex-1">${q.isDiagram ? `Bagan ${opt.key}` : opt.text}</div>
+                    ${tag}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (q.type === 'multiple') {
+          const userArr = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+          detailContent = `
+            <div class="space-y-2 mt-4">
+              ${q.options.map(opt => {
+                const isUser = userArr.includes(opt.key);
+                const isKey = q.answer.includes(opt.key);
+                let rowStyle = 'border-slate-200 bg-slate-50/50 text-slate-700';
+                let tag = '';
+                if (isKey && isUser) {
+                  rowStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                  tag = '<span class="ml-auto px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold shrink-0">Benar & Dipilih</span>';
+                } else if (isKey) {
+                  rowStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                  tag = '<span class="ml-auto px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold shrink-0">Kunci Jawaban</span>';
+                } else if (isUser) {
+                  rowStyle = 'border-rose-400 bg-rose-50 text-rose-950';
+                  tag = '<span class="ml-auto px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-bold shrink-0">Pilihan Anda (Salah)</span>';
+                }
+                return `
+                  <div class="p-3 rounded-xl border flex items-start gap-2.5 text-xs sm:text-sm ${rowStyle}">
+                    <span class="font-bold shrink-0">${opt.key}.</span>
+                    <div class="flex-1">${opt.text}</div>
+                    ${tag}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (q.type === 'matrix') {
+          const userArr = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [null, null, null];
+          detailContent = `
+            <div class="overflow-x-auto rounded-xl border border-slate-200 mt-4">
+              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 font-bold">
+                    <th class="p-2.5 text-center">#</th>
+                    <th class="p-2.5">Pernyataan</th>
+                    <th class="p-2.5 text-center border-l border-slate-200">Jawaban Anda</th>
+                    <th class="p-2.5 text-center border-l border-slate-200">Kunci</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${q.rows.map((row, idx) => {
+                    const uVal = userArr[idx] || 'Kosong';
+                    const kVal = q.answer[idx];
+                    const rowOk = uVal === kVal;
+                    return `
+                      <tr class="border-t border-slate-200 ${rowOk ? 'bg-emerald-50/40' : 'bg-rose-50/40'}">
+                        <td class="p-2.5 text-center font-bold">${row.code}.</td>
+                        <td class="p-2.5 leading-relaxed">${row.text}</td>
+                        <td class="p-2.5 text-center border-l border-slate-200 font-bold ${rowOk ? 'text-emerald-700' : 'text-rose-700'}">${uVal}</td>
+                        <td class="p-2.5 text-center border-l border-slate-200 font-bold text-emerald-800 bg-emerald-50/70">${kVal}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Soal No. ${q.id}</span>
+              <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isCorrect ? '✓ Benar' : '✕ Salah'}
+              </span>
+            </div>
+            <div class="text-xs text-slate-500">
+              Jawaban Anda: <strong class="text-slate-800">${userAnswerFormatted}</strong>
+            </div>
+          </div>
+
+          <div class="text-slate-900 text-sm sm:text-base font-medium leading-relaxed">
+            ${q.stem}
+          </div>
+
+          ${detailContent}
+
+          <div class="mt-4 p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-indigo-950">
+            <div class="font-bold text-indigo-900">${q.keyLabel}</div>
+            ${q.explanation ? `<p class="mt-1 text-slate-700 leading-relaxed"><strong>Pembahasan:</strong> ${q.explanation}</p>` : ''}
+          </div>
+        `;
+
+        list.appendChild(card);
+      });
+
+      if (list.children.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 text-center border border-slate-200 text-slate-500 text-sm">
+            Tidak ada soal dalam kategori filter ini.
+          </div>
+        `;
+      }
+    }
+
+    function formatUserAnswerSummary(q) {
+      const ans = state.answers[q.id];
+      if (!isQuestionAnswered(q)) return 'Tidak dijawab';
+      if (q.type === 'single') return ans;
+      if (q.type === 'multiple') return ans.join(', ');
+      if (q.type === 'matrix') return ans.map(v => v || '-').join(', ');
+      return '-';
+    }
+  </script>
+</body>
+</html>

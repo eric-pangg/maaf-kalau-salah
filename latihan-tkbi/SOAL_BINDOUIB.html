@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif — Bahasa Indonesia</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Konfigurasi Tailwind untuk mendukung Dark Mode berbasis class dan font Inter
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Judul & Subjudul -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+            BI
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+              BAHASA INDONESIA
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Kuis Interaktif • 30 Soal Pilihan Ganda
+            </p>
+          </div>
+        </div>
+
+        <!-- Kontrol Cepat: Mode Latihan, Tampilan, Dark Mode, & Ulangi -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Toggle Mode Pengerjaan -->
+          <button
+            id="btnToggleMode"
+            type="button"
+            onclick="toggleQuizMode()"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5"
+            title="Ubah mode antara Ujian (skor di akhir) dan Latihan (langsung cek jawaban)"
+          >
+            <span id="modeIndicatorDot" class="w-2 h-2 rounded-full bg-brand-600"></span>
+            <span id="modeLabel">Mode: Ujian</span>
+          </button>
+
+          <!-- Toggle Tampilan (Satu per Satu vs Semua Soal) -->
+          <button
+            id="btnToggleView"
+            type="button"
+            onclick="toggleViewMode()"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5"
+            title="Ubah tampilan soal satu per satu atau tampilkan semua soal sekaligus"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span id="viewLabel">Tampilan: Per Soal</span>
+          </button>
+
+          <!-- Tombol Ulangi Kuis -->
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 transition flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Ulangi Kuis</span>
+          </button>
+
+          <!-- Toggle Tema Gelap / Terang -->
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            aria-label="Ubah tema warna"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition"
+          >
+            <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3">
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+          <span id="progressText">Terjawab: 0 dari 30 soal</span>
+          <span id="timerText" class="font-mono font-medium">Waktu: 00:00</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Panel Hasil Akhir (Muncul setelah kuis selesai dikumpulkan) -->
+    <section id="resultBanner" class="hidden mb-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 bg-gradient-to-br from-brand-600 to-indigo-700 text-white">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wide uppercase mb-2">
+              Hasil Evaluasi Kuis
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">
+              Skor Akhir Anda: <span id="finalScore">0</span> / 100
+            </h2>
+            <p id="resultMessage" class="mt-1.5 text-sm sm:text-base text-indigo-100">
+              Berikut ringkasan hasil pengerjaan Anda berdasarkan kunci jawaban resmi.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <button
+              type="button"
+              onclick="repeatQuizImmediately()"
+              class="px-5 py-3 rounded-xl bg-white text-brand-700 hover:bg-indigo-50 font-bold text-sm shadow-sm transition flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Ulangi Kuis Sekarang</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistik Ringkas & Filter Pembahasan -->
+      <div class="p-4 sm:p-6 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800">
+            Benar: <strong id="statCorrect">0</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-semibold border border-rose-200 dark:border-rose-800">
+            Salah: <strong id="statWrong">0</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold border border-slate-200 dark:border-slate-700">
+            Kosong: <strong id="statUnanswered">0</strong>
+          </span>
+          <span class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold border border-indigo-200 dark:border-indigo-800">
+            Waktu: <strong id="statTime">00:00</strong>
+          </span>
+        </div>
+
+        <!-- Filter Soal setelah Selesai -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="setReviewFilter('all')" id="filterAll" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white transition">
+            Semua (30)
+          </button>
+          <button type="button" onclick="setReviewFilter('correct')" id="filterCorrect" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            Benar
+          </button>
+          <button type="button" onclick="setReviewFilter('wrong')" id="filterWrong" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            Salah / Kosong
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layout Utama: Area Soal (Kiri/Utama) + Navigasi Nomor Soal (Kanan) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Kolom Area Soal -->
+      <div id="quizContainer" class="lg:col-span-8 space-y-6">
+        <!-- Konten soal dirender secara dinamis oleh JavaScript -->
+      </div>
+
+      <!-- Kolom Sidebar Navigasi Nomor Soal -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Navigasi Nomor Soal</h3>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Klik nomor untuk lompat</span>
+          </div>
+
+          <!-- Grid 30 Nomor Soal -->
+          <div id="navGrid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-2">
+            <!-- Tombol nomor 1-30 dirender JS -->
+          </div>
+
+          <!-- Legenda Warna -->
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 inline-block"></span>
+              <span>Belum dijawab</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-brand-600 inline-block"></span>
+              <span>Sudah dijawab</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+              <span>Jawaban benar</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>
+              <span>Jawaban salah</span>
+            </div>
+          </div>
+
+          <!-- Tombol Selesai & Nilai / Ulangi -->
+          <div class="mt-5 space-y-2.5">
+            <button
+              id="btnSubmitQuiz"
+              type="button"
+              onclick="openSubmitModal()"
+              class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Selesai & Lihat Skor</span>
+            </button>
+
+            <button
+              id="btnSidebarRepeat"
+              type="button"
+              onclick="openResetModal()"
+              class="w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs transition flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Reset & Ulangi dari Awal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Bagian Materi (A–F) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">
+            Daftar Bagian Soal
+          </h4>
+          <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+            <li><button type="button" onclick="jumpToQuestion(1)" class="hover:text-brand-600 dark:hover:text-brand-400 text-left transition"><strong>A.</strong> Pemahaman Bacaan (No. 1–5)</button></li>
+            <li><button type="button" onclick="jumpToQuestion(6)" class="hover:text-brand-600 dark:hover:text-brand-400 text-left transition"><strong>B.</strong> Ejaan &amp; Huruf Kapital (No. 6–10)</button></li>
+            <li><button type="button" onclick="jumpToQuestion(11)" class="hover:text-brand-600 dark:hover:text-brand-400 text-left transition"><strong>C.</strong> Kata Baku &amp; Tidak Baku (No. 11–15)</button></li>
+            <li><button type="button" onclick="jumpToQuestion(16)" class="hover:text-brand-600 dark:hover:text-brand-400 text-left transition"><strong>D.</strong> Kalimat Efektif (No. 16–20)</button></li>
+            <li><button type="button" onclick="jumpToQuestion(21)" class="hover:text-brand-600 dark:hover:text-brand-400 text-left transition"><strong>E.</strong> Penalaran Bahasa &amp; Paragraf (No. 21–25)</button></li>
+            <li><button type="button" onclick="jumpToQuestion(26)" class="hover:text-brand-600 dark:hover:text-brand-400 text-left transition"><strong>F.</strong> Kutipan, Rujukan &amp; Pemahaman (No. 26–30)</button></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL KONFIRMASI (PENGGANTI ALERT/CONFIRM) ==================== -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-xl transform transition-all">
+      <div class="flex items-start gap-3.5">
+        <div id="modalIconWrap" class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="modalTitle" class="text-base font-bold text-slate-900 dark:text-white">Konfirmasi</h3>
+          <p id="modalBody" class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+        >
+          Batal
+        </button>
+        <button
+          id="modalConfirmBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition"
+        >
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div id="toastContent" class="px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold shadow-lg border border-slate-700">
+      Notifikasi
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+    Kuis Interaktif Bahasa Indonesia • Seluruh teks, opsi, dan kunci jawaban sesuai dokumen sumber.
+  </footer>
+
+  <!-- ==================== DATA & LOGIKA APLIKASI KUIS ==================== -->
+  <script>
+    /**
+     * Data Teks Bacaan bersama (untuk soal nomor 1–3 dan 4–5)
+     * Dipertahankan persis sesuai naskah asli.
+     */
+    const PASSAGES = {
+      p1: {
+        id: 'p1',
+        instruction: 'Bacalah teks berikut untuk menjawab soal nomor 1–3!',
+        text: 'Pendidikan tinggi memiliki peran penting dalam meningkatkan kualitas sumber daya manusia. Melalui pendidikan tinggi, seseorang tidak hanya memperoleh pengetahuan akademik, tetapi juga mengembangkan kemampuan berpikir kritis, kreativitas, dan keterampilan dalam memecahkan masalah. Oleh karena itu, perguruan tinggi diharapkan mampu menghasilkan lulusan yang kompeten dan siap menghadapi tantangan dunia kerja.'
+      },
+      p2: {
+        id: 'p2',
+        instruction: 'Bacalah teks berikut untuk menjawab soal nomor 4–5!',
+        text: 'Perkembangan teknologi informasi telah mengubah pola komunikasi masyarakat. Informasi dapat diperoleh dengan cepat melalui berbagai platform digital. Namun, kemudahan tersebut juga menimbulkan tantangan, terutama dalam membedakan informasi yang benar dan berita bohong. Oleh sebab itu, masyarakat perlu memiliki kemampuan literasi digital agar tidak mudah terpengaruh oleh informasi yang menyesatkan.'
+      }
+    };
+
+    /**
+     * Data Lengkap 30 Soal Bahasa Indonesia beserta Kunci Jawaban Resmi (No. 1–30)
+     */
+    const QUIZ_DATA = [
+      // ==================== A. Pemahaman Bacaan ====================
+      {
+        number: 1,
+        section: 'A. Pemahaman Bacaan',
+        passageId: 'p1',
+        question: 'Ide pokok paragraf tersebut adalah ....',
+        options: {
+          A: 'Dunia kerja membutuhkan banyak tenaga kerja.',
+          B: 'Pendidikan tinggi berperan dalam meningkatkan kualitas sumber daya manusia.',
+          C: 'Perguruan tinggi hanya berfokus pada pengetahuan akademik.',
+          D: 'Kreativitas merupakan kemampuan utama mahasiswa.',
+          E: 'Lulusan perguruan tinggi harus memiliki nilai tinggi.'
+        },
+        answer: 'B'
+      },
+      {
+        number: 2,
+        section: 'A. Pemahaman Bacaan',
+        passageId: 'p1',
+        question: 'Berdasarkan teks tersebut, pendidikan tinggi tidak hanya memberikan pengetahuan akademik, tetapi juga ....',
+        options: {
+          A: 'Menjamin seseorang mendapatkan pekerjaan.',
+          B: 'Menghasilkan lulusan dengan nilai sempurna.',
+          C: 'Mengembangkan kemampuan berpikir kritis dan kreativitas.',
+          D: 'Mengurangi persaingan di dunia kerja.',
+          E: 'Menggantikan seluruh pendidikan formal.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 3,
+        section: 'A. Pemahaman Bacaan',
+        passageId: 'p1',
+        question: 'Simpulan yang tepat berdasarkan paragraf tersebut adalah ....',
+        options: {
+          A: 'Pendidikan tinggi hanya diperlukan untuk memperoleh gelar.',
+          B: 'Perguruan tinggi memiliki tanggung jawab mengembangkan kompetensi mahasiswa.',
+          C: 'Dunia kerja tidak membutuhkan lulusan perguruan tinggi.',
+          D: 'Kemampuan akademik lebih penting daripada keterampilan.',
+          E: 'Pendidikan tinggi tidak berpengaruh terhadap kualitas manusia.'
+        },
+        answer: 'B'
+      },
+      {
+        number: 4,
+        section: 'A. Pemahaman Bacaan',
+        passageId: 'p2',
+        question: 'Permasalahan utama yang dibahas dalam paragraf tersebut adalah ....',
+        options: {
+          A: 'Perkembangan teknologi komunikasi tradisional.',
+          B: 'Kesulitan masyarakat menggunakan internet.',
+          C: 'Dampak perkembangan teknologi informasi terhadap komunikasi dan kebutuhan literasi digital.',
+          D: 'Penurunan penggunaan media sosial.',
+          E: 'Kurangnya perangkat teknologi di masyarakat.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 5,
+        section: 'A. Pemahaman Bacaan',
+        passageId: 'p2',
+        question: 'Makna kata <em>literasi digital</em> dalam teks tersebut adalah ....',
+        options: {
+          A: 'Kemampuan menggunakan dan memahami informasi melalui teknologi digital secara bijak.',
+          B: 'Kemampuan membuat perangkat elektronik.',
+          C: 'Keterampilan memperbaiki jaringan internet.',
+          D: 'Kemampuan menggunakan bahasa asing.',
+          E: 'Keterampilan membaca buku elektronik saja.'
+        },
+        answer: 'A'
+      },
+
+      // ==================== B. Ejaan dan Penggunaan Huruf Kapital ====================
+      {
+        number: 6,
+        section: 'B. Ejaan dan Penggunaan Huruf Kapital',
+        question: 'Penulisan huruf kapital yang tepat terdapat pada kalimat ....',
+        options: {
+          A: 'Ayah bekerja di kementerian pendidikan.',
+          B: 'Saya berasal dari provinsi Kepulauan Riau.',
+          C: 'Mahasiswa itu sedang belajar bahasa Indonesia.',
+          D: 'Kami mengunjungi Danau toba pada liburan.',
+          E: 'Pada hari senin, mahasiswa mengikuti ujian.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 7,
+        section: 'B. Ejaan dan Penggunaan Huruf Kapital',
+        question: 'Penulisan kata depan yang tepat terdapat pada kalimat ....',
+        options: {
+          A: 'Buku itu disimpan diatas meja.',
+          B: 'Mahasiswa pergi kekampus bersama-sama.',
+          C: 'Surat tersebut dikirim ke alamat rumahnya.',
+          D: 'Mereka belajar diruang kelas.',
+          E: 'Ayah bekerja dikantor setiap hari.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 8,
+        section: 'B. Ejaan dan Penggunaan Huruf Kapital',
+        question: 'Kalimat yang menggunakan tanda baca secara tepat adalah ....',
+        options: {
+          A: 'Ibu membeli: beras, gula, minyak, dan telur.',
+          B: 'Dosen berkata "Kerjakan tugas ini dengan teliti".',
+          C: 'Mahasiswa membawa buku, pensil, penggaris, dan penghapus.',
+          D: 'Apakah kamu sudah menyelesaikan tugas.',
+          E: 'Saya ingin bertanya, tetapi, belum mendapatkan kesempatan.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 9,
+        section: 'B. Ejaan dan Penggunaan Huruf Kapital',
+        question: 'Penulisan gelar akademik yang benar adalah ....',
+        options: {
+          A: 'Andi Pratama, S.Pd',
+          B: 'Andi Pratama S.Pd.',
+          C: 'Andi Pratama, S.Pd.',
+          D: 'Andi Pratama. S.Pd.',
+          E: 'Andi Pratama, SPd.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 10,
+        section: 'B. Ejaan dan Penggunaan Huruf Kapital',
+        question: 'Penulisan singkatan yang benar terdapat pada kalimat ....',
+        options: {
+          A: 'Rapat dimulai pukul 09.00 wib.',
+          B: 'Kegiatan dilaksanakan pada hari Senin, 10 November 2026.',
+          C: 'Mahasiswa diminta mengisi formulir s/d selesai.',
+          D: 'Alamat kampus berada di Jl. Merdeka No. 10.',
+          E: 'Semua jawaban benar.'
+        },
+        answer: 'D'
+      },
+
+      // ==================== C. Kata Baku dan Tidak Baku ====================
+      {
+        number: 11,
+        section: 'C. Kata Baku dan Tidak Baku',
+        question: 'Kata baku yang tepat adalah ....',
+        options: {
+          A: 'Aktifitas',
+          B: 'Analisa',
+          C: 'Risiko',
+          D: 'Ijin',
+          E: 'Apotik'
+        },
+        answer: 'C'
+      },
+      {
+        number: 12,
+        section: 'C. Kata Baku dan Tidak Baku',
+        question: 'Pasangan kata baku yang tepat adalah ....',
+        options: {
+          A: 'Nasehat – praktek',
+          B: 'Ijazah – sistem',
+          C: 'Kwalitas – jadual',
+          D: 'Sekedar – karir',
+          E: 'Himbauan – obyek'
+        },
+        answer: 'B'
+      },
+      {
+        number: 13,
+        section: 'C. Kata Baku dan Tidak Baku',
+        question: 'Kalimat yang menggunakan kata baku adalah ....',
+        options: {
+          A: 'Mahasiswa harus menganalisa permasalahan tersebut.',
+          B: 'Pemerintah memberikan ijin kepada lembaga pendidikan.',
+          C: 'Setiap mahasiswa wajib mengikuti kegiatan akademik.',
+          D: 'Apotik tersebut berada di dekat kampus.',
+          E: 'Kami akan merubah jadwal perkuliahan.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 14,
+        section: 'C. Kata Baku dan Tidak Baku',
+        question: 'Kata tidak baku dari kata <em>memengaruhi</em> adalah ....',
+        options: {
+          A: 'Mempengaruhi',
+          B: 'Memengaruhi',
+          C: 'Pengaruh',
+          D: 'Berpengaruh',
+          E: 'Terpengaruh'
+        },
+        answer: 'A'
+      },
+      {
+        number: 15,
+        section: 'C. Kata Baku dan Tidak Baku',
+        question: 'Kata baku yang tepat untuk melengkapi kalimat berikut adalah ....',
+        stimulus: '"Para peserta diminta untuk mengisi formulir pendaftaran secara ...."',
+        stimulusItalic: true,
+        options: {
+          A: 'Sistimatis',
+          B: 'Sistematis',
+          C: 'Sistimatik',
+          D: 'Sistematika',
+          E: 'Sistim'
+        },
+        answer: 'B'
+      },
+
+      // ==================== D. Kalimat Efektif ====================
+      {
+        number: 16,
+        section: 'D. Kalimat Efektif',
+        question: 'Kalimat efektif terdapat pada pilihan ....',
+        options: {
+          A: 'Para mahasiswa-mahasiswa sedang mengikuti ujian.',
+          B: 'Demi untuk mencapai keberhasilan, kita harus belajar.',
+          C: 'Mahasiswa mengikuti seminar nasional di aula kampus.',
+          D: 'Banyak para peserta yang hadir dalam kegiatan tersebut.',
+          E: 'Agar supaya lulus, mahasiswa harus rajin belajar.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 17,
+        section: 'D. Kalimat Efektif',
+        question: 'Perbaikan kalimat berikut yang paling tepat adalah ....',
+        stimulus: '"Karena hujan deras sehingga kegiatan seminar ditunda."',
+        stimulusItalic: true,
+        options: {
+          A: 'Karena hujan deras maka sehingga kegiatan seminar ditunda.',
+          B: 'Hujan deras karena kegiatan seminar ditunda.',
+          C: 'Kegiatan seminar ditunda karena hujan deras.',
+          D: 'Karena kegiatan seminar ditunda hujan deras.',
+          E: 'Hujan deras dan sehingga seminar ditunda.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 18,
+        section: 'D. Kalimat Efektif',
+        question: 'Kalimat yang memiliki struktur paling jelas dan logis adalah ....',
+        options: {
+          A: 'Kepada seluruh mahasiswa diharapkan hadir tepat waktu.',
+          B: 'Bagi peserta yang terlambat tidak diperbolehkan masuk.',
+          C: 'Seluruh mahasiswa diwajibkan mengenakan pakaian rapi.',
+          D: 'Dalam rapat tersebut membahas program kerja mahasiswa.',
+          E: 'Untuk meningkatkan prestasi perlu adanya belajar.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 19,
+        section: 'D. Kalimat Efektif',
+        question: 'Kalimat yang tidak mengandung pemborosan kata adalah ....',
+        options: {
+          A: 'Ia naik ke atas tangga.',
+          B: 'Para mahasiswa berkumpul bersama-sama.',
+          C: 'Mereka saling tolong-menolong satu sama lain.',
+          D: 'Rapat dimulai pukul delapan pagi.',
+          E: 'Demi untuk keberhasilan bersama.'
+        },
+        answer: 'D'
+      },
+      {
+        number: 20,
+        section: 'D. Kalimat Efektif',
+        question: 'Perhatikan kalimat berikut!',
+        stimulus: '"Mahasiswa yang mengikuti kegiatan tersebut mereka memperoleh pengalaman baru."',
+        subQuestion: 'Perbaikan yang tepat adalah ....',
+        options: {
+          A: 'Mahasiswa yang mengikuti kegiatan tersebut memperoleh pengalaman baru.',
+          B: 'Mahasiswa mengikuti kegiatan tersebut mereka pengalaman baru.',
+          C: 'Mereka mahasiswa yang mengikuti kegiatan tersebut memperoleh pengalaman baru mereka.',
+          D: 'Mahasiswa tersebut yang mereka mengikuti kegiatan memperoleh pengalaman baru.',
+          E: 'Kegiatan tersebut mahasiswa yang mengikuti memperoleh pengalaman baru.'
+        },
+        answer: 'A'
+      },
+
+      // ==================== E. Penalaran Bahasa dan Paragraf ====================
+      {
+        number: 21,
+        section: 'E. Penalaran Bahasa dan Paragraf',
+        question: 'Perhatikan paragraf berikut!',
+        stimulus: 'Membaca merupakan kegiatan yang memberikan banyak manfaat. Dengan membaca, seseorang dapat memperluas wawasan, menambah kosakata, dan meningkatkan kemampuan berpikir. Kebiasaan membaca juga membantu seseorang memahami berbagai persoalan secara lebih mendalam.',
+        subQuestion: 'Jenis paragraf tersebut adalah ....',
+        options: {
+          A: 'Deduktif',
+          B: 'Induktif',
+          C: 'Campuran',
+          D: 'Naratif',
+          E: 'Deskriptif'
+        },
+        answer: 'A'
+      },
+      {
+        number: 22,
+        section: 'E. Penalaran Bahasa dan Paragraf',
+        question: 'Kalimat utama yang tepat untuk paragraf berikut adalah ....',
+        stimulus: '".... Kebiasaan tersebut dapat membantu mahasiswa memahami materi perkuliahan. Selain itu, membaca juga dapat meningkatkan kemampuan berpikir kritis dan memperluas wawasan."',
+        options: {
+          A: 'Mahasiswa sering mengunjungi perpustakaan.',
+          B: 'Membaca merupakan kebiasaan yang sangat bermanfaat bagi mahasiswa.',
+          C: 'Buku merupakan sumber informasi yang mudah ditemukan.',
+          D: 'Perpustakaan menyediakan berbagai jenis buku.',
+          E: 'Mahasiswa harus mengikuti kegiatan organisasi.'
+        },
+        answer: 'B'
+      },
+      {
+        number: 23,
+        section: 'E. Penalaran Bahasa dan Paragraf',
+        question: 'Perhatikan pernyataan berikut!',
+        stimulusList: [
+          'Semua mahasiswa wajib mengikuti ujian akhir.',
+          'Rina adalah seorang mahasiswa.',
+          'Dengan demikian, Rina wajib mengikuti ujian akhir.'
+        ],
+        subQuestion: 'Pola penalaran tersebut disebut ....',
+        options: {
+          A: 'Analogi',
+          B: 'Generalisasi',
+          C: 'Deduktif',
+          D: 'Induktif',
+          E: 'Deskriptif'
+        },
+        answer: 'C'
+      },
+      {
+        number: 24,
+        section: 'E. Penalaran Bahasa dan Paragraf',
+        question: 'Kata penghubung yang tepat untuk melengkapi kalimat berikut adalah ....',
+        stimulus: '"Mahasiswa tersebut rajin belajar, .... memperoleh nilai yang memuaskan."',
+        stimulusItalic: true,
+        options: {
+          A: 'tetapi',
+          B: 'meskipun',
+          C: 'sehingga',
+          D: 'sedangkan',
+          E: 'walaupun'
+        },
+        answer: 'C'
+      },
+      {
+        number: 25,
+        section: 'E. Penalaran Bahasa dan Paragraf',
+        question: 'Hubungan makna kata yang tepat dalam pasangan berikut adalah ....',
+        stimulus: 'Dokter : Rumah Sakit = Guru : ....',
+        options: {
+          A: 'Pasar',
+          B: 'Sekolah',
+          C: 'Terminal',
+          D: 'Kantor Pos',
+          E: 'Perpustakaan'
+        },
+        answer: 'B'
+      },
+
+      // ==================== F. Kutipan, Rujukan, dan Pemahaman Bahasa ====================
+      {
+        number: 26,
+        section: 'F. Kutipan, Rujukan, dan Pemahaman Bahasa',
+        question: 'Tujuan utama penggunaan kutipan dalam karya ilmiah adalah ....',
+        options: {
+          A: 'Memperpanjang jumlah halaman tulisan.',
+          B: 'Menghindari penyusunan gagasan sendiri.',
+          C: 'Memperkuat argumentasi dengan merujuk pada pendapat atau hasil penelitian orang lain.',
+          D: 'Menggantikan seluruh isi pembahasan.',
+          E: 'Membuat tulisan terlihat lebih rumit.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 27,
+        section: 'F. Kutipan, Rujukan, dan Pemahaman Bahasa',
+        question: 'Tindakan yang tepat untuk menghindari plagiarisme adalah ....',
+        options: {
+          A: 'Menyalin tulisan orang lain tanpa menyebutkan sumber.',
+          B: 'Mengubah beberapa kata tanpa mencantumkan sumber.',
+          C: 'Mencantumkan sumber ketika menggunakan gagasan atau pendapat orang lain.',
+          D: 'Menggunakan seluruh isi artikel tanpa izin dan tanpa rujukan.',
+          E: 'Menghapus nama penulis dari sumber bacaan.'
+        },
+        answer: 'C'
+      },
+      {
+        number: 28,
+        section: 'F. Kutipan, Rujukan, dan Pemahaman Bahasa',
+        question: 'Perhatikan kalimat berikut!',
+        stimulus: 'Menurut seorang ahli, pendidikan merupakan proses pengembangan potensi manusia secara menyeluruh.',
+        stimulusItalic: true,
+        subQuestion: 'Jika kalimat tersebut merupakan kutipan tidak langsung, hal yang harus diperhatikan adalah ....',
+        options: {
+          A: 'Pendapat ditulis dengan bahasa sendiri dan sumber tetap dicantumkan.',
+          B: 'Pendapat harus ditulis menggunakan tanda petik.',
+          C: 'Nama penulis tidak perlu dicantumkan.',
+          D: 'Isi pendapat boleh diubah tanpa memperhatikan makna.',
+          E: 'Sumber hanya dicantumkan jika tulisan dipublikasikan.'
+        },
+        answer: 'A'
+      },
+      {
+        number: 29,
+        section: 'F. Kutipan, Rujukan, dan Pemahaman Bahasa',
+        question: 'Perhatikan kalimat berikut!',
+        stimulus: '"Walaupun memiliki keterbatasan fasilitas, mahasiswa tetap menunjukkan semangat belajar yang tinggi."',
+        stimulusItalic: true,
+        subQuestion: 'Makna hubungan antarklausa dalam kalimat tersebut adalah ....',
+        options: {
+          A: 'Sebab-akibat',
+          B: 'Perbandingan',
+          C: 'Pertentangan atau konsesi',
+          D: 'Tujuan',
+          E: 'Penambahan'
+        },
+        answer: 'C'
+      },
+      {
+        number: 30,
+        section: 'F. Kutipan, Rujukan, dan Pemahaman Bahasa',
+        question: 'Bacalah paragraf berikut!',
+        stimulus: 'Perguruan tinggi tidak hanya menjadi tempat untuk memperoleh gelar akademik, tetapi juga menjadi sarana pengembangan karakter dan keterampilan. Mahasiswa dituntut untuk aktif, kreatif, disiplin, serta mampu bekerja sama. Berbagai kegiatan akademik dan nonakademik dapat dimanfaatkan untuk mengembangkan potensi tersebut.',
+        subQuestion: 'Judul yang paling tepat untuk paragraf tersebut adalah ....',
+        options: {
+          A: 'Pentingnya Gelar Akademik',
+          B: 'Kegiatan Nonakademik di Kampus',
+          C: 'Peran Perguruan Tinggi dalam Pengembangan Potensi Mahasiswa',
+          D: 'Kedisiplinan dalam Dunia Kerja',
+          E: 'Persaingan Antarmahasiswa'
+        },
+        answer: 'C'
+      }
+    ];
+
+    // ==================== STATE APLIKASI ====================
+    const STORAGE_KEY = 'kuis_bahasa_indonesia_state_v1';
+    let state = {
+      answers: {},          // { [questionNumber]: 'A' | 'B' | 'C' | 'D' | 'E' }
+      currentIndex: 0,      // Indeks soal aktif (0 - 29) untuk tampilan per soal
+      quizMode: 'exam',     // 'exam' (skor di akhir) | 'practice' (langsung cek jawaban)
+      viewMode: 'single',   // 'single' (satu per satu) | 'all' (semua soal)
+      isSubmitted: false,   // Status apakah kuis sudah dikumpulkan
+      reviewFilter: 'all',  // 'all' | 'correct' | 'wrong'
+      elapsedSeconds: 0     // Penghitung waktu pengerjaan
+    };
+
+    let timerInterval = null;
+    let pendingModalAction = null;
+
+    // ==================== INISIALISASI ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadState();
+      renderAll();
+      startTimer();
+    });
+
+    /**
+     * Mengatur tema terang/gelap awal berdasarkan preferensi tersimpan atau sistem
+     */
+    function initTheme() {
+      const savedTheme = localStorage.getItem('kuis_bi_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleDarkMode() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('kuis_bi_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    /**
+     * Memuat progres dari localStorage jika tersedia
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Gagal memuat state tersimpan:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Gagal menyimpan state:', e);
+      }
+    }
+
+    /**
+     * Stopwatch durasi pengerjaan kuis
+     */
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (!state.isSubmitted) {
+          state.elapsedSeconds += 1;
+          updateTimerDisplay();
+          if (state.elapsedSeconds % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('timerText');
+      if (el) el.textContent = `Waktu: ${formatTime(state.elapsedSeconds)}`;
+    }
+
+    // ==================== RENDER UTAMA ====================
+    function renderAll() {
+      updateHeaderControls();
+      updateProgress();
+      renderNavGrid();
+      renderQuestions();
+      updateResultBanner();
+    }
+
+    function updateHeaderControls() {
+      const modeLabel = document.getElementById('modeLabel');
+      const modeDot = document.getElementById('modeIndicatorDot');
+      const viewLabel = document.getElementById('viewLabel');
+
+      if (state.quizMode === 'exam') {
+        modeLabel.textContent = 'Mode: Ujian';
+        modeDot.className = 'w-2 h-2 rounded-full bg-brand-600';
+      } else {
+        modeLabel.textContent = 'Mode: Latihan Langsung';
+        modeDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      }
+
+      viewLabel.textContent = state.viewMode === 'single' ? 'Tampilan: Per Soal' : 'Tampilan: Semua Soal';
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(state.answers).length;
+      const total = QUIZ_DATA.length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById('progressText').textContent = `Terjawab: ${answeredCount} dari ${total} soal (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    /**
+     * Merender kotak navigasi nomor 1–30
+     */
+    function renderNavGrid() {
+      const navGrid = document.getElementById('navGrid');
+      navGrid.innerHTML = '';
+
+      QUIZ_DATA.forEach((q, idx) => {
+        const userAns = state.answers[q.number];
+        const isCurrent = state.viewMode === 'single' && state.currentIndex === idx;
+        const showFeedback = state.isSubmitted || (state.quizMode === 'practice' && Boolean(userAns));
+
+        let btnStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-brand-500';
+
+        if (showFeedback) {
+          if (userAns === q.answer) {
+            btnStyle = 'bg-emerald-500 text-white border-emerald-600 font-bold';
+          } else if (userAns) {
+            btnStyle = 'bg-rose-500 text-white border-rose-600 font-bold';
+          } else {
+            btnStyle = 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700';
+          }
+        } else if (userAns) {
+          btnStyle = 'bg-brand-600 text-white border-brand-700 font-bold';
+        }
+
+        if (isCurrent) {
+          btnStyle += ' ring-2 ring-offset-2 ring-brand-500 dark:ring-offset-slate-900';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.number;
+        btn.className = `h-9 rounded-xl border text-xs transition flex items-center justify-center ${btnStyle}`;
+        btn.onclick = () => jumpToQuestion(q.number);
+        navGrid.appendChild(btn);
+      });
+    }
+
+    /**
+     * Merender kartu soal (baik mode 1 soal maupun semua soal)
+     */
+    function renderQuestions() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      if (state.viewMode === 'single') {
+        const q = QUIZ_DATA[state.currentIndex];
+        container.appendChild(buildQuestionCard(q, true));
+        container.appendChild(buildSingleNavigationFooter());
+      } else {
+        // Mode Semua Soal: Kelompokkan dengan header bagian & teks bacaan bersama
+        let lastSection = '';
+        let renderedPassages = new Set();
+        let visibleCount = 0;
+
+        QUIZ_DATA.forEach((q) => {
+          // Terapkan filter hasil jika kuis sudah selesai
+          if (state.isSubmitted) {
+            const isCorrect = state.answers[q.number] === q.answer;
+            if (state.reviewFilter === 'correct' && !isCorrect) return;
+            if (state.reviewFilter === 'wrong' && isCorrect) return;
+          }
+
+          visibleCount++;
+
+          if (q.section !== lastSection) {
+            lastSection = q.section;
+            const secHeader = document.createElement('div');
+            secHeader.className = 'pt-2 pb-1';
+            secHeader.innerHTML = `
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white border-b-2 border-brand-600 inline-block pb-1">
+                ${q.section}
+              </h2>
+            `;
+            container.appendChild(secHeader);
+          }
+
+          if (q.passageId && !renderedPassages.has(q.passageId)) {
+            renderedPassages.add(q.passageId);
+            container.appendChild(buildPassageCard(PASSAGES[q.passageId]));
+          }
+
+          container.appendChild(buildQuestionCard(q, false));
+        });
+
+        if (visibleCount === 0) {
+          const emptyCard = document.createElement('div');
+          emptyCard.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400';
+          emptyCard.textContent = 'Tidak ada soal pada kategori filter ini.';
+          container.appendChild(emptyCard);
+        }
+      }
+    }
+
+    /**
+     * Membuat kartu teks bacaan untuk soal 1–3 dan 4–5
+     */
+    function buildPassageCard(passage) {
+      const card = document.createElement('div');
+      card.className = 'bg-indigo-50/70 dark:bg-indigo-950/30 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/70 p-5 sm:p-6';
+      card.innerHTML = `
+        <p class="text-xs sm:text-sm font-bold text-brand-700 dark:text-brand-300 mb-2">
+          ${passage.instruction}
+        </p>
+        <p class="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed text-justify">
+          ${passage.text}
+        </p>
+      `;
+      return card;
+    }
+
+    /**
+     * Membuat kartu satu soal lengkap dengan teks stimulus, opsi A–E, dan indikator kunci jawaban
+     */
+    function buildQuestionCard(q, includeContextInCard) {
+      const userAns = state.answers[q.number];
+      const showFeedback = state.isSubmitted || (state.quizMode === 'practice' && Boolean(userAns));
+      const isCorrect = userAns === q.answer;
+
+      const wrapper = document.createElement('article');
+      wrapper.id = `question-card-${q.number}`;
+      wrapper.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm transition';
+
+      // Header bagian + Teks Bacaan jika dalam mode Per Soal
+      let topContextHTML = '';
+      if (includeContextInCard) {
+        topContextHTML += `
+          <div class="mb-4 pb-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+              ${q.section}
+            </span>
+            <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">
+              Soal ${q.number} dari ${QUIZ_DATA.length}
+            </span>
+          </div>
+        `;
+        if (q.passageId) {
+          const p = PASSAGES[q.passageId];
+          topContextHTML += `
+            <div class="mb-5 bg-indigo-50/70 dark:bg-indigo-950/30 rounded-xl border border-indigo-200/80 dark:border-indigo-900/70 p-4 sm:p-5">
+              <p class="text-xs font-bold text-brand-700 dark:text-brand-300 mb-1.5">${p.instruction}</p>
+              <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${p.text}</p>
+            </div>
+          `;
+        }
+      }
+
+      // Stimulus tambahan (kalimat kutipan, paragraf singkat, atau daftar pernyataan bernomor)
+      let stimulusHTML = '';
+      if (q.stimulus) {
+        stimulusHTML += `
+          <div class="my-3 pl-4 border-l-4 border-slate-300 dark:border-slate-700 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed ${q.stimulusItalic ? 'italic' : ''}">
+            ${q.stimulus}
+          </div>
+        `;
+      }
+      if (q.stimulusList && Array.isArray(q.stimulusList)) {
+        const items = q.stimulusList.map((item, i) => `<li>${i + 1}. ${item}</li>`).join('');
+        stimulusHTML += `
+          <ol class="my-3 pl-5 space-y-1 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+            ${items}
+          </ol>
+        `;
+      }
+      if (q.subQuestion) {
+        stimulusHTML += `
+          <p class="mt-2.5 text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100">
+            ${q.subQuestion}
+          </p>
+        `;
+      }
+
+      // Status badge saat feedback muncul
+      let statusBadgeHTML = '';
+      if (showFeedback) {
+        if (!userAns) {
+          statusBadgeHTML = `
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              Tidak Dijawab • Kunci: ${q.answer}
+            </span>
+          `;
+        } else if (isCorrect) {
+          statusBadgeHTML = `
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+              ✓ Benar (Kunci: ${q.answer})
+            </span>
+          `;
+        } else {
+          statusBadgeHTML = `
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
+              ✕ Salah • Jawaban Anda: ${userAns} | Kunci: ${q.answer}
+            </span>
+          `;
+        }
+      }
+
+      // Render Opsi A - E
+      const optionKeys = ['A', 'B', 'C', 'D', 'E'];
+      const optionsHTML = optionKeys.map((key) => {
+        const optionText = q.options[key];
+        const isSelected = userAns === key;
+        const isRightKey = q.answer === key;
+
+        let cardClass = 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/40 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200';
+        let badgeClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        let extraLabel = '';
+
+        if (showFeedback) {
+          if (isRightKey) {
+            cardClass = 'border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+            extraLabel = '<span class="ml-auto text-xs font-bold text-emerald-700 dark:text-emerald-300 shrink-0">Kunci Jawaban</span>';
+          } else if (isSelected && !isRightKey) {
+            cardClass = 'border-rose-500 bg-rose-50/90 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100 ring-1 ring-rose-500';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+            extraLabel = '<span class="ml-auto text-xs font-bold text-rose-700 dark:text-rose-300 shrink-0">Pilihan Anda</span>';
+          } else {
+            cardClass = 'border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 text-slate-500 dark:text-slate-400';
+          }
+        } else if (isSelected) {
+          cardClass = 'border-brand-600 bg-brand-50/80 dark:bg-brand-950/40 text-brand-950 dark:text-white ring-1 ring-brand-600';
+          badgeClass = 'bg-brand-600 text-white border-brand-600';
+        }
+
+        const disabledAttr = state.isSubmitted ? 'disabled' : '';
+        const cursorClass = state.isSubmitted ? 'cursor-default' : 'cursor-pointer';
+
+        return `
+          <button
+            type="button"
+            ${disabledAttr}
+            onclick="selectOption(${q.number}, '${key}')"
+            class="w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-start sm:items-center gap-3.5 ${cardClass} ${cursorClass}"
+          >
+            <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 ${badgeClass}">
+              ${key}
+            </span>
+            <span class="text-sm sm:text-base leading-snug flex-1">
+              ${optionText}
+            </span>
+            ${extraLabel}
+          </button>
+        `;
+      }).join('');
+
+      wrapper.innerHTML = `
+        ${topContextHTML}
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+            <span class="inline-block mr-1.5 text-brand-600 dark:text-brand-400">${q.number}.</span>${q.question}
+          </h3>
+          ${statusBadgeHTML}
+        </div>
+        ${stimulusHTML}
+        <div class="mt-4 space-y-2.5">
+          ${optionsHTML}
+        </div>
+      `;
+
+      return wrapper;
+    }
+
+    /**
+     * Tombol navigasi Sebelumnya / Selanjutnya untuk tampilan Per Soal
+     */
+    function buildSingleNavigationFooter() {
+      const isFirst = state.currentIndex === 0;
+      const isLast = state.currentIndex === QUIZ_DATA.length - 1;
+
+      const nav = document.createElement('div');
+      nav.className = 'flex items-center justify-between gap-3 pt-1';
+
+      nav.innerHTML = `
+        <button
+          type="button"
+          ${isFirst ? 'disabled' : ''}
+          onclick="prevQuestion()"
+          class="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2 shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Sebelumnya</span>
+        </button>
+
+        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          ${state.currentIndex + 1} / ${QUIZ_DATA.length}
+        </span>
+
+        ${
+          isLast && !state.isSubmitted
+            ? `<button
+                type="button"
+                onclick="openSubmitModal()"
+                class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition flex items-center gap-2"
+              >
+                <span>Selesai &amp; Nilai</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>`
+            : `<button
+                type="button"
+                ${isLast ? 'disabled' : ''}
+                onclick="nextQuestion()"
+                class="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2 shadow-sm"
+              >
+                <span>Selanjutnya</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>`
+        }
+      `;
+
+      return nav;
+    }
+
+    // ==================== INTERAKSI PENGGUNA ====================
+    function selectOption(questionNumber, optionKey) {
+      if (state.isSubmitted) return;
+      state.answers[questionNumber] = optionKey;
+      saveState();
+      renderAll();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < QUIZ_DATA.length - 1) {
+        state.currentIndex += 1;
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToQuestion(questionNumber) {
+      const idx = QUIZ_DATA.findIndex((q) => q.number === questionNumber);
+      if (idx === -1) return;
+
+      if (state.viewMode === 'single') {
+        state.currentIndex = idx;
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        // Jika filter hasil aktif dan soal tersembunyi, kembalikan ke Semua
+        if (state.isSubmitted && state.reviewFilter !== 'all') {
+          state.reviewFilter = 'all';
+          renderAll();
+        }
+        const el = document.getElementById(`question-card-${questionNumber}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function toggleQuizMode() {
+      if (state.isSubmitted) {
+        showToast('Kuis sudah selesai. Klik "Ulangi Kuis" untuk mengganti mode.');
+        return;
+      }
+      state.quizMode = state.quizMode === 'exam' ? 'practice' : 'exam';
+      saveState();
+      renderAll();
+      showToast(
+        state.quizMode === 'practice'
+          ? 'Mode Latihan aktif: Kunci jawaban langsung ditampilkan setelah memilih.'
+          : 'Mode Ujian aktif: Kunci jawaban dan skor ditampilkan di akhir.'
+      );
+    }
+
+    function toggleViewMode() {
+      state.viewMode = state.viewMode === 'single' ? 'all' : 'single';
+      saveState();
+      renderAll();
+    }
+
+    function setReviewFilter(filter) {
+      state.reviewFilter = filter;
+      if (state.viewMode === 'single') {
+        state.viewMode = 'all';
+      }
+      renderAll();
+    }
+
+    // ==================== PENGUMPULAN & PENILAIAN ====================
+    function openSubmitModal() {
+      if (state.isSubmitted) return;
+      const answeredCount = Object.keys(state.answers).length;
+      const unanswered = QUIZ_DATA.length - answeredCount;
+
+      const bodyText =
+        unanswered > 0
+          ? `Anda telah menjawab ${answeredCount} dari ${QUIZ_DATA.length} soal (masih ada ${unanswered} soal belum dijawab). Yakin ingin mengakhiri kuis dan melihat skor?`
+          : `Semua ${QUIZ_DATA.length} soal telah dijawab. Kumpulkan jawaban sekarang untuk melihat skor dan kunci jawaban?`;
+
+      openModal({
+        title: 'Selesaikan & Nilai Kuis?',
+        body: bodyText,
+        confirmText: 'Ya, Lihat Skor',
+        confirmClass: 'bg-brand-600 hover:bg-brand-700 text-white',
+        onConfirm: finalizeQuiz
+      });
+    }
+
+    function finalizeQuiz() {
+      state.isSubmitted = true;
+      state.viewMode = 'all'; // Tampilkan seluruh soal beserta kunci jawabannya
+      state.reviewFilter = 'all';
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Kuis selesai! Skor dan kunci jawaban telah ditampilkan.');
+    }
+
+    function updateResultBanner() {
+      const banner = document.getElementById('resultBanner');
+      const submitBtn = document.getElementById('btnSubmitQuiz');
+
+      if (!state.isSubmitted) {
+        banner.classList.add('hidden');
+        submitBtn.classList.remove('hidden');
+        return;
+      }
+
+      banner.classList.remove('hidden');
+      submitBtn.classList.add('hidden');
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      QUIZ_DATA.forEach((q) => {
+        const ans = state.answers[q.number];
+        if (!ans) {
+          unanswered++;
+        } else if (ans === q.answer) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const score = Math.round((correct / QUIZ_DATA.length) * 100);
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statUnanswered').textContent = unanswered;
+      document.getElementById('statTime').textContent = formatTime(state.elapsedSeconds);
+
+      let msg = 'Terus berlatih dengan mengulang kuis untuk memperkuat pemahaman Anda.';
+      if (score >= 90) msg = 'Luar biasa! Pemahaman Bahasa Indonesia Anda sangat baik.';
+      else if (score >= 75) msg = 'Bagus sekali! Sebagian besar soal sudah Anda kuasai dengan tepat.';
+      else if (score >= 60) msg = 'Cukup baik. Periksa kembali kunci jawaban di bawah lalu coba ulangi kuis.';
+      document.getElementById('resultMessage').textContent = msg;
+
+      // Update style tombol filter aktif
+      const filters = {
+        all: document.getElementById('filterAll'),
+        correct: document.getElementById('filterCorrect'),
+        wrong: document.getElementById('filterWrong')
+      };
+      Object.entries(filters).forEach(([key, el]) => {
+        if (!el) return;
+        if (state.reviewFilter === key) {
+          el.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white transition';
+        } else {
+          el.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        }
+      });
+    }
+
+    // ==================== ULANGI / RESET KUIS ====================
+    function openResetModal() {
+      openModal({
+        title: 'Ulangi Kuis dari Awal?',
+        body: 'Semua jawaban dan waktu pengerjaan saat ini akan dihapus sehingga Anda dapat mengerjakan ulang kuis dari nomor 1.',
+        confirmText: 'Ya, Ulangi Kuis',
+        confirmClass: 'bg-rose-600 hover:bg-rose-700 text-white',
+        onConfirm: repeatQuizImmediately
+      });
+    }
+
+    function repeatQuizImmediately() {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.isSubmitted = false;
+      state.reviewFilter = 'all';
+      state.elapsedSeconds = 0;
+      saveState();
+      renderAll();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Kuis berhasil direset. Selamat mengerjakan kembali!');
+    }
+
+    // ==================== MODAL & TOAST HELPERS ====================
+    function openModal({ title, body, confirmText, confirmClass, onConfirm }) {
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.textContent = confirmText || 'Ya';
+      confirmBtn.className = `px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm transition ${confirmClass || 'bg-brand-600 hover:bg-brand-700 text-white'}`;
+
+      pendingModalAction = onConfirm;
+      confirmBtn.onclick = () => {
+        closeModal();
+        if (typeof pendingModalAction === 'function') pendingModalAction();
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingModalAction = null;
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      const content = document.getElementById('toastContent');
+      content.textContent = message;
+
+      box.classList.remove('opacity-0', 'translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-2');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

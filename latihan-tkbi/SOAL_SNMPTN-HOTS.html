@@ -1,0 +1,3356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif SBMPTN / UTBK — Bahasa Indonesia HOTS (150 Soal)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Header / Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="requestGoHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm group-hover:bg-indigo-700 transition shrink-0">
+            UTBK
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Bahasa Indonesia — HOTS</h1>
+            <p class="text-xs text-slate-500 hidden sm:block">Latihan Soal SBMPTN / UTBK (150 Soal)</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Active Quiz Top Status -->
+      <div id="quiz-header-controls" class="hidden items-center gap-2 sm:gap-3">
+        <div id="timer-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm font-semibold tabular-nums">
+          <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-display">00:00</span>
+        </div>
+
+        <button onclick="toggleNavigatorModal()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+          </svg>
+          <span>Daftar Soal</span>
+        </button>
+
+        <button onclick="confirmFinishQuiz()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>Selesai</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: START / MENU SCREEN ==================== -->
+    <section id="view-home" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-blue-700 rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-indigo-50 text-xs font-semibold tracking-wide uppercase">
+            Simulasi & Latihan Mandiri
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            LATIHAN SOAL SBMPTN / UTBK<br class="hidden sm:inline" /> BAHASA INDONESIA — HOTS
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            150 Soal Pilihan Ganda lengkap dengan 10 teks bacaan, kaidah kebahasaan, penalaran paragraf, serta kunci jawaban resmi. Dapat dikerjakan berulang kali secara penuh, per bagian, maupun acak.
+          </p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-white/15">
+          <div class="bg-white/10 rounded-xl p-3.5">
+            <div class="text-2xl font-bold">150</div>
+            <div class="text-xs text-indigo-100">Total Soal HOTS</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5">
+            <div class="text-2xl font-bold">10</div>
+            <div class="text-xs text-indigo-100">Teks Bacaan (1–50)</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5">
+            <div class="text-2xl font-bold">3</div>
+            <div class="text-xs text-indigo-100">Bagian Materi Utama</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5">
+            <div class="text-2xl font-bold" id="saved-wrong-count">0</div>
+            <div class="text-xs text-indigo-100">Soal Salah Tersimpan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Selection & Settings Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Choose Quiz Mode -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-900">Pilih Paket Latihan</h3>
+              <span class="text-xs font-medium text-slate-500">Klik paket untuk mulai</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- All 150 -->
+              <button onclick="startQuiz('all')" class="text-left p-4 rounded-xl border-2 border-indigo-100 hover:border-indigo-600 bg-indigo-50/40 hover:bg-indigo-50 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Lengkap</span>
+                  <span class="text-xs font-semibold text-indigo-600 group-hover:translate-x-0.5 transition">150 Soal →</span>
+                </div>
+                <div class="font-bold text-slate-900 text-base">Simulasi Penuh (1–150)</div>
+                <p class="text-xs text-slate-600 mt-1">Seluruh soal Bagian I, II, dan III secara berurutan.</p>
+              </button>
+
+              <!-- Random 20 -->
+              <button onclick="startQuiz('random20')" class="text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-slate-50 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Acak</span>
+                  <span class="text-xs font-semibold text-indigo-600 group-hover:translate-x-0.5 transition">20 Soal →</span>
+                </div>
+                <div class="font-bold text-slate-900 text-base">Latihan Kilat Acak</div>
+                <p class="text-xs text-slate-600 mt-1">20 soal dipilih acak dari bank soal. Berbeda setiap kali diulang.</p>
+              </button>
+
+              <!-- Bagian I -->
+              <button onclick="startQuiz('part1')" class="text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-slate-50 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold">Bagian I</span>
+                  <span class="text-xs font-semibold text-indigo-600 group-hover:translate-x-0.5 transition">50 Soal →</span>
+                </div>
+                <div class="font-bold text-slate-900 text-base">Teks Bacaan (1–50)</div>
+                <p class="text-xs text-slate-600 mt-1">10 teks bacaan (masing-masing 5 soal pemahaman & inferensi).</p>
+              </button>
+
+              <!-- Bagian II -->
+              <button onclick="startQuiz('part2')" class="text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-slate-50 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Bagian II</span>
+                  <span class="text-xs font-semibold text-indigo-600 group-hover:translate-x-0.5 transition">50 Soal →</span>
+                </div>
+                <div class="font-bold text-slate-900 text-base">Kaidah Kebahasaan (51–100)</div>
+                <p class="text-xs text-slate-600 mt-1">Kalimat efektif, ejaan, imbuhan, diksi, majas, konjungsi, rujukan.</p>
+              </button>
+
+              <!-- Bagian III -->
+              <button onclick="startQuiz('part3')" class="text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-slate-50 transition group">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-800 text-xs font-bold">Bagian III</span>
+                  <span class="text-xs font-semibold text-indigo-600 group-hover:translate-x-0.5 transition">50 Soal →</span>
+                </div>
+                <div class="font-bold text-slate-900 text-base">Paragraf & Penalaran (101–150)</div>
+                <p class="text-xs text-slate-600 mt-1">Gagasan pokok, kalimat rumpang, urutan paragraf, silogisme.</p>
+              </button>
+
+              <!-- Wrong Questions Review -->
+              <button id="btn-start-wrong" onclick="startQuiz('wrong')" class="text-left p-4 rounded-xl border-2 border-slate-200 hover:border-rose-500 bg-white hover:bg-rose-50/40 transition group disabled:opacity-50 disabled:cursor-not-allowed">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Remedial</span>
+                  <span id="wrong-badge-btn" class="text-xs font-semibold text-rose-600">0 Soal →</span>
+                </div>
+                <div class="font-bold text-slate-900 text-base">Ulangi Soal yang Salah</div>
+                <p class="text-xs text-slate-600 mt-1">Latih kembali soal-soal yang pernah keliru dijawab sebelumnya.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Petunjuk & Kisi-Kisi -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-slate-900">Petunjuk Pengerjaan & Kisi-Kisi Ringkas</h3>
+            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc pl-5 leading-relaxed">
+              <li>Pilihlah satu jawaban yang paling tepat (<strong>A, B, C, D, atau E</strong>) untuk setiap soal.</li>
+              <li><strong>Bagian I (nomor 1–50)</strong> berupa soal berbasis teks bacaan: sepuluh teks, masing-masing diikuti lima soal.</li>
+              <li><strong>Bagian II (nomor 51–100)</strong> berupa soal kaidah kebahasaan: kalimat efektif, ejaan, pembentukan kata, diksi, majas, konjungsi, penyuntingan, serta penulisan kutipan dan rujukan.</li>
+              <li><strong>Bagian III (nomor 101–150)</strong> berupa soal paragraf dan penalaran: gagasan pokok, kalimat rumpang, penyusunan paragraf, inferensi, serta evaluasi argumen.</li>
+              <li>Soal bernomor <strong>103, 104, 107, dan 148</strong> memakai pilihan berupa nomor kalimat sehingga urutan opsinya selalu tetap.</li>
+            </ul>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="min-w-full text-xs text-left">
+                <thead class="bg-slate-100 text-slate-700 font-semibold">
+                  <tr>
+                    <th class="px-3.5 py-2.5 border-b border-slate-200">Nomor</th>
+                    <th class="px-3.5 py-2.5 border-b border-slate-200">Bagian dan Fokus</th>
+                    <th class="px-3.5 py-2.5 border-b border-slate-200">Aspek yang Diuji</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-600">
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-semibold text-slate-800 whitespace-nowrap">1–50</td>
+                    <td class="px-3.5 py-2.5 font-medium">I. Teks bacaan (10 teks)</td>
+                    <td class="px-3.5 py-2.5">Gagasan utama, inferensi, penalaran sebab-akibat, asumsi, evaluasi dan kritik argumen, makna kata dalam konteks</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-semibold text-slate-800 whitespace-nowrap">51–100</td>
+                    <td class="px-3.5 py-2.5 font-medium">II. Kaidah kebahasaan</td>
+                    <td class="px-3.5 py-2.5">Kalimat efektif, ejaan, imbuhan, diksi, majas, konjungsi, penyuntingan, rujukan</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-semibold text-slate-800 whitespace-nowrap">101–150</td>
+                    <td class="px-3.5 py-2.5 font-medium">III. Paragraf dan penalaran</td>
+                    <td class="px-3.5 py-2.5">Kalimat utama, pola paragraf, kalimat rumpang, urutan paragraf, silogisme, kesesatan nalar, evaluasi</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Pengaturan Kuis -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <h3 class="text-lg font-bold text-slate-900">Pengaturan Kuis</h3>
+
+            <!-- Feedback Mode -->
+            <div class="space-y-2.5">
+              <label class="block text-sm font-semibold text-slate-800">Mode Koreksi Jawaban</label>
+              <div class="grid grid-cols-1 gap-2.5">
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/50">
+                  <input type="radio" name="feedbackMode" value="instant" checked class="mt-0.5 text-indigo-600 focus:ring-indigo-500" />
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900">Mode Latihan (Langsung Cek Kunci)</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Kunci jawaban langsung ditampilkan sesaat setelah Anda memilih opsi.</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/50">
+                  <input type="radio" name="feedbackMode" value="exam" class="mt-0.5 text-indigo-600 focus:ring-indigo-500" />
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900">Mode Ujian UTBK (Koreksi di Akhir)</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Jawaban dikunci dan dinilai serentak setelah Anda menekan tombol Selesai.</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Toggles -->
+            <div class="space-y-3 pt-2 border-t border-slate-100">
+              <label class="flex items-center justify-between gap-3 cursor-pointer py-1">
+                <div>
+                  <div class="text-sm font-semibold text-slate-800">Gunakan Penghitung Waktu</div>
+                  <div class="text-xs text-slate-500">Alokasi waktu 1,5 menit per soal (standar UTBK)</div>
+                </div>
+                <input type="checkbox" id="opt-timer" class="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500" />
+              </label>
+
+              <label class="flex items-center justify-between gap-3 cursor-pointer py-1">
+                <div>
+                  <div class="text-sm font-semibold text-slate-800">Acak Urutan Soal</div>
+                  <div class="text-xs text-slate-500">Mengacak nomor tampilan soal saat paket dimulai</div>
+                </div>
+                <input type="checkbox" id="opt-shuffle-questions" class="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500" />
+              </label>
+
+              <label class="flex items-center justify-between gap-3 cursor-pointer py-1">
+                <div>
+                  <div class="text-sm font-semibold text-slate-800">Acak Opsi Jawaban (A–E)</div>
+                  <div class="text-xs text-slate-500">Kecuali soal bernomor kalimat (103, 104, 107, 148)</div>
+                </div>
+                <input type="checkbox" id="opt-shuffle-options" class="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500" />
+              </label>
+            </div>
+
+            <!-- History Reset -->
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Riwayat pengerjaan tersimpan otomatis di peramban.</span>
+              <button onclick="confirmClearHistory()" class="text-rose-600 hover:text-rose-700 font-semibold underline">Hapus Riwayat</button>
+            </div>
+          </div>
+
+          <!-- Quick Jump by Number -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+            <h4 class="text-sm font-bold text-slate-900">Mulai dari Nomor Tertentu (Simulasi Penuh)</h4>
+            <div class="flex gap-2">
+              <input type="number" id="jump-number-input" min="1" max="150" placeholder="Contoh: 51" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button onclick="startAtSpecificNumber()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold whitespace-nowrap transition">
+                Buka Nomor
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE QUIZ INTERFACE ==================== -->
+    <section id="view-quiz" class="hidden space-y-4">
+      <!-- Progress Bar & Subheader -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="quiz-section-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">
+              Bagian I — Teks Bacaan
+            </span>
+            <span id="quiz-mode-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
+              Mode Latihan
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-700">
+            Terjawab: <span id="answered-counter" class="text-indigo-600">0</span> / <span id="total-counter">150</span>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+          <div id="quiz-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Main CBT Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left/Main Column: Passage + Question + Options -->
+        <div class="lg:col-span-8 space-y-5">
+
+          <!-- Reading Passage Card (Shown for Questions 1-50) -->
+          <div id="passage-container" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-indigo-50/70 border-b border-indigo-100 px-5 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <h3 id="passage-title" class="text-sm font-bold text-indigo-950">Teks 1 (untuk soal nomor 1–5)</h3>
+              </div>
+              <button onclick="togglePassageBody()" id="passage-toggle-btn" class="text-xs font-semibold text-indigo-700 hover:text-indigo-900">
+                Sembunyikan Teks
+              </button>
+            </div>
+            <div id="passage-body" class="p-5 sm:p-6 text-slate-700 text-sm sm:text-base leading-relaxed space-y-3 bg-white">
+              <!-- Passage paragraphs injected here -->
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+            <!-- Question Top Metadata -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span id="question-seq-badge" class="px-3 py-1 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold">
+                  Soal 1
+                </span>
+                <span id="question-orig-badge" class="text-xs font-medium text-slate-500">
+                  (Nomor Asli: #1)
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="btn-flag-question" onclick="toggleFlagCurrent()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                  </svg>
+                  <span id="flag-btn-text">Ragu-ragu</span>
+                </button>
+                <button onclick="clearCurrentAnswer()" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-medium transition">
+                  Hapus Pilihan
+                </button>
+              </div>
+            </div>
+
+            <!-- Stimulus Box (For Questions 101-150 with paragraphs/premises) -->
+            <div id="stimulus-container" class="hidden p-4 sm:p-5 rounded-xl bg-slate-50 border-l-4 border-indigo-500 text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+            </div>
+
+            <!-- Question Stem -->
+            <div id="question-text" class="text-slate-900 font-semibold text-base sm:text-lg leading-relaxed">
+              <!-- Question text injected here -->
+            </div>
+
+            <!-- Options List -->
+            <div id="options-container" class="space-y-3 pt-1">
+              <!-- Option buttons A-E injected here -->
+            </div>
+
+            <!-- Instant Feedback Banner (Visible in 'instant' mode once answered) -->
+            <div id="instant-feedback-box" class="hidden p-4 rounded-xl border text-sm space-y-1">
+              <div id="instant-feedback-title" class="font-bold"></div>
+              <div id="instant-feedback-detail" class="text-xs sm:text-sm"></div>
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button id="btn-prev" onclick="prevQuestion()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>Sebelumnya</span>
+              </button>
+
+              <span class="text-xs text-slate-400 hidden sm:inline">Gunakan tombol panah ← → atau A–E di keyboard</span>
+
+              <button id="btn-next" onclick="nextQuestion()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                <span id="btn-next-text">Selanjutnya</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Desktop Question Navigator -->
+        <aside class="hidden lg:block lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm sticky top-20 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Navigasi Nomor Soal</h3>
+            <select id="nav-filter-desktop" onchange="renderNavigator()" class="text-xs border border-slate-200 rounded-lg px-2 py-1 text-slate-600 focus:outline-none">
+              <option value="all">Semua Soal</option>
+              <option value="unanswered">Belum Dijawab</option>
+              <option value="flagged">Ragu-ragu</option>
+            </select>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 pb-2 border-b border-slate-100">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Dijawab</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 bg-white inline-block"></span> Kosong</span>
+          </div>
+
+          <div id="navigator-grid-desktop" class="grid grid-cols-6 gap-1.5 max-h-[60vh] overflow-y-auto pr-1">
+            <!-- Number buttons injected here -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS & REVIEW SCREEN ==================== -->
+    <section id="view-result" class="hidden space-y-6">
+      <!-- Score Summary Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div class="space-y-1.5">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">
+              Hasil Evaluasi Kuis
+            </span>
+            <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Simulasi Penuh (150 Soal)
+            </h2>
+            <p id="result-subtitle" class="text-sm text-slate-500">
+              Waktu pengerjaan: 12 menit 30 detik
+            </p>
+          </div>
+
+          <!-- Big Score Display -->
+          <div class="flex items-center gap-4 bg-indigo-50 border border-indigo-100 rounded-2xl p-4 sm:p-5">
+            <div>
+              <div class="text-xs font-semibold text-indigo-700 uppercase">Skor UTBK (Skala 1000)</div>
+              <div id="result-utbk-score" class="text-3xl sm:text-4xl font-extrabold text-indigo-700 tabular-nums">820</div>
+            </div>
+            <div class="h-12 w-px bg-indigo-200"></div>
+            <div>
+              <div class="text-xs font-semibold text-slate-600 uppercase">Akurasi</div>
+              <div id="result-percent" class="text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">82%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stat Breakdown -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 py-6 border-b border-slate-100">
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+            <div class="text-xs font-semibold text-emerald-700">Jawaban Benar</div>
+            <div id="stat-correct" class="text-2xl font-extrabold text-emerald-800 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-100">
+            <div class="text-xs font-semibold text-rose-700">Jawaban Salah</div>
+            <div id="stat-wrong" class="text-2xl font-extrabold text-rose-800 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-600">Tidak Dijawab</div>
+            <div id="stat-unanswered" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
+            <div class="text-xs font-semibold text-indigo-700">Total Soal</div>
+            <div id="stat-total" class="text-2xl font-extrabold text-indigo-800 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Per-Section Analysis -->
+        <div class="py-6 space-y-4">
+          <h3 class="text-base font-bold text-slate-900">Analisis Capaian per Bagian</h3>
+          <div id="section-breakdown-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Section cards injected here -->
+          </div>
+        </div>
+
+        <!-- Repeat & Navigation Actions -->
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
+          <button onclick="retakeSameQuiz()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Ulangi Paket Soal Ini</span>
+          </button>
+
+          <button id="btn-retake-wrong-now" onclick="retakeWrongFromCurrent()" class="hidden inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span>Ulangi yang Salah Saja (<span id="retake-wrong-now-count">0</span>)</span>
+          </button>
+
+          <button onclick="goHome()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+            <span>Pilih Paket Soal Lain</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Question-by-Question Review & Answer Key -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Pembahasan & Kunci Jawaban</h3>
+            <p class="text-xs text-slate-500">Periksa kembali setiap soal beserta kunci jawaban resmi.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterReview('all')" data-rev-filter="all" class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">Semua</button>
+            <button onclick="filterReview('wrong')" data-rev-filter="wrong" class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Salah</button>
+            <button onclick="filterReview('correct')" data-rev-filter="correct" class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Benar</button>
+            <button onclick="filterReview('unanswered')" data-rev-filter="unanswered" class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Kosong</button>
+          </div>
+        </div>
+
+        <div id="review-list-container" class="space-y-6">
+          <!-- Review cards injected here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Navigator Drawer Modal -->
+  <div id="mobile-nav-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 shadow-xl space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">Daftar Nomor Soal</h3>
+        <button onclick="toggleNavigatorModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs text-slate-600">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Dijawab</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 bg-white inline-block"></span> Kosong</span>
+      </div>
+      <div id="navigator-grid-mobile" class="grid grid-cols-6 gap-2 overflow-y-auto py-1 flex-1">
+        <!-- Mobile number buttons injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation / Message Modal (Replaces alert() and confirm()) -->
+  <div id="dialog-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-xl space-y-4">
+      <h3 id="dialog-title" class="text-lg font-bold text-slate-900">Konfirmasi</h3>
+      <p id="dialog-message" class="text-sm text-slate-600 leading-relaxed">Apakah Anda yakin?</p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="dialog-cancel-btn" onclick="closeDialog()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+          Batal
+        </button>
+        <button id="dialog-confirm-btn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Latihan Soal SBMPTN / UTBK Bahasa Indonesia — HOTS (150 Soal)</span>
+      <span>Seluruh teks, soal, dan kunci jawaban sesuai naskah asli.</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. DATA BANK: 10 TEKS BACAAN & 150 SOAL LENGKAP BESERTA KUNCI JAWABAN
+    // =========================================================================
+
+    const PASSAGES = {
+      1: {
+        title: "Teks 1 (untuk soal nomor 1–5)",
+        paragraphs: [
+          "Di tengah derasnya arus informasi, kemampuan memeriksa kebenaran kabar tidak lagi menjadi keterampilan tambahan, melainkan kebutuhan dasar. Sebuah survei terhadap 2.000 pelajar menunjukkan bahwa 68% responden mengaku pernah membagikan kabar yang belum diperiksa kebenarannya karena judulnya terasa mendesak. Para peneliti menyebut gejala ini sebagai “refleks bagikan”, yaitu dorongan untuk menyebarkan informasi sebelum membacanya tuntas. Menariknya, responden yang rutin membaca berita panjang justru lebih jarang terjebak refleks tersebut daripada responden yang hanya membaca judul. Namun, peneliti mengingatkan bahwa hasil ini belum membuktikan bahwa membaca berita panjang menyebabkan seseorang kritis; bisa jadi pelajar yang kritis memang lebih suka membaca berita panjang. Karena itu, sekolah disarankan tidak hanya melarang penyebaran hoaks, tetapi juga melatih siswa menimbang sumber, bukti, dan tujuan sebuah informasi."
+        ]
+      },
+      2: {
+        title: "Teks 2 (untuk soal nomor 6–10)",
+        paragraphs: [
+          "Desa Karanglo selama bertahun-tahun mengandalkan genset diesel untuk penerangan malam hari. Biaya bahan bakar menghabiskan hampir sepertiga pendapatan bulanan warga, sementara asap genset dikeluhkan mengganggu pernapasan. Tahun lalu, koperasi desa memasang panel surya komunal berkapasitas 30 kilowatt. Hasilnya, pengeluaran listrik rumah tangga turun hampir separuhnya. Meski demikian, sejumlah warga masih cemas karena panel tidak menghasilkan listrik pada malam hari dan saat cuaca mendung. Pengurus koperasi menjawab kecemasan itu dengan memasang baterai penyimpan, tetapi harga baterai membuat iuran bulanan naik. Kini warga terbagi: sebagian ingin menambah baterai agar pasokan stabil, sebagian lain memilih mempertahankan genset sebagai cadangan karena iurannya lebih murah."
+        ]
+      },
+      3: {
+        title: "Teks 3 (untuk soal nomor 11–15)",
+        paragraphs: [
+          "Bahasa daerah kerap dianggap hanya sebagai alat komunikasi di lingkungan keluarga. Padahal, di dalamnya tersimpan pengetahuan tentang cara membaca musim, mengolah tanaman obat, dan mengelola hutan. Ketika sebuah bahasa tidak lagi diwariskan, pengetahuan itu ikut menghilang karena istilah-istilah khasnya tidak memiliki padanan dalam bahasa lain. Sejumlah pegiat bahasa mencatat bahwa anak-anak di wilayah perkotaan lebih sering memakai bahasa nasional di rumah karena orang tua beranggapan bahwa bahasa daerah tidak menunjang prestasi sekolah. Anggapan tersebut tidak sepenuhnya benar. Berbagai penelitian menunjukkan bahwa anak dwibahasa sering kali memiliki kemampuan beralih tugas yang lebih baik. Oleh sebab itu, pelestarian bahasa daerah semestinya tidak dipandang sebagai nostalgia, melainkan investasi pengetahuan."
+        ]
+      },
+      4: {
+        title: "Teks 4 (untuk soal nomor 16–20)",
+        paragraphs: [
+          "Pemasaran daring membuka akses bagi pelaku usaha mikro untuk menjangkau pembeli di luar kota. Namun, kemudahan itu tidak otomatis membuat omzet meningkat. Studi terhadap 150 pelaku usaha kuliner rumahan menunjukkan bahwa mereka yang unggul bukan yang paling sering mengunggah promosi, melainkan yang paling cepat menjawab pertanyaan pelanggan dan konsisten menjaga mutu produk. Pelaku usaha yang menurunkan harga secara drastis memang memperoleh lonjakan pesanan pada bulan pertama, tetapi sebagian besar kewalahan memenuhi pesanan dan menerima ulasan buruk pada bulan berikutnya. Temuan ini mengisyaratkan bahwa strategi pertumbuhan yang tidak diimbangi kapasitas produksi justru dapat merusak reputasi usaha."
+        ]
+      },
+      5: {
+        title: "Teks 5 (untuk soal nomor 21–25)",
+        paragraphs: [
+          "Kehadiran kecerdasan buatan dalam pembelajaran sering dibahas dalam dua kutub: sebagai penyelamat guru atau sebagai ancaman kejujuran akademik. Kedua pandangan itu terlalu menyederhanakan. Di satu sisi, perangkat tersebut dapat memberi umpan balik cepat pada latihan menulis sehingga guru memiliki lebih banyak waktu untuk membimbing siswa yang kesulitan. Di sisi lain, siswa yang menyerahkan seluruh proses berpikir kepada mesin kehilangan kesempatan melatih penalaran. Kuncinya terletak pada rancangan tugas. Tugas yang hanya meminta jawaban akhir mudah dikerjakan mesin, sedangkan tugas yang menuntut siswa menjelaskan langkah berpikir, membandingkan sumber, dan merefleksikan proses belajarnya lebih sulit diwakilkan. Dengan demikian, persoalan utamanya bukan apakah teknologi itu boleh digunakan, melainkan bagaimana tugas dirancang agar teknologi memperkuat, bukan menggantikan, pemikiran siswa."
+        ]
+      },
+      6: {
+        title: "Teks 6 (untuk soal nomor 26–30)",
+        paragraphs: [
+          "Pergeseran musim hujan membuat petani padi di sejumlah daerah kesulitan menentukan waktu tanam. Kalender tanam tradisional yang diwariskan turun-temurun tidak lagi akurat. Sebuah program pendampingan memperkenalkan stasiun cuaca sederhana di tingkat kelompok tani dan menyampaikan prakiraan melalui pesan singkat. Hasilnya beragam. Petani yang menerima prakiraan dan mampu menyesuaikan jadwal tanam mengalami penurunan gagal panen. Akan tetapi, di desa yang sinyal teleponnya lemah, pesan sering terlambat sehingga petani tetap mengandalkan firasat. Para pendamping menyimpulkan bahwa teknologi informasi hanya efektif jika infrastruktur dan kepercayaan petani terhadap data tumbuh bersamaan."
+        ]
+      },
+      7: {
+        title: "Teks 7 (untuk soal nomor 31–35)",
+        paragraphs: [
+          "Pelebaran jalan sering dianggap solusi kemacetan. Namun, pengalaman banyak kota menunjukkan bahwa jalan yang lebih lebar justru mengundang lebih banyak kendaraan sehingga kemacetan kembali dalam beberapa tahun. Gejala ini dikenal sebagai permintaan induksi. Kota yang berhasil mengurangi kemacetan umumnya menggabungkan beberapa langkah: menyediakan angkutan umum yang andal, membatasi kendaraan pribadi di pusat kota, dan menata permukiman agar dekat dengan tempat kerja. Meskipun efektif, langkah-langkah ini sering ditentang karena manfaatnya baru terasa dalam jangka panjang, sedangkan ketidaknyamanannya langsung dirasakan warga."
+        ]
+      },
+      8: {
+        title: "Teks 8 (untuk soal nomor 36–40)",
+        paragraphs: [
+          "Mikroplastik, yaitu partikel plastik berukuran kurang dari lima milimeter, kini ditemukan di air minum, garam, bahkan udara. Sebagian peneliti mengkhawatirkan dampaknya pada kesehatan manusia. Namun, bukti yang tersedia sebagian besar berasal dari percobaan pada hewan atau sel yang dipaparkan dengan dosis jauh lebih tinggi daripada paparan sehari-hari. Karena itu, banyak ilmuwan berhati-hati: keberadaan mikroplastik di tubuh sudah terbukti, tetapi kerusakan yang ditimbulkannya pada manusia belum dapat dipastikan. Sikap yang bijak adalah mengurangi sumber pencemaran plastik tanpa menyebarkan kepanikan yang tidak didukung data."
+        ]
+      },
+      9: {
+        title: "Teks 9 (untuk soal nomor 41–45)",
+        paragraphs: [
+          "Pak Darto memandang sawah yang kini dipagari seng. Dulu, dari beranda rumahnya ia bisa menghitung burung bangau yang hinggap sore hari. Sekarang yang terdengar hanya deru mesin dan klakson truk. Anaknya, Rini, menyodorkan segelas teh sambil berkata bahwa uang penjualan tanah itu cukup untuk menyekolahkan adiknya sampai sarjana. Pak Darto mengangguk pelan. Ia tidak membantah, tetapi teh itu dibiarkannya dingin."
+        ]
+      },
+      10: {
+        title: "Teks 10 (untuk soal nomor 46–50)",
+        paragraphs: [
+          "Sejumlah kampus mewajibkan kehadiran minimal 80 persen sebagai syarat mengikuti ujian akhir. Kebijakan ini dimaksudkan untuk menumbuhkan disiplin. Akan tetapi, kehadiran fisik belum tentu mencerminkan keterlibatan belajar; mahasiswa dapat hadir sambil sibuk dengan gawainya. Sebaliknya, mahasiswa yang bekerja paruh waktu dapat terkendala kehadiran meskipun aktif mengerjakan tugas dan memahami materi. Jika ukuran utama adalah penguasaan kompetensi, penilaian semestinya mempertimbangkan bukti keterlibatan lain, seperti kontribusi diskusi, kualitas tugas, dan hasil proyek. Dengan begitu, disiplin tetap terjaga tanpa mengorbankan keadilan bagi mahasiswa yang memiliki keterbatasan waktu."
+        ]
+      }
+    };
+
+    const QUESTIONS = [
+      // ==================== BAGIAN I: TEKS BACAAN (1–50) ====================
+      // Teks 1 (1–5)
+      {
+        id: 1, section: 1, passageId: 1,
+        question: "Simpulan yang paling tepat berdasarkan teks tersebut adalah ….",
+        options: {
+          A: "Pencegahan penyebaran hoaks di kalangan pelajar lebih efektif jika siswa dilatih menimbang sumber dan bukti daripada sekadar dilarang.",
+          B: "Kebiasaan membaca berita panjang terbukti menyebabkan pelajar berpikir kritis.",
+          C: "Sebagian besar pelajar menyebarkan hoaks dengan sengaja demi keuntungan pribadi.",
+          D: "Judul berita yang mendesak merupakan satu-satunya penyebab maraknya hoaks.",
+          E: "Survei terhadap pelajar membuktikan bahwa kemampuan memeriksa kabar bersifat bawaan."
+        },
+        answer: "A"
+      },
+      {
+        id: 2, section: 1, passageId: 1,
+        question: "Kalimat “bisa jadi pelajar yang kritis memang lebih suka membaca berita panjang” menunjukkan bahwa peneliti ….",
+        options: {
+          A: "meragukan kejujuran para responden",
+          B: "menolak seluruh hasil survei",
+          C: "yakin bahwa judul berita tidak berpengaruh",
+          D: "menganggap berita panjang tidak bermanfaat",
+          E: "mengakui kemungkinan arah hubungan sebab-akibat yang terbalik"
+        },
+        answer: "E"
+      },
+      {
+        id: 3, section: 1, passageId: 1,
+        question: "Pernyataan yang sesuai dengan isi teks adalah ….",
+        options: {
+          A: "Seluruh responden pernah membagikan kabar yang belum diperiksa.",
+          B: "Peneliti menyatakan bahwa membaca berita panjang menjadikan seseorang kritis.",
+          C: "Responden yang rutin membaca berita panjang lebih jarang terjebak refleks bagikan daripada responden yang hanya membaca judul.",
+          D: "Refleks bagikan hanya terjadi pada pelajar yang malas membaca.",
+          E: "Sekolah disarankan melarang pelajar memakai media sosial."
+        },
+        answer: "C"
+      },
+      {
+        id: 4, section: 1, passageId: 1,
+        question: "Tindakan guru yang paling sejalan dengan saran penulis adalah ….",
+        options: {
+          A: "meminta siswa menilai sumber, bukti, dan tujuan sebuah informasi sebelum membagikannya",
+          B: "memberi hukuman kepada siswa yang membagikan kabar palsu",
+          C: "memblokir seluruh situs berita di jaringan sekolah",
+          D: "menyuruh siswa membaca judul berita saja agar lebih cepat",
+          E: "melarang siswa membawa ponsel ke sekolah"
+        },
+        answer: "A"
+      },
+      {
+        id: 5, section: 1, passageId: 1,
+        question: "Makna kata mendesak pada kalimat kedua teks adalah ….",
+        options: {
+          A: "menekan dengan kasar",
+          B: "menuntut untuk segera diperhatikan",
+          C: "meminta dengan sangat sopan",
+          D: "mendorong secara fisik",
+          E: "menyempitkan ruang gerak"
+        },
+        answer: "B"
+      },
+
+      // Teks 2 (6–10)
+      {
+        id: 6, section: 1, passageId: 2,
+        question: "Gagasan utama teks tersebut adalah ….",
+        options: {
+          A: "Genset diesel lebih unggul daripada panel surya di daerah pedesaan.",
+          B: "Koperasi desa gagal mengelola proyek energi terbarukan.",
+          C: "Asap genset diesel merupakan masalah kesehatan terbesar di pedesaan.",
+          D: "Baterai penyimpan adalah solusi sempurna bagi kebutuhan listrik desa.",
+          E: "Panel surya di Desa Karanglo menekan biaya listrik, tetapi menimbulkan dilema antara kestabilan pasokan dan beban iuran."
+        },
+        answer: "E"
+      },
+      {
+        id: 7, section: 1, passageId: 2,
+        question: "Pernyataan yang sesuai dengan isi teks adalah ….",
+        options: {
+          A: "Genset diesel dihentikan seluruhnya sejak panel surya dipasang.",
+          B: "Pengeluaran listrik rumah tangga naik hampir separuhnya.",
+          C: "Panel surya tetap menghasilkan listrik pada malam hari.",
+          D: "Koperasi desa menolak keluhan warga mengenai cuaca mendung.",
+          E: "Pemasangan baterai penyimpan menyebabkan iuran bulanan warga naik."
+        },
+        answer: "E"
+      },
+      {
+        id: 8, section: 1, passageId: 2,
+        question: "Dilema yang dihadapi warga Desa Karanglo pada akhir teks berkaitan dengan pertimbangan antara ….",
+        options: {
+          A: "energi surya dan energi angin",
+          B: "kesehatan warga dan hasil panen",
+          C: "kepentingan koperasi dan kepentingan pemerintah",
+          D: "biaya bahan bakar dan harga panel surya",
+          E: "kestabilan pasokan listrik dan besarnya iuran bulanan"
+        },
+        answer: "E"
+      },
+      {
+        id: 9, section: 1, passageId: 2,
+        question: "Jika warga ingin menambah baterai tanpa menaikkan iuran, sumber pendanaan yang paling sejalan dengan prinsip koperasi adalah ….",
+        options: {
+          A: "mengupayakan hibah atau menyisihkan sebagian sisa hasil usaha koperasi",
+          B: "menjual sebagian panel surya kepada desa tetangga",
+          C: "menghentikan layanan listrik pada malam hari",
+          D: "meminta setiap warga membeli genset pribadi",
+          E: "memindahkan seluruh panel ke desa lain"
+        },
+        answer: "A"
+      },
+      {
+        id: 10, section: 1, passageId: 2,
+        question: "Makna kata komunal pada kalimat ketiga teks adalah ….",
+        options: {
+          A: "bersifat pribadi",
+          B: "berskala nasional",
+          C: "bersifat sementara",
+          D: "diatur oleh pemerintah pusat",
+          E: "dimiliki atau digunakan bersama"
+        },
+        answer: "E"
+      },
+
+      // Teks 3 (11–15)
+      {
+        id: 11, section: 1, passageId: 3,
+        question: "Tujuan utama penulis dalam teks tersebut adalah ….",
+        options: {
+          A: "menyalahkan orang tua yang tidak mengajarkan bahasa daerah",
+          B: "menjelaskan cara mengajarkan bahasa nasional di perkotaan",
+          C: "meyakinkan pembaca bahwa bahasa daerah layak dilestarikan karena menyimpan pengetahuan dan memberi manfaat kognitif",
+          D: "melaporkan hasil penelitian tentang prestasi sekolah",
+          E: "membandingkan bahasa daerah dengan bahasa asing"
+        },
+        answer: "C"
+      },
+      {
+        id: 12, section: 1, passageId: 3,
+        question: "Kata Padahal pada kalimat kedua berfungsi untuk ….",
+        options: {
+          A: "menyatakan akibat dari kalimat sebelumnya",
+          B: "menambahkan contoh bagi kalimat sebelumnya",
+          C: "menyimpulkan isi kalimat sebelumnya",
+          D: "menyanggah anggapan yang dikemukakan pada kalimat sebelumnya",
+          E: "menyatakan syarat bagi kalimat sebelumnya"
+        },
+        answer: "D"
+      },
+      {
+        id: 13, section: 1, passageId: 3,
+        question: "Asumsi yang mendasari argumen penulis bahwa pengetahuan ikut hilang ketika bahasa daerah tidak diwariskan adalah ….",
+        options: {
+          A: "semua bahasa daerah akan punah dalam waktu dekat",
+          B: "bahasa nasional tidak mampu menyampaikan pengetahuan apa pun",
+          C: "istilah khas bahasa daerah tidak dapat dipadankan sepenuhnya dalam bahasa lain",
+          D: "anak perkotaan tidak mau mempelajari bahasa daerah",
+          E: "orang tua di perkotaan tidak peduli pada pendidikan anak"
+        },
+        answer: "C"
+      },
+      {
+        id: 14, section: 1, passageId: 3,
+        question: "Pernyataan yang paling melemahkan argumen penulis tentang keunggulan anak dwibahasa adalah ….",
+        options: {
+          A: "Banyak pegiat bahasa berasal dari wilayah perkotaan.",
+          B: "Penelitian lain dengan sampel besar tidak menemukan keunggulan kognitif apa pun pada anak dwibahasa.",
+          C: "Bahasa daerah memiliki banyak ragam dan dialek.",
+          D: "Sebagian anak dwibahasa tinggal di wilayah pedesaan.",
+          E: "Beberapa orang tua menyekolahkan anaknya di sekolah swasta."
+        },
+        answer: "B"
+      },
+      {
+        id: 15, section: 1, passageId: 3,
+        question: "Makna kata nostalgia pada kalimat terakhir teks adalah ….",
+        options: {
+          A: "perencanaan untuk masa depan",
+          B: "kerinduan akan masa lalu",
+          C: "penelitian ilmiah yang mendalam",
+          D: "kewajiban menurut hukum",
+          E: "kebanggaan terhadap bangsa"
+        },
+        answer: "B"
+      },
+
+      // Teks 4 (16–20)
+      {
+        id: 16, section: 1, passageId: 4,
+        question: "Simpulan yang paling tepat berdasarkan teks tersebut adalah ….",
+        options: {
+          A: "Pertumbuhan usaha daring lebih ditentukan oleh daya tanggap dan mutu produk daripada oleh frekuensi promosi atau potongan harga.",
+          B: "Potongan harga yang besar adalah strategi paling aman untuk usaha mikro.",
+          C: "Usaha kuliner rumahan tidak cocok memasarkan produk secara daring.",
+          D: "Semakin sering promosi diunggah, semakin tinggi omzet usaha.",
+          E: "Ulasan pelanggan tidak berpengaruh pada reputasi usaha."
+        },
+        answer: "A"
+      },
+      {
+        id: 17, section: 1, passageId: 4,
+        question: "Rangkaian sebab-akibat yang sesuai dengan isi teks adalah ….",
+        options: {
+          A: "ulasan buruk → harga diturunkan → pesanan melonjak → produksi tidak mencukupi",
+          B: "pesanan melonjak → harga diturunkan → ulasan baik → omzet naik",
+          C: "harga diturunkan drastis → pesanan melonjak → produksi tidak mencukupi → ulasan buruk",
+          D: "promosi sering diunggah → pelanggan puas → mutu produk naik → ulasan baik",
+          E: "produksi bertambah → harga diturunkan → pesanan melonjak → ulasan buruk"
+        },
+        answer: "C"
+      },
+      {
+        id: 18, section: 1, passageId: 4,
+        question: "Berdasarkan temuan studi dalam teks, usaha yang paling mungkin tumbuh secara berkelanjutan adalah usaha yang ….",
+        options: {
+          A: "menjawab pesan pelanggan dalam hitungan menit dan menjaga rasa produk tetap seragam",
+          B: "mengunggah promosi setiap jam tanpa membalas pesan pelanggan",
+          C: "memberi diskon besar sepanjang tahun tanpa menambah kapasitas",
+          D: "menambah menu baru setiap minggu tanpa menguji rasa",
+          E: "menutup kolom komentar agar tidak menerima keluhan"
+        },
+        answer: "A"
+      },
+      {
+        id: 19, section: 1, passageId: 4,
+        question: "Keterbatasan studi yang paling tepat dikemukakan pembaca kritis terhadap teks tersebut adalah ….",
+        options: {
+          A: "sampel hanya berasal dari usaha kuliner rumahan sehingga kesimpulannya belum tentu berlaku untuk jenis usaha lain",
+          B: "jumlah responden terlalu banyak sehingga sulit dianalisis",
+          C: "studi tidak membahas harga bahan baku di seluruh dunia",
+          D: "studi dilakukan pada usaha mikro padahal seharusnya pada usaha besar",
+          E: "studi tidak menyebutkan bahwa pemasaran daring itu penting"
+        },
+        answer: "A"
+      },
+      {
+        id: 20, section: 1, passageId: 4,
+        question: "Makna kata mengisyaratkan pada kalimat terakhir teks adalah ….",
+        options: {
+          A: "menegaskan secara langsung",
+          B: "memberi tanda atau petunjuk secara tersirat",
+          C: "membantah dengan keras",
+          D: "mewajibkan dengan aturan",
+          E: "menyembunyikan dari pembaca"
+        },
+        answer: "B"
+      },
+
+      // Teks 5 (21–25)
+      {
+        id: 21, section: 1, passageId: 5,
+        question: "Gagasan utama teks tersebut adalah ….",
+        options: {
+          A: "Kecerdasan buatan sebaiknya dilarang di sekolah demi kejujuran akademik.",
+          B: "Kecerdasan buatan akan menggantikan peran guru sepenuhnya.",
+          C: "Manfaat kecerdasan buatan dalam pembelajaran bergantung pada rancangan tugas yang menuntut proses berpikir siswa.",
+          D: "Umpan balik cepat adalah satu-satunya manfaat kecerdasan buatan.",
+          E: "Tugas berupa jawaban akhir paling baik untuk melatih penalaran."
+        },
+        answer: "C"
+      },
+      {
+        id: 22, section: 1, passageId: 5,
+        question: "Posisi penulis terhadap kecerdasan buatan dalam pembelajaran adalah ….",
+        options: {
+          A: "mendukung penggunaan tanpa batas",
+          B: "menolak penggunaan karena mengancam kejujuran",
+          C: "menolak pandangan dua kutub dan menekankan peran rancangan tugas",
+          D: "bersikap netral tanpa menyampaikan pandangan",
+          E: "ragu karena belum ada satu pun penelitian"
+        },
+        answer: "C"
+      },
+      {
+        id: 23, section: 1, passageId: 5,
+        question: "Contoh tugas yang paling sesuai dengan gagasan penulis adalah ….",
+        options: {
+          A: "Siswa mengumpulkan jawaban akhir soal pilihan ganda.",
+          B: "Siswa menyalin ringkasan dari satu sumber.",
+          C: "Siswa mengisi titik-titik pada lembar kerja hafalan.",
+          D: "Siswa menyerahkan hasil pekerjaan tanpa penjelasan proses.",
+          E: "Siswa menulis esai, melampirkan catatan langkah berpikirnya, dan membandingkan dua sumber."
+        },
+        answer: "E"
+      },
+      {
+        id: 24, section: 1, passageId: 5,
+        question: "Kalimat “Kedua pandangan itu terlalu menyederhanakan” bermakna bahwa kedua pandangan itu ….",
+        options: {
+          A: "mudah dipahami oleh semua orang",
+          B: "tidak memperhitungkan kerumitan persoalan yang sebenarnya",
+          C: "sama-sama didukung oleh penelitian terbaru",
+          D: "tidak pernah dibahas dalam pembelajaran",
+          E: "terlalu sulit diterapkan di sekolah"
+        },
+        answer: "B"
+      },
+      {
+        id: 25, section: 1, passageId: 5,
+        question: "Kata penghubung Dengan demikian pada kalimat terakhir teks dapat diganti dengan ….",
+        options: {
+          A: "Sebaliknya",
+          B: "Padahal",
+          C: "Misalnya",
+          D: "Walaupun begitu",
+          E: "Oleh karena itu"
+        },
+        answer: "E"
+      },
+
+      // Teks 6 (26–30)
+      {
+        id: 26, section: 1, passageId: 6,
+        question: "Simpulan yang paling tepat berdasarkan teks tersebut adalah ….",
+        options: {
+          A: "Kalender tanam tradisional harus segera dihapus.",
+          B: "Stasiun cuaca sederhana tidak berguna bagi petani.",
+          C: "Petani modern tidak lagi memerlukan pendamping.",
+          D: "Teknologi prakiraan cuaca baru bermanfaat jika didukung infrastruktur komunikasi dan kepercayaan petani terhadap data.",
+          E: "Pesan singkat adalah cara terbaik menyampaikan semua informasi pertanian."
+        },
+        answer: "D"
+      },
+      {
+        id: 27, section: 1, passageId: 6,
+        question: "Perbedaan hasil program antardesa dalam teks terutama dipengaruhi oleh ….",
+        options: {
+          A: "luas lahan yang dimiliki petani",
+          B: "ketersediaan sinyal telepon dan kepercayaan petani terhadap data",
+          C: "jenis padi yang ditanam",
+          D: "jumlah pendamping program",
+          E: "harga gabah di pasar"
+        },
+        answer: "B"
+      },
+      {
+        id: 28, section: 1, passageId: 6,
+        question: "Pernyataan yang sesuai dengan isi teks adalah ….",
+        options: {
+          A: "Kalender tanam tradisional tetap akurat di semua daerah.",
+          B: "Semua petani meninggalkan firasat setelah menerima pesan singkat.",
+          C: "Petani yang menyesuaikan jadwal tanam dengan prakiraan mengalami penurunan gagal panen.",
+          D: "Stasiun cuaca dipasang di tingkat kabupaten.",
+          E: "Pesan prakiraan selalu diterima tepat waktu."
+        },
+        answer: "C"
+      },
+      {
+        id: 29, section: 1, passageId: 6,
+        question: "Tindak lanjut program yang paling sesuai dengan simpulan para pendamping adalah ….",
+        options: {
+          A: "menambah jumlah stasiun cuaca tanpa memperbaiki sinyal",
+          B: "menghentikan pengiriman pesan di desa yang sinyalnya lemah",
+          C: "mengganti prakiraan cuaca dengan kalender tanam tradisional",
+          D: "memperkuat jaringan komunikasi dan melatih petani membaca data cuaca sambil tetap mengirim prakiraan",
+          E: "meminta petani menunda tanam sampai musim hujan stabil"
+        },
+        answer: "D"
+      },
+      {
+        id: 30, section: 1, passageId: 6,
+        question: "Makna kata firasat pada kalimat ketujuh teks adalah ….",
+        options: {
+          A: "catatan resmi hasil pengukuran",
+          B: "perintah dari ketua kelompok tani",
+          C: "dugaan berdasarkan perasaan atau pengalaman, bukan data",
+          D: "ramalan yang dibuat oleh pendamping",
+          E: "kebiasaan menabung hasil panen"
+        },
+        answer: "C"
+      },
+
+      // Teks 7 (31–35)
+      {
+        id: 31, section: 1, passageId: 7,
+        question: "Gagasan utama teks tersebut adalah ….",
+        options: {
+          A: "Kemacetan hanya dapat diatasi dengan membatasi jumlah penduduk kota.",
+          B: "Pelebaran jalan tidak menuntaskan kemacetan; yang efektif adalah paket kebijakan yang menggabungkan angkutan umum, pembatasan kendaraan pribadi, dan penataan permukiman.",
+          C: "Angkutan umum selalu lebih efektif daripada pelebaran jalan dalam semua keadaan.",
+          D: "Warga kota menolak setiap bentuk kebijakan lalu lintas.",
+          E: "Permintaan induksi hanya terjadi di kota yang jalannya sempit."
+        },
+        answer: "B"
+      },
+      {
+        id: 32, section: 1, passageId: 7,
+        question: "Gejala permintaan induksi yang dimaksud dalam teks adalah ….",
+        options: {
+          A: "berkurangnya kendaraan setelah jalan dilebarkan",
+          B: "naiknya harga bahan bakar akibat kemacetan",
+          C: "meningkatnya jumlah penumpang angkutan umum",
+          D: "turunnya kecepatan kendaraan karena banyaknya rambu",
+          E: "bertambahnya kendaraan karena tersedianya ruang jalan yang lebih lega"
+        },
+        answer: "E"
+      },
+      {
+        id: 33, section: 1, passageId: 7,
+        question: "Alasan langkah-langkah pengurangan kemacetan sering ditentang menurut teks adalah ….",
+        options: {
+          A: "biayanya selalu lebih besar daripada manfaatnya",
+          B: "terbukti tidak efektif di banyak kota",
+          C: "manfaatnya baru dirasakan dalam jangka panjang, sedangkan ketidaknyamanannya langsung terasa",
+          D: "hanya menguntungkan pemilik kendaraan pribadi",
+          E: "tidak didukung oleh pemerintah kota"
+        },
+        answer: "C"
+      },
+      {
+        id: 34, section: 1, passageId: 7,
+        question: "Temuan yang paling melemahkan klaim teks tentang pelebaran jalan adalah ….",
+        options: {
+          A: "Angkutan umum di beberapa kota sering terlambat.",
+          B: "Pembatasan kendaraan pribadi dikeluhkan oleh pengusaha.",
+          C: "Harga hunian dekat tempat kerja tergolong mahal.",
+          D: "Di beberapa kota, jalan yang dilebarkan tetap lancar selama dua puluh tahun walaupun jumlah penduduk dan kendaraan meningkat.",
+          E: "Pelebaran jalan memerlukan biaya yang besar."
+        },
+        answer: "D"
+      },
+      {
+        id: 35, section: 1, passageId: 7,
+        question: "Kalimat yang maknanya paling sesuai dengan kalimat terakhir teks adalah ….",
+        options: {
+          A: "Walaupun efektif, langkah-langkah itu ditentang karena warga langsung merasakan ketidaknyamanan, sedangkan manfaatnya baru terlihat kelak.",
+          B: "Langkah-langkah itu ditentang karena tidak efektif sehingga warga tidak merasakan manfaat.",
+          C: "Warga menentang langkah itu karena manfaatnya langsung terasa, sedangkan ketidaknyamanannya baru muncul kelak.",
+          D: "Langkah-langkah itu efektif sehingga tidak ada warga yang menentangnya.",
+          E: "Ketidaknyamanan dan manfaat langkah itu sama-sama baru terasa dalam jangka panjang."
+        },
+        answer: "A"
+      },
+
+      // Teks 8 (36–40)
+      {
+        id: 36, section: 1, passageId: 8,
+        question: "Sikap penulis terhadap isu mikroplastik adalah ….",
+        options: {
+          A: "panik karena bahayanya sudah terbukti pada manusia",
+          B: "acuh karena menganggap isu ini dilebih-lebihkan",
+          C: "berhati-hati: mengakui keberadaannya, menunda penilaian atas bahayanya, dan tetap mendorong pengurangan sumber pencemaran",
+          D: "yakin bahwa mikroplastik sama sekali tidak berbahaya",
+          E: "pesimistis bahwa pencemaran plastik dapat dikurangi"
+        },
+        answer: "C"
+      },
+      {
+        id: 37, section: 1, passageId: 8,
+        question: "Perbedaan antara keberadaan dan dampak mikroplastik dalam teks menunjukkan bahwa ….",
+        options: {
+          A: "zat yang ditemukan dalam tubuh pasti berbahaya",
+          B: "percobaan pada hewan selalu sesuai dengan kondisi manusia",
+          C: "dosis tinggi tidak memengaruhi hasil penelitian",
+          D: "terdeteksinya suatu zat dalam tubuh belum otomatis membuktikan bahwa zat itu merusak kesehatan",
+          E: "semua peneliti sepakat bahwa mikroplastik tidak berbahaya"
+        },
+        answer: "D"
+      },
+      {
+        id: 38, section: 1, passageId: 8,
+        question: "Penalaran yang keliru jika dikaitkan dengan isi teks adalah ….",
+        options: {
+          A: "Ilmuwan berhati-hati karena sebagian besar bukti berasal dari percobaan berdosis tinggi.",
+          B: "Karena mikroplastik ditemukan dalam tubuh manusia, penyakit yang diderita seseorang pasti disebabkan oleh mikroplastik.",
+          C: "Mengurangi sumber pencemaran plastik tetap bijak walaupun dampaknya pada manusia belum pasti.",
+          D: "Hasil percobaan pada sel belum tentu menggambarkan paparan sehari-hari.",
+          E: "Mikroplastik telah terdeteksi di air minum dan garam."
+        },
+        answer: "B"
+      },
+      {
+        id: 39, section: 1, passageId: 8,
+        question: "Judul yang paling tepat untuk teks tersebut adalah ….",
+        options: {
+          A: "Mikroplastik Terbukti Merusak Kesehatan Manusia",
+          B: "Bahaya Plastik bagi Hewan Percobaan",
+          C: "Larangan Total Penggunaan Plastik",
+          D: "Mikroplastik: Ada di Mana-Mana, tetapi Bahayanya bagi Manusia Belum Pasti",
+          E: "Kepanikan Warga akibat Air Minum Tercemar"
+        },
+        answer: "D"
+      },
+      {
+        id: 40, section: 1, passageId: 8,
+        question: "Tanda titik dua pada kalimat “Karena itu, banyak ilmuwan berhati-hati: keberadaan mikroplastik di tubuh sudah terbukti, …” berfungsi untuk ….",
+        options: {
+          A: "menandai bagian yang menjelaskan alasan sikap hati-hati",
+          B: "merinci daftar yang berurutan",
+          C: "mengutip pernyataan langsung ilmuwan",
+          D: "memisahkan judul dan subjudul",
+          E: "menandai waktu dan jam"
+        },
+        answer: "A"
+      },
+
+      // Teks 9 (41–45)
+      {
+        id: 41, section: 1, passageId: 9,
+        question: "Perasaan Pak Darto yang paling tepat tergambar dalam kutipan cerita tersebut adalah ….",
+        options: {
+          A: "marah dan ingin membantah keputusan anaknya",
+          B: "gembira karena adiknya dapat bersekolah tinggi",
+          C: "acuh tak acuh terhadap perubahan lingkungan",
+          D: "malu karena telah menjual tanah",
+          E: "sedih dan menyesal, tetapi memilih memendamnya"
+        },
+        answer: "E"
+      },
+      {
+        id: 42, section: 1, passageId: 9,
+        question: "Teh yang dibiarkan dingin dalam kutipan tersebut merupakan simbol ….",
+        options: {
+          A: "kebencian Pak Darto terhadap anaknya",
+          B: "kebiasaan Pak Darto menunda pekerjaan",
+          C: "ketidaksukaan Pak Darto pada minuman manis",
+          D: "hilangnya selera dan kegembiraan akibat kehilangan sesuatu yang berharga",
+          E: "kemiskinan keluarga Pak Darto"
+        },
+        answer: "D"
+      },
+      {
+        id: 43, section: 1, passageId: 9,
+        question: "Konflik utama yang tersirat dalam kutipan tersebut adalah ….",
+        options: {
+          A: "persaingan antara Pak Darto dan Rini",
+          B: "pertentangan antara petani dan pengemudi truk",
+          C: "kenangan terhadap lingkungan yang hilang berhadapan dengan kebutuhan ekonomi keluarga",
+          D: "perselisihan Rini dengan adiknya",
+          E: "perbedaan pendapat Pak Darto dengan tetangganya"
+        },
+        answer: "C"
+      },
+      {
+        id: 44, section: 1, passageId: 9,
+        question: "Kontras yang dibangun pengarang dalam kutipan tersebut tampak pada ….",
+        options: {
+          A: "keadaan Pak Darto yang kaya dan yang miskin",
+          B: "sikap Rini yang pemalu dan Pak Darto yang pemberani",
+          C: "keadaan sawah dahulu yang asri dan keadaan kini yang bising",
+          D: "musim hujan dan musim kemarau",
+          E: "kehidupan di kota dan di desa tetangga"
+        },
+        answer: "C"
+      },
+      {
+        id: 45, section: 1, passageId: 9,
+        question: "Amanat yang paling sesuai dengan kutipan tersebut adalah ….",
+        options: {
+          A: "Menjual tanah adalah cara terbaik membiayai pendidikan.",
+          B: "Keputusan demi kebutuhan masa depan sering menuntut pengorbanan atas hal berharga dari masa lalu.",
+          C: "Anak harus selalu menuruti keputusan orang tua.",
+          D: "Orang tua sebaiknya tidak ikut campur dalam urusan keluarga.",
+          E: "Sawah selalu lebih berharga daripada pendidikan anak."
+        },
+        answer: "B"
+      },
+
+      // Teks 10 (46–50)
+      {
+        id: 46, section: 1, passageId: 10,
+        question: "Pendirian penulis dalam teks tersebut adalah ….",
+        options: {
+          A: "menolak sepenuhnya kebijakan kehadiran minimal",
+          B: "mendukung kehadiran seratus persen bagi semua mahasiswa",
+          C: "menganggap mahasiswa yang bekerja tidak perlu dinilai",
+          D: "setuju bahwa disiplin penting, tetapi kehadiran jangan menjadi satu-satunya tolok ukur penilaian",
+          E: "menyarankan agar perkuliahan dihapus dan diganti proyek"
+        },
+        answer: "D"
+      },
+      {
+        id: 47, section: 1, passageId: 10,
+        question: "Bantahan yang paling mungkin diajukan pihak yang mendukung kewajiban kehadiran terhadap argumen penulis adalah ….",
+        options: {
+          A: "Kehadiran langsung menciptakan interaksi yang sulit digantikan oleh penilaian tertulis.",
+          B: "Mahasiswa yang bekerja sebaiknya berhenti bekerja.",
+          C: "Gawai tidak boleh dibawa ke dalam kelas.",
+          D: "Kampus tidak memiliki ruang kelas yang cukup.",
+          E: "Penilaian proyek memerlukan biaya yang besar."
+        },
+        answer: "A"
+      },
+      {
+        id: 48, section: 1, passageId: 10,
+        question: "Pernyataan yang paling memperkuat argumen penulis adalah ….",
+        options: {
+          A: "Mahasiswa yang hadir seratus persen selalu memperoleh nilai tertinggi.",
+          B: "Banyak kampus di luar negeri juga memberlakukan syarat kehadiran.",
+          C: "Mahasiswa pada umumnya menyukai kuliah tatap muka.",
+          D: "Mahasiswa yang sering absen karena bekerja, tetapi rajin mengerjakan tugas, tetap menunjukkan penguasaan materi pada ujian.",
+          E: "Dosen lebih mudah menghitung kehadiran daripada menilai tugas."
+        },
+        answer: "D"
+      },
+      {
+        id: 49, section: 1, passageId: 10,
+        question: "Teks tersebut tergolong teks argumentasi karena ….",
+        options: {
+          A: "mengisahkan kronologi peristiwa secara berurutan",
+          B: "memuat pernyataan pendirian, alasan pendukung, dan penegasan ulang pendirian",
+          C: "mendeskripsikan suatu objek secara rinci",
+          D: "menjelaskan cara kerja suatu proses",
+          E: "memerinci langkah-langkah pelaksanaan kegiatan"
+        },
+        answer: "B"
+      },
+      {
+        id: 50, section: 1, passageId: 10,
+        question: "Kata semestinya pada kalimat kelima teks dapat diganti dengan ….",
+        options: {
+          A: "barangkali",
+          B: "biasanya",
+          C: "seharusnya",
+          D: "mungkin saja",
+          E: "akhirnya"
+        },
+        answer: "C"
+      },
+
+      // ==================== BAGIAN II: KAIDAH KEBAHASAAN (51–100) ====================
+      {
+        id: 51, section: 2,
+        question: "Kalimat yang efektif adalah ….",
+        options: {
+          A: "Para peserta-peserta diminta membawa kartu identitas masing-masing.",
+          B: "Peserta diminta agar supaya membawa kartu identitas.",
+          C: "Para peserta diminta membawa kartu identitas masing-masing.",
+          D: "Kartu identitas diminta membawa oleh para peserta.",
+          E: "Para peserta wajib diharuskan membawa kartu identitas masing-masing."
+        },
+        answer: "C"
+      },
+      {
+        id: 52, section: 2,
+        question: "Kalimat yang memenuhi syarat kesejajaran (paralelisme) adalah ….",
+        options: {
+          A: "Tugas panitia adalah penyusunan jadwal, menyiapkan konsumsi, dan mengundang narasumber.",
+          B: "Tugas panitia adalah menyusun jadwal, penyiapan konsumsi, dan narasumber diundang.",
+          C: "Tugas panitia adalah menyusun jadwal, menyiapkan konsumsi, dan mengundang narasumber.",
+          D: "Tugas panitia adalah jadwal disusun, menyiapkan konsumsi, dan pengundangan narasumber.",
+          E: "Tugas panitia adalah menyusun jadwal, konsumsi yang disiapkan, dan mengundang narasumber."
+        },
+        answer: "C"
+      },
+      {
+        id: 53, section: 2,
+        question: "Kalimat yang tidak efektif karena pemborosan kata adalah ….",
+        options: {
+          A: "Banyak mahasiswa hadir dalam seminar itu.",
+          B: "Banyak mahasiswa-mahasiswa yang hadir dalam seminar itu.",
+          C: "Seminar itu dihadiri ratusan mahasiswa.",
+          D: "Mahasiswa memadati ruang seminar.",
+          E: "Seminar itu menarik minat mahasiswa."
+        },
+        answer: "B"
+      },
+      {
+        id: 54, section: 2,
+        question: "Kalimat yang memiliki struktur lengkap (subjek dan predikat jelas) adalah ….",
+        options: {
+          A: "Dengan membaca buku itu menambah wawasan kami.",
+          B: "Bagi yang memiliki kartu pelajar dapat masuk gratis.",
+          C: "Dalam rapat itu membahas anggaran tahunan.",
+          D: "Dengan membaca buku itu, kami memperoleh wawasan baru.",
+          E: "Untuk mendapatkan beasiswa itu memerlukan nilai yang tinggi."
+        },
+        answer: "D"
+      },
+      {
+        id: 55, section: 2,
+        question: "Kalimat dengan penggunaan kata depan yang tepat adalah ….",
+        options: {
+          A: "Penelitian itu berdasarkan pada data lapangan selama dua tahun.",
+          B: "Ruangan itu terdiri dari tiga bagian.",
+          C: "Penelitian itu didasarkan pada data lapangan selama dua tahun.",
+          D: "Ia sangat bergantung dengan bantuan orang tuanya.",
+          E: "Peraturan itu bertentangan terhadap undang-undang."
+        },
+        answer: "C"
+      },
+      {
+        id: 56, section: 2,
+        question: "Kalimat yang bermakna ganda (ambigu) adalah ….",
+        options: {
+          A: "Pemenang lomba itu menerima piala dari gubernur.",
+          B: "Mahasiswa dan dosen yang aktif mendapat penghargaan.",
+          C: "Panitia mengumumkan nama para pemenang.",
+          D: "Rina membaca buku sejarah di perpustakaan kampus.",
+          E: "Kami membahas laporan keuangan itu bersama bendahara."
+        },
+        answer: "B"
+      },
+      {
+        id: 57, section: 2,
+        question: "Penggunaan kata penghubung yang tepat terdapat pada kalimat ….",
+        options: {
+          A: "Hujan turun dengan deras. Sehingga beberapa ruas jalan tergenang.",
+          B: "Hujan turun dengan deras karena sehingga beberapa ruas jalan tergenang.",
+          C: "Hujan turun dengan deras, akibatnya sehingga beberapa ruas jalan tergenang.",
+          D: "Hujan turun dengan deras sehingga, beberapa ruas jalan tergenang.",
+          E: "Hujan turun dengan deras sehingga beberapa ruas jalan tergenang."
+        },
+        answer: "E"
+      },
+      {
+        id: 58, section: 2,
+        question: "Kalimat pasif yang tepat dari kalimat “Kami menyusun laporan itu.” adalah ….",
+        options: {
+          A: "Laporan itu kami susun.",
+          B: "Laporan itu disusun kami.",
+          C: "Laporan itu kami disusun.",
+          D: "Laporan itu menyusun kami.",
+          E: "Laporan itu telah kita susun."
+        },
+        answer: "A"
+      },
+      {
+        id: 59, section: 2,
+        question: "Kalimat yang seluruh katanya baku adalah ….",
+        options: {
+          A: "Ia merubah jadwal praktek laboratorium setelah berkonsultasi dengan apoteker.",
+          B: "Ia mengubah jadual praktik laboratorium setelah berkonsultasi dengan apoteker.",
+          C: "Ia mengubah jadwal praktik laboratorium setelah berkonsultasi dengan apotik.",
+          D: "Ia mengubah jadwal praktik laboratorium setelah mendapat ijin dari apoteker.",
+          E: "Ia mengubah jadwal praktik laboratorium setelah berkonsultasi dengan apoteker."
+        },
+        answer: "E"
+      },
+      {
+        id: 60, section: 2,
+        question: "Deretan kata yang seluruhnya baku adalah ….",
+        options: {
+          A: "analisis, kualitas, risiko, nasihat, sistem",
+          B: "analisa, kualitas, risiko, nasihat, sistem",
+          C: "analisis, kwalitas, risiko, nasihat, sistem",
+          D: "analisis, kualitas, resiko, nasihat, sistem",
+          E: "analisis, kualitas, risiko, nasehat, sistem"
+        },
+        answer: "A"
+      },
+      {
+        id: 61, section: 2,
+        question: "Penulisan huruf kapital yang tepat terdapat pada kalimat ….",
+        options: {
+          A: "bupati Santoso melantik para Camat di kantor bupati.",
+          B: "Bupati Santoso melantik para camat di Kantor Bupati.",
+          C: "Bupati Santoso melantik para camat di kantor bupati.",
+          D: "Bupati santoso melantik para camat di kantor bupati.",
+          E: "Bupati Santoso melantik para Camat di Kantor bupati."
+        },
+        answer: "C"
+      },
+      {
+        id: 62, section: 2,
+        question: "Penulisan huruf kapital yang tepat terdapat pada kalimat ….",
+        options: {
+          A: "Mahasiswa dari Jepang itu fasih berbahasa indonesia dan menyukai budaya Minangkabau.",
+          B: "Mahasiswa dari Jepang itu fasih berbahasa Indonesia dan menyukai budaya minangkabau.",
+          C: "Mahasiswa dari Jepang itu fasih berbahasa Indonesia dan menyukai budaya Minangkabau.",
+          D: "Mahasiswa dari Jepang itu fasih Berbahasa Indonesia dan menyukai budaya Minangkabau.",
+          E: "Mahasiswa dari jepang itu fasih berbahasa Indonesia dan menyukai budaya Minangkabau."
+        },
+        answer: "C"
+      },
+      {
+        id: 63, section: 2,
+        question: "Penggunaan tanda baca yang tepat terdapat pada kalimat ….",
+        options: {
+          A: "Setiap peserta wajib membawa: alat tulis, kartu identitas, dan bukti pembayaran.",
+          B: "Setiap peserta wajib membawa alat tulis kartu identitas, dan bukti pembayaran.",
+          C: "Setiap peserta, wajib membawa alat tulis, kartu identitas, dan, bukti pembayaran.",
+          D: "Setiap peserta wajib membawa alat tulis, kartu identitas dan, bukti pembayaran.",
+          E: "Setiap peserta wajib membawa alat tulis, kartu identitas, dan bukti pembayaran."
+        },
+        answer: "E"
+      },
+      {
+        id: 64, section: 2,
+        question: "Penulisan di- yang tepat terdapat pada kalimat ….",
+        options: {
+          A: "Pidato itu disampaikan di hadapan para tamu undangan.",
+          B: "Pidato itu di sampaikan di hadapan para tamu undangan.",
+          C: "Pidato itu disampaikan dihadapan para tamu undangan.",
+          D: "Pidato itu di sampaikan dihadapan para tamu undangan.",
+          E: "Pidato itu disampaikan di hadapan para tamu di undang."
+        },
+        answer: "A"
+      },
+      {
+        id: 65, section: 2,
+        question: "Penulisan kutipan langsung yang tepat adalah ….",
+        options: {
+          A: "Ibu berkata “Kerjakan tugasmu sebelum bermain”.",
+          B: "Ibu berkata, “Kerjakan tugasmu sebelum bermain”.",
+          C: "Ibu berkata: “kerjakan tugasmu sebelum bermain.”",
+          D: "Ibu berkata, “Kerjakan tugasmu sebelum bermain.”",
+          E: "Ibu berkata, “kerjakan tugasmu sebelum bermain”."
+        },
+        answer: "D"
+      },
+      {
+        id: 66, section: 2,
+        question: "Penulisan gelar dan singkatan yang tepat terdapat pada kalimat ….",
+        options: {
+          A: "Pembicara dalam seminar itu adalah Prof Dr Sari Dewi, M.Pd., dkk.",
+          B: "Pembicara dalam seminar itu adalah Prof. Dr. Sari Dewi, MPd., dkk.",
+          C: "Pembicara dalam seminar itu adalah Prof. Dr. Sari Dewi, M.Pd., dkk",
+          D: "Pembicara dalam seminar itu adalah Prof. Dr. Sari Dewi, M.Pd., dkk.",
+          E: "Pembicara dalam seminar itu adalah Prof. Dr. Sari Dewi, M.Pd., dll."
+        },
+        answer: "D"
+      },
+      {
+        id: 67, section: 2,
+        question: "Kalimat dengan pembentukan kata berimbuhan yang benar adalah ….",
+        options: {
+          A: "Peneliti memproduksi alat penjernih air dan mempraktekkannya di desa.",
+          B: "Peneliti memproduksi alat penjernih air dan mempraktikannya di desa.",
+          C: "Peneliti memroduksi alat penjernih air dan mempraktikkannya di desa.",
+          D: "Peneliti memproduksi alat penjernih air dan memraktikkannya di desa.",
+          E: "Peneliti memproduksi alat penjernih air dan mempraktikkannya di desa."
+        },
+        answer: "E"
+      },
+      {
+        id: 68, section: 2,
+        question: "Deretan kata berimbuhan yang seluruhnya baku adalah ….",
+        options: {
+          A: "mengesampingkan, mensukseskan, mempertanggungjawabkan, mengonsumsi",
+          B: "mengesampingkan, menyukseskan, mempertanggung jawabkan, mengonsumsi",
+          C: "mengesampingkan, menyukseskan, mempertanggungjawabkan, mengkonsumsi",
+          D: "mengesampingkan, menyukseskan, mempertanggungjawabkan, mengonsumsi",
+          E: "mengkesampingkan, menyukseskan, mempertanggungjawabkan, mengonsumsi"
+        },
+        answer: "D"
+      },
+      {
+        id: 69, section: 2,
+        question: "Awalan ber- pada kata bersepeda bermakna “menggunakan”. Makna awalan ber- yang sama terdapat pada kata ….",
+        options: {
+          A: "bersembunyi",
+          B: "bergetah",
+          C: "berbunga",
+          D: "bersepatu",
+          E: "bersaudara"
+        },
+        answer: "D"
+      },
+      {
+        id: 70, section: 2,
+        question: "Awalan pe- pada kata penjahit bermakna “orang yang menjahit”. Makna yang sama terdapat pada kata ….",
+        options: {
+          A: "penghapus",
+          B: "pelukis",
+          C: "pemanis",
+          D: "pendingin",
+          E: "pemutih"
+        },
+        answer: "B"
+      },
+      {
+        id: 71, section: 2,
+        question: "Imbuhan ke-an pada kata kehujanan bermakna “tertimpa atau mengalami”. Makna yang sama terdapat pada kata ….",
+        options: {
+          A: "kebersihan",
+          B: "keberanian",
+          C: "kecurian",
+          D: "kesenian",
+          E: "keadilan"
+        },
+        answer: "C"
+      },
+      {
+        id: 72, section: 2,
+        question: "Kata ulang yang bermakna “saling” terdapat pada kata ….",
+        options: {
+          A: "kuda-kudaan",
+          B: "sayur-mayur",
+          C: "berjalan-jalan",
+          D: "kejar-mengejar",
+          E: "anak-anak"
+        },
+        answer: "D"
+      },
+      {
+        id: 73, section: 2,
+        question: "Makna ungkapan berkepala dingin pada kalimat “Ia selalu berkepala dingin menghadapi masalah” adalah ….",
+        options: {
+          A: "keras kepala dan sulit diatur",
+          B: "tenang dan tidak mudah emosional",
+          C: "mudah marah",
+          D: "berpikir lambat",
+          E: "cepat menyerah"
+        },
+        answer: "B"
+      },
+      {
+        id: 74, section: 2,
+        question: "Majas personifikasi terdapat pada kalimat ….",
+        options: {
+          A: "Angin malam membisikkan kabar duka kepada para nelayan.",
+          B: "Suaranya bagaikan petir di siang bolong.",
+          C: "Pekerjaanku menumpuk setinggi gunung.",
+          D: "Seluruh desa menyambut kedatangan bupati.",
+          E: "Pelayanan di sekolah itu secepat siput."
+        },
+        answer: "A"
+      },
+      {
+        id: 75, section: 2,
+        question: "Majas ironi terdapat pada kalimat ….",
+        options: {
+          A: "Tangisnya membanjiri seluruh ruangan.",
+          B: "Ia bintang kelas di sekolah ini.",
+          C: "Bagus sekali nilaimu, tiga mata pelajaran mendapat angka nol!",
+          D: "Almarhum telah berpulang ke rahmatullah.",
+          E: "Mampirlah ke gubuk kami yang sederhana ini."
+        },
+        answer: "C"
+      },
+      {
+        id: 76, section: 2,
+        question: "Sinonim yang paling tepat untuk kata esensial adalah ….",
+        options: {
+          A: "mendasar",
+          B: "tambahan",
+          C: "dangkal",
+          D: "sementara",
+          E: "berlebihan"
+        },
+        answer: "A"
+      },
+      {
+        id: 77, section: 2,
+        question: "Kata bermakna konotatif terdapat pada kalimat ….",
+        options: {
+          A: "Tulang punggung hewan itu patah akibat kecelakaan.",
+          B: "Ia menjadi tulang punggung keluarga sejak ayahnya sakit.",
+          C: "Ibu membeli kain batik di pasar.",
+          D: "Ia membaca buku di taman kota.",
+          E: "Pintu rumah itu dicat biru."
+        },
+        answer: "B"
+      },
+      {
+        id: 78, section: 2,
+        question: "Kata yang paling tepat untuk melengkapi kalimat “Peneliti itu … hipotesis berdasarkan data awal.” adalah ….",
+        options: {
+          A: "mengarang",
+          B: "merumuskan",
+          C: "menciptakan",
+          D: "membuat-buat",
+          E: "membikin"
+        },
+        answer: "B"
+      },
+      {
+        id: 79, section: 2,
+        question: "Pasangan konjungsi yang tepat untuk melengkapi kalimat “Ia … pandai bernyanyi, … pandai menari.” adalah ….",
+        options: {
+          A: "baik …, tetapi …",
+          B: "entah …, maupun …",
+          C: "bukan …, tetapi juga …",
+          D: "antara …, dengan …",
+          E: "tidak hanya …, tetapi juga …"
+        },
+        answer: "E"
+      },
+      {
+        id: 80, section: 2,
+        question: "Kalimat majemuk bertingkat terdapat pada kalimat ….",
+        options: {
+          A: "Ia membaca buku, dan adiknya menggambar.",
+          B: "Pelajar itu membaca buku sejarah.",
+          C: "Ayah memasak dan ibu mencuci.",
+          D: "Pertandingan ditunda karena lapangan tergenang air.",
+          E: "Dia datang, tetapi segera pergi."
+        },
+        answer: "D"
+      },
+      {
+        id: 81, section: 2,
+        question: "Pola kalimat “Dengan hati-hati, petugas memeriksa dokumen itu di ruang arsip.” adalah ….",
+        options: {
+          A: "subjek – predikat – objek – keterangan – keterangan",
+          B: "keterangan – subjek – predikat – objek – keterangan",
+          C: "keterangan – subjek – predikat – pelengkap – keterangan",
+          D: "subjek – predikat – keterangan – objek – keterangan",
+          E: "keterangan – predikat – subjek – objek – keterangan"
+        },
+        answer: "B"
+      },
+      {
+        id: 82, section: 2,
+        question: "Perbaikan yang tepat untuk kalimat “Bagi mahasiswa yang terlambat tidak diperkenankan masuk.” adalah ….",
+        options: {
+          A: "Bagi mahasiswa yang terlambat, tidak diperkenankan masuk.",
+          B: "Bagi mahasiswa terlambat dan tidak diperkenankan masuk.",
+          C: "Bagi mahasiswa yang terlambat, masuk tidak diperkenankan.",
+          D: "Mahasiswa yang terlambat tidak diperkenankan masuk.",
+          E: "Untuk mahasiswa yang terlambat, tidak diperkenankan masuk."
+        },
+        answer: "D"
+      },
+      {
+        id: 83, section: 2,
+        question: "Konjungsi antarkalimat yang tepat untuk melengkapi “Ia telah belajar sungguh-sungguh. …, nilainya tetap rendah.” adalah ….",
+        options: {
+          A: "Oleh karena itu",
+          B: "Dengan demikian",
+          C: "Selain itu",
+          D: "Sebelum itu",
+          E: "Meskipun demikian"
+        },
+        answer: "E"
+      },
+      {
+        id: 84, section: 2,
+        question: "Anak kalimat pada “Karena kekeringan berlangsung lama, hasil panen menurun.” berfungsi sebagai ….",
+        options: {
+          A: "keterangan tujuan",
+          B: "keterangan syarat",
+          C: "keterangan waktu",
+          D: "keterangan cara",
+          E: "keterangan sebab"
+        },
+        answer: "E"
+      },
+      {
+        id: 85, section: 2,
+        question: "Perbaikan yang tepat untuk kalimat “Berdasarkan pada hasil survei menunjukkan bahwa minat baca meningkat.” adalah ….",
+        options: {
+          A: "Berdasarkan pada hasil survei, minat baca meningkat.",
+          B: "Dari hasil survei menunjukkan bahwa minat baca meningkat.",
+          C: "Berdasarkan hasil survei menunjukkan bahwa minat baca meningkat.",
+          D: "Berdasarkan hasil survei, minat baca meningkat.",
+          E: "Menurut hasil survei menunjukkan bahwa minat baca meningkat."
+        },
+        answer: "D"
+      },
+      {
+        id: 86, section: 2,
+        question: "Perbaikan yang tepat untuk kalimat “Dalam pertemuan itu telah dibahas tentang masalah pendanaan oleh para anggota.” adalah ….",
+        options: {
+          A: "Dalam pertemuan itu telah dibahas tentang masalah pendanaan.",
+          B: "Dalam pertemuan itu, masalah pendanaan telah dibahas tentang oleh para anggota.",
+          C: "Dalam pertemuan itu, para anggota telah membahas tentang masalah pendanaan.",
+          D: "Para anggota dalam pertemuan itu telah dibahas masalah pendanaan.",
+          E: "Dalam pertemuan itu, para anggota membahas masalah pendanaan."
+        },
+        answer: "E"
+      },
+      {
+        id: 87, section: 2,
+        question: "Kalimat “Pada hari senin, mahasiswa melakukan praktek di laboratorium biologi.” memerlukan perbaikan ejaan berupa ….",
+        options: {
+          A: "hanya praktek menjadi praktik",
+          B: "senin menjadi Senin dan praktek menjadi praktik",
+          C: "hanya senin menjadi Senin",
+          D: "mahasiswa menjadi Mahasiswa dan praktek menjadi praktik",
+          E: "senin menjadi Senin dan biologi menjadi Biologi"
+        },
+        answer: "B"
+      },
+      {
+        id: 88, section: 2,
+        question: "Pasangan istilah asing dan padanan baku yang benar adalah ….",
+        options: {
+          A: "unduh – upload; unggah – download; tautan – link",
+          B: "unggah – upload; unduh – download; luring – online",
+          C: "unggah – upload; unduh – download; surel – website",
+          D: "gawai – laptop; unduh – download; tautan – link",
+          E: "unggah – upload; unduh – download; tautan – link"
+        },
+        answer: "E"
+      },
+      {
+        id: 89, section: 2,
+        question: "Kalimat yang seluruh kata serapannya baku adalah ….",
+        options: {
+          A: "Atlit itu memenuhi standar kualitas yang ditetapkan federasi.",
+          B: "Atlet itu memenuhi standard kualitas yang ditetapkan federasi.",
+          C: "Atlet itu memenuhi standar kwalitas yang ditetapkan federasi.",
+          D: "Atlet itu memenuhi standar kualitas yang ditetapkan federasi.",
+          E: "Atlet itu memenuhi standar kualitas yang ditetapkan fedrasi."
+        },
+        answer: "D"
+      },
+      {
+        id: 90, section: 2,
+        question: "Kalimat yang salah karena menggunakan dua konjungsi sekaligus dalam satu hubungan adalah ….",
+        options: {
+          A: "Walaupun sudah berlatih keras, tetapi tim itu kalah.",
+          B: "Tim itu sudah berlatih keras, tetapi kalah.",
+          C: "Meskipun sudah berlatih keras, tim itu kalah.",
+          D: "Karena sudah berlatih keras, tim itu percaya diri.",
+          E: "Tim itu berlatih keras sehingga percaya diri."
+        },
+        answer: "A"
+      },
+      {
+        id: 91, section: 2,
+        question: "Penulisan bilangan yang tepat terdapat pada kalimat ….",
+        options: {
+          A: "25 siswa mengikuti lomba itu, sedangkan penontonnya mencapai 1.250 orang.",
+          B: "Dua puluh lima siswa mengikuti lomba itu, sedangkan penontonnya mencapai seribu dua ratus lima puluh orang.",
+          C: "Dua puluh lima siswa mengikuti lomba itu, sedangkan penontonnya mencapai 1.250 orang.",
+          D: "Dua puluh lima siswa mengikuti lomba itu, sedangkan penontonnya mencapai 1250 orang.",
+          E: "Dua puluh lima siswa mengikuti lomba itu, sedangkan penontonnya mencapai 1,250 orang."
+        },
+        answer: "C"
+      },
+      {
+        id: 92, section: 2,
+        question: "Penulisan rujukan dalam teks (gaya APA edisi ke-7) yang tepat untuk kutipan tidak langsung dengan penulis di awal kalimat adalah ….",
+        options: {
+          A: "Menurut (Wijaya, 2021), literasi digital mencakup kemampuan menilai informasi.",
+          B: "Menurut Wijaya (2021), literasi digital mencakup kemampuan menilai informasi.",
+          C: "Menurut Wijaya, (2021) literasi digital mencakup kemampuan menilai informasi.",
+          D: "Menurut Wijaya 2021, literasi digital mencakup kemampuan menilai informasi.",
+          E: "Menurut Wijaya [2021], literasi digital mencakup kemampuan menilai informasi."
+        },
+        answer: "B"
+      },
+      {
+        id: 93, section: 2,
+        question: "Penulisan entri daftar pustaka buku yang sesuai gaya APA edisi ke-7 adalah ….",
+        options: {
+          A: "Nasution, S. 2019. Metode penelitian pendidikan. Pustaka Cendekia.",
+          B: "S. Nasution. (2019). Metode penelitian pendidikan. Pustaka Cendekia.",
+          C: "Nasution, S. (2019). Metode penelitian pendidikan. Pustaka Cendekia.",
+          D: "Nasution, S. (2019), Metode penelitian pendidikan, Pustaka Cendekia.",
+          E: "Nasution, S. (2019). Metode penelitian pendidikan. Jakarta: Pustaka Cendekia."
+        },
+        answer: "C"
+      },
+      {
+        id: 94, section: 2,
+        question: "Dalam gaya APA edisi ke-7, kutipan langsung yang terdiri atas 40 kata atau lebih ditulis ….",
+        options: {
+          A: "dalam blok tersendiri tanpa tanda petik",
+          B: "di antara tanda petik tunggal dalam kalimat",
+          C: "dengan huruf miring di antara tanda petik ganda",
+          D: "dalam catatan kaki saja",
+          E: "di antara tanda kurung dalam kalimat"
+        },
+        answer: "A"
+      },
+      {
+        id: 95, section: 2,
+        question: "Tanda elipsis (…) di tengah sebuah kutipan langsung menunjukkan bahwa ….",
+        options: {
+          A: "ada bagian kutipan yang dihilangkan",
+          B: "ada kata dalam kutipan asli yang salah eja",
+          C: "ada kata yang ditambahkan oleh penulis",
+          D: "kutipan tersebut merupakan parafrase",
+          E: "kutipan tersebut berasal dari sumber daring"
+        },
+        answer: "A"
+      },
+      {
+        id: 96, section: 2,
+        question: "Penggunaan kata depan yang tepat terdapat pada kalimat ….",
+        options: {
+          A: "Bantuan itu diserahkan pada korban banjir yang berada kepada posko pengungsian.",
+          B: "Bantuan itu diserahkan kepada korban banjir yang berada kepada posko pengungsian.",
+          C: "Bantuan itu diserahkan kepada korban banjir yang berada pada posko pengungsian.",
+          D: "Bantuan itu diserahkan pada korban banjir yang berada pada posko pengungsian.",
+          E: "Bantuan itu diserahkan dari korban banjir yang berada pada posko pengungsian."
+        },
+        answer: "C"
+      },
+      {
+        id: 97, section: 2,
+        question: "Kalimat yang tidak menggunakan di mana atau yang mana secara keliru adalah ….",
+        options: {
+          A: "Rumah di mana saya dibesarkan sudah dijual.",
+          B: "Rumah tempat saya dibesarkan sudah dijual.",
+          C: "Rumah yang mana saya dibesarkan sudah dijual.",
+          D: "Rumah dimana saya dibesarkan sudah dijual.",
+          E: "Rumah dari mana saya dibesarkan sudah dijual."
+        },
+        answer: "B"
+      },
+      {
+        id: 98, section: 2,
+        question: "Kalimat yang bebas dari pleonasme (kemubaziran kata) adalah ….",
+        options: {
+          A: "Para hadirin dimohon berdiri.",
+          B: "Ia naik ke atas panggung.",
+          C: "Banyak siswa-siswa hadir.",
+          D: "Ia kembali lagi ke kampung halaman.",
+          E: "Mereka kembali ke kampung halaman setelah lulus."
+        },
+        answer: "E"
+      },
+      {
+        id: 99, section: 2,
+        question: "Pola kalimat pasif yang tepat dari kalimat “Dosen menilai makalah mahasiswa.” adalah ….",
+        options: {
+          A: "Makalah mahasiswa menilai dosen.",
+          B: "Makalah mahasiswa dinilai oleh dosen.",
+          C: "Makalah mahasiswa ditilai oleh dosen.",
+          D: "Makalah mahasiswa dinilai dosen oleh.",
+          E: "Mahasiswa makalah dinilai dosen."
+        },
+        answer: "B"
+      },
+      {
+        id: 100, section: 2,
+        question: "Kalimat “Meskipun biayanya mahal, program itu tetap diminati.” bermakna sama dengan ….",
+        options: {
+          A: "Program itu tidak diminati karena biayanya mahal.",
+          B: "Biaya program itu mahal sehingga banyak diminati.",
+          C: "Program itu diminati jika biayanya mahal.",
+          D: "Program itu tetap diminati walaupun biayanya mahal.",
+          E: "Program itu mahal, tetapi tidak diminati."
+        },
+        answer: "D"
+      },
+
+      // ==================== BAGIAN III: PARAGRAF DAN PENALARAN (101–150) ====================
+      {
+        id: 101, section: 3,
+        stimulus: "(1) Banyak orang menganggap bahwa tidur larut malam tidak berpengaruh pada kinerja otak. (2) Padahal, kurang tidur menurunkan kemampuan memusatkan perhatian dan mengingat. (3) Dalam sebuah eksperimen, peserta yang tidur lima jam selama seminggu membuat lebih banyak kesalahan pada tugas hitung. (4) Dengan demikian, waktu tidur yang cukup merupakan syarat kerja otak yang optimal.",
+        question: "Gagasan pokok paragraf tersebut adalah ….",
+        options: {
+          A: "Waktu tidur yang cukup diperlukan agar otak dapat bekerja optimal.",
+          B: "Banyak orang menganggap tidur larut malam tidak berpengaruh pada otak.",
+          C: "Peserta eksperimen membuat banyak kesalahan pada tugas hitung.",
+          D: "Kurang tidur menyebabkan penyakit kronis pada orang dewasa.",
+          E: "Otak bekerja paling baik pada malam hari."
+        },
+        answer: "A"
+      },
+      {
+        id: 102, section: 3,
+        stimulus: "(1) Di sejumlah sekolah, siswa menyiram tanaman di kebun sekolah setiap pagi. (2) Mereka juga memilah sampah organik dan anorganik sebelum pulang. (3) Setiap Jumat, seluruh warga sekolah membersihkan selokan di sekitar sekolah. (4) Kegiatan-kegiatan itu menumbuhkan kepedulian siswa terhadap lingkungan.",
+        question: "Jenis paragraf berdasarkan letak kalimat utamanya adalah ….",
+        options: {
+          A: "deduktif, kalimat utama berada di awal paragraf",
+          B: "campuran, kalimat utama berada di awal dan akhir paragraf",
+          C: "deskriptif, paragraf tidak memiliki kalimat utama",
+          D: "naratif, kalimat utama berada di tengah paragraf",
+          E: "induktif, kalimat utama berada di akhir paragraf"
+        },
+        answer: "E"
+      },
+      {
+        id: 103, section: 3, lockOptionOrder: true,
+        stimulus: "(1) Kopi arabika tumbuh baik di dataran tinggi. (2) Suhu sejuk memperlambat pematangan buah sehingga cita rasanya lebih kompleks. (3) Harga biji kopi dunia dipengaruhi oleh nilai tukar mata uang dan cuaca. (4) Karena itu, kebun arabika umumnya terletak di lereng pegunungan. (5) Ketinggian di atas 1.000 meter bahkan dianggap ideal oleh sebagian petani.",
+        question: "Kalimat yang tidak mendukung gagasan utama paragraf tersebut adalah kalimat nomor ….",
+        options: {
+          A: "(1)",
+          B: "(2)",
+          C: "(3)",
+          D: "(4)",
+          E: "(5)"
+        },
+        answer: "C"
+      },
+      {
+        id: 104, section: 3, lockOptionOrder: true,
+        stimulus: "(1) Nyeri lutut pada pelari pemula umumnya disebabkan oleh kesalahan persiapan, bukan oleh kondisi tubuh bawaan. (2) Sepatu yang tidak sesuai dengan bentuk telapak kaki membuat beban tidak terdistribusi merata. (3) Pemanasan yang singkat membuat otot belum siap menahan beban. (4) Penambahan jarak lari yang terlalu cepat memperburuk keadaan. (5) Ketiga kesalahan itu sebenarnya dapat dihindari dengan perencanaan latihan yang bertahap.",
+        question: "Kalimat utama paragraf tersebut terdapat pada kalimat nomor ….",
+        options: {
+          A: "(1)",
+          B: "(2)",
+          C: "(3)",
+          D: "(4)",
+          E: "(5)"
+        },
+        answer: "A"
+      },
+      {
+        id: 105, section: 3,
+        stimulus: "(1) Demam berdarah dengue ditularkan oleh nyamuk Aedes aegypti. (2) Nyamuk ini berkembang biak di genangan air bersih, seperti bak mandi dan vas bunga. (3) Ketika musim hujan tiba, jumlah genangan bertambah sehingga populasi nyamuk melonjak. (4) Akibatnya, kasus demam berdarah cenderung meningkat pada bulan-bulan basah.",
+        question: "Pola pengembangan paragraf tersebut adalah ….",
+        options: {
+          A: "sebab-akibat",
+          B: "perbandingan",
+          C: "definisi",
+          D: "klasifikasi",
+          E: "kronologis"
+        },
+        answer: "A"
+      },
+      {
+        id: 106, section: 3,
+        stimulus: "(1) Sepeda listrik dan sepeda motor sama-sama membantu mobilitas jarak dekat. (2) Namun, sepeda listrik tidak mengeluarkan emisi dan lebih senyap. (3) Sebaliknya, sepeda motor menjangkau jarak yang lebih jauh dengan kecepatan lebih tinggi.",
+        question: "Pola pengembangan paragraf tersebut adalah ….",
+        options: {
+          A: "perbandingan dan pertentangan",
+          B: "definisi",
+          C: "klasifikasi",
+          D: "proses",
+          E: "sebab-akibat"
+        },
+        answer: "A"
+      },
+      {
+        id: 107, section: 3, lockOptionOrder: true,
+        stimulus: "(1) Daur ulang kertas dimulai dengan mengumpulkan dan memilah kertas bekas. (2) Kertas itu kemudian dihancurkan dalam air hingga menjadi bubur. (3) Bubur kertas disaring, dipres, lalu dikeringkan menjadi lembaran baru. (4) Industri percetakan di kota besar banyak menggunakan mesin berteknologi tinggi. (5) Lembaran itu dipotong sesuai ukuran yang diinginkan.",
+        question: "Kalimat yang tidak padu dengan gagasan utama paragraf tersebut adalah kalimat nomor ….",
+        options: {
+          A: "(1)",
+          B: "(2)",
+          C: "(3)",
+          D: "(4)",
+          E: "(5)"
+        },
+        answer: "D"
+      },
+      {
+        id: 108, section: 3,
+        stimulus: "Gotong royong di perkotaan mengalami perubahan bentuk. Jika dahulu warga bahu-membahu membangun rumah tetangga, kini mereka menghimpun dana melalui aplikasi untuk membantu korban bencana. Wujudnya berubah, tetapi semangat saling membantu tetap hidup.",
+        question: "Gagasan pokok paragraf tersebut adalah ….",
+        options: {
+          A: "Wujud gotong royong berubah, sedangkan semangatnya tetap bertahan.",
+          B: "Gotong royong sudah punah di perkotaan.",
+          C: "Aplikasi digital lebih bermanfaat daripada gotong royong tradisional.",
+          D: "Warga kota tidak lagi membantu korban bencana.",
+          E: "Pembangunan rumah tetangga menjadi tugas pemerintah."
+        },
+        answer: "A"
+      },
+      {
+        id: 109, section: 3,
+        stimulus: "… . Di Jepang, antrean di stasiun berlangsung rapi karena norma sosial yang kuat. Di Indonesia, budaya gotong royong membuat warga cepat bergerak membantu tetangga. Di Brasil, keramahan terhadap orang asing menjadi ciri sambutan yang khas.",
+        question: "Kalimat topik yang paling tepat untuk melengkapi bagian rumpang paragraf tersebut adalah ….",
+        options: {
+          A: "Setiap masyarakat mengembangkan kebiasaan sosial yang mencerminkan nilai yang dijunjungnya.",
+          B: "Jepang adalah negara dengan budaya paling disiplin di dunia.",
+          C: "Budaya gotong royong hanya dimiliki oleh bangsa Indonesia.",
+          D: "Wisatawan sebaiknya mempelajari budaya setempat sebelum berkunjung.",
+          E: "Norma sosial selalu berubah seiring perkembangan teknologi."
+        },
+        answer: "A"
+      },
+      {
+        id: 110, section: 3,
+        stimulus: "Sagu, sorgum, dan singkong merupakan sumber karbohidrat lokal yang belum dimanfaatkan secara optimal. Tanaman-tanaman itu tahan kekeringan dan tidak memerlukan pupuk berlebihan. Penganekaragaman konsumsi pangan juga mengurangi ketergantungan pada beras.",
+        question: "Kalimat penutup yang paling padu untuk paragraf tersebut adalah ….",
+        options: {
+          A: "Beras adalah makanan pokok sebagian besar penduduk Indonesia.",
+          B: "Sagu sudah dikenal sejak zaman dahulu di Maluku.",
+          C: "Dengan demikian, pengembangan pangan lokal dapat memperkuat ketahanan pangan nasional.",
+          D: "Oleh sebab itu, impor beras harus dihentikan sepenuhnya.",
+          E: "Sebaliknya, pangan lokal tidak memiliki nilai gizi yang memadai."
+        },
+        answer: "C"
+      },
+      {
+        id: 111, section: 3,
+        stimulus: "Banyak kampus kini menerapkan kuliah hibrida. … . Meski demikian, mahasiswa yang tidak memiliki koneksi internet stabil tetap dirugikan.",
+        question: "Kalimat yang paling tepat untuk mengisi bagian rumpang adalah ….",
+        options: {
+          A: "Format ini memberi keleluasaan bagi mahasiswa yang tinggal jauh dari kampus.",
+          B: "Kuliah tatap muka sepenuhnya dinilai lebih unggul.",
+          C: "Kampus tidak perlu lagi menyediakan ruang kelas.",
+          D: "Dosen sebaiknya tidak menggunakan gawai.",
+          E: "Koneksi internet di Indonesia sangat lambat."
+        },
+        answer: "A"
+      },
+      {
+        id: 112, section: 3,
+        stimulus: "Harga sayuran naik tajam pada musim hujan. … . Akibatnya, pasokan ke pasar berkurang dan harga melonjak.",
+        question: "Kalimat yang paling tepat untuk mengisi bagian rumpang adalah ….",
+        options: {
+          A: "Petani lebih suka menanam padi pada musim hujan.",
+          B: "Pedagang sengaja menimbun sayuran sepanjang tahun.",
+          C: "Hujan lebat merusak tanaman dan menghambat pengiriman dari kebun.",
+          D: "Konsumen mengurangi pembelian sayur karena bosan.",
+          E: "Sayuran impor dilarang masuk saat hujan."
+        },
+        answer: "C"
+      },
+      {
+        id: 113, section: 3,
+        stimulus: "Pemerintah kota membangun taman di bekas lahan parkir pusat kota. … . Setelah setahun, jumlah pengunjung taman meningkat dan pedagang sekitar melaporkan kenaikan omzet.",
+        question: "Kalimat yang paling tepat untuk mengisi bagian rumpang adalah ….",
+        options: {
+          A: "Taman kota dibangun karena wali kota gemar berkebun.",
+          B: "Perubahan itu semula menuai protes dari pengendara yang kehilangan tempat parkir.",
+          C: "Pedagang di sekitar taman menolak berjualan.",
+          D: "Lahan parkir baru dibuka di pinggiran kota.",
+          E: "Taman itu akhirnya ditutup untuk umum."
+        },
+        answer: "B"
+      },
+      {
+        id: 114, section: 3,
+        stimulus: "Kerja jarak jauh semakin diminati. … . Namun, tanpa batas waktu yang jelas, pekerja sulit memisahkan urusan kantor dan urusan rumah.",
+        question: "Kalimat yang paling tepat untuk mengisi bagian rumpang adalah ….",
+        options: {
+          A: "Pekerja kantoran sebaiknya tidak pernah bekerja dari rumah.",
+          B: "Perusahaan besar selalu menolak kerja jarak jauh.",
+          C: "Kerja jarak jauh hanya cocok untuk pekerja muda.",
+          D: "Biaya listrik rumah tangga tidak berubah.",
+          E: "Pola kerja ini menghemat waktu perjalanan dan memberi fleksibilitas jadwal."
+        },
+        answer: "E"
+      },
+      {
+        id: 115, section: 3,
+        question: "Frasa yang paling tepat untuk melengkapi kalimat “Data yang tidak sesuai dengan hipotesis tetap harus dilaporkan ….” adalah ….",
+        options: {
+          A: "karena hasil yang bertentangan pun merupakan bagian dari pengetahuan ilmiah",
+          B: "karena hipotesis tidak boleh diubah",
+          C: "karena data harus selalu mendukung hipotesis",
+          D: "agar peneliti terhindar dari kritik",
+          E: "sebab laporan yang pendek lebih mudah dibaca"
+        },
+        answer: "A"
+      },
+      {
+        id: 116, section: 3,
+        stimulus: "… . Pertama, sampah organik dapat diolah menjadi kompos. Kedua, sampah anorganik dapat dijual kepada pengepul. Ketiga, sisa minyak goreng dapat dijadikan sabun.",
+        question: "Kalimat pembuka yang paling tepat untuk paragraf tersebut adalah ….",
+        options: {
+          A: "Sampah rumah tangga sebenarnya dapat diolah menjadi sumber manfaat.",
+          B: "Sampah adalah masalah yang tidak akan pernah selesai.",
+          C: "Pemerintah wajib menyediakan tempat pembuangan sampah di setiap rumah.",
+          D: "Pengepul sampah mendapatkan penghasilan yang sangat besar.",
+          E: "Sabun adalah kebutuhan pokok setiap keluarga."
+        },
+        answer: "A"
+      },
+      {
+        id: 117, section: 3,
+        stimulus: "Paragraf pertama: Program makan siang di sekolah dasar terbukti meningkatkan kehadiran siswa dan membantu memperbaiki gizi anak-anak dari keluarga kurang mampu.",
+        question: "Kalimat yang paling tepat untuk mengawali paragraf kedua agar padu dengan paragraf pertama adalah ….",
+        options: {
+          A: "Oleh karena itu, program ini sebaiknya dihentikan.",
+          B: "Program serupa pernah dilaksanakan pada masa kolonial.",
+          C: "Selain itu, anggaran pendidikan selalu mencukupi.",
+          D: "Sebelum itu, para guru telah pensiun.",
+          E: "Meskipun demikian, pelaksanaan program ini menghadapi sejumlah kendala."
+        },
+        answer: "E"
+      },
+      {
+        id: 118, section: 3,
+        stimulus: "Sektor pariwisata mulai pulih dengan meningkatnya jumlah kunjungan wisatawan. … . Karena itu, pelaku wisata perlu mengembangkan destinasi alternatif.",
+        question: "Kalimat yang paling tepat untuk mengisi bagian rumpang adalah ….",
+        options: {
+          A: "Wisatawan asing lebih menyukai makanan pedas.",
+          B: "Namun, kunjungan masih terpusat di beberapa destinasi populer sehingga daya dukung lingkungan terbebani.",
+          C: "Pelaku wisata tidak perlu memikirkan kelestarian lingkungan.",
+          D: "Harga tiket pesawat selalu naik setiap tahun.",
+          E: "Destinasi populer sebaiknya ditutup selamanya."
+        },
+        answer: "B"
+      },
+      {
+        id: 119, section: 3,
+        stimulus: "Tim kecil cenderung lebih produktif daripada tim besar. … .",
+        question: "Kalimat yang paling tepat sebagai pendukung berupa data untuk melengkapi paragraf tersebut adalah ….",
+        options: {
+          A: "Bekerja dalam tim kecil sangat menyenangkan.",
+          B: "Tim kecil biasanya makan siang bersama.",
+          C: "Sebagian orang lebih suka bekerja sendirian.",
+          D: "Tim besar kadang-kadang mengadakan rapat panjang.",
+          E: "Misalnya, sebuah survei menemukan bahwa tujuh dari sepuluh pekerja merasa lebih produktif ketika bekerja dalam tim beranggotakan lima orang atau kurang."
+        },
+        answer: "E"
+      },
+      {
+        id: 120, section: 3,
+        stimulus: "Sebagian besar siswa menyukai pelajaran seni. … , jam pelajaran seni di banyak sekolah justru dikurangi demi mata pelajaran lain.",
+        question: "Kata penghubung antarkalimat yang paling tepat untuk mengisi bagian rumpang adalah ….",
+        options: {
+          A: "Ironisnya",
+          B: "Akibatnya",
+          C: "Misalnya",
+          D: "Dengan demikian",
+          E: "Selain itu"
+        },
+        answer: "A"
+      },
+      {
+        id: 121, section: 3,
+        stimulus: "(1) Hasilnya, beberapa sekolah melaporkan penurunan sampah plastik hingga separuhnya. (2) Sekolah-sekolah di Kota Mentari mulai melarang kantong plastik di kantin. (3) Siswa diminta membawa tas dan botol minum sendiri. (4) Kebijakan ini diawali oleh sebuah sekolah yang kewalahan mengelola sampah.",
+        question: "Susunan kalimat yang tepat agar menjadi paragraf padu adalah ….",
+        options: {
+          A: "(4)–(2)–(3)–(1)",
+          B: "(2)–(3)–(4)–(1)",
+          C: "(3)–(2)–(4)–(1)",
+          D: "(2)–(4)–(3)–(1)",
+          E: "(4)–(3)–(2)–(1)"
+        },
+        answer: "D"
+      },
+      {
+        id: 122, section: 3,
+        stimulus: "(1) Pengelola kemudian menyediakan pemesanan tiket daring. (2) Museum itu hanya memiliki dua loket untuk melayani ribuan pengunjung setiap akhir pekan. (3) Akibatnya, pengunjung sering mengeluhkan antrean yang panjang. (4) Setelah sistem baru berjalan, waktu antre turun drastis.",
+        question: "Susunan kalimat yang tepat agar menjadi paragraf padu adalah ….",
+        options: {
+          A: "(2)–(1)–(3)–(4)",
+          B: "(1)–(2)–(3)–(4)",
+          C: "(3)–(2)–(1)–(4)",
+          D: "(2)–(3)–(1)–(4)",
+          E: "(2)–(3)–(4)–(1)"
+        },
+        answer: "D"
+      },
+      {
+        id: 123, section: 3,
+        stimulus: "(1) Es yang mencair itu menambah volume air laut. (2) Pemanasan global menaikkan suhu rata-rata atmosfer. (3) Kenaikan permukaan laut mengancam permukiman pesisir. (4) Suhu yang lebih tinggi mencairkan es di kutub.",
+        question: "Susunan kalimat yang tepat agar menjadi paragraf padu adalah ….",
+        options: {
+          A: "(2)–(1)–(4)–(3)",
+          B: "(4)–(2)–(1)–(3)",
+          C: "(2)–(4)–(3)–(1)",
+          D: "(1)–(2)–(4)–(3)",
+          E: "(2)–(4)–(1)–(3)"
+        },
+        answer: "E"
+      },
+      {
+        id: 124, section: 3,
+        stimulus: "(1) Uleni adonan sampai kalis. (2) Campurkan tepung, ragi, dan air hangat. (3) Panggang adonan selama dua puluh menit. (4) Setelah itu, diamkan adonan hingga mengembang.",
+        question: "Susunan kalimat yang tepat agar menjadi resep yang runtut adalah ….",
+        options: {
+          A: "(1)–(2)–(4)–(3)",
+          B: "(2)–(1)–(3)–(4)",
+          C: "(2)–(4)–(1)–(3)",
+          D: "(2)–(1)–(4)–(3)",
+          E: "(4)–(2)–(1)–(3)"
+        },
+        answer: "D"
+      },
+      {
+        id: 125, section: 3,
+        stimulus: "(1) Oleh karena itu, pemerintah perlu memperluas akses internet ke daerah terpencil. (2) Tanpa internet, siswa di daerah terpencil tertinggal dalam akses sumber belajar. (3) Kesenjangan ini pada akhirnya memperlebar jurang mutu pendidikan. (4) Pembelajaran modern semakin bergantung pada sumber daring.",
+        question: "Susunan kalimat yang tepat agar menjadi paragraf argumentasi yang padu adalah ….",
+        options: {
+          A: "(4)–(3)–(2)–(1)",
+          B: "(2)–(4)–(3)–(1)",
+          C: "(4)–(2)–(1)–(3)",
+          D: "(1)–(4)–(2)–(3)",
+          E: "(4)–(2)–(3)–(1)"
+        },
+        answer: "E"
+      },
+      {
+        id: 126, section: 3,
+        stimulus: "(1) Bahasa Indonesia dikembangkan dari bahasa Melayu. (2) Sejak Sumpah Pemuda 1928, bahasa itu dinyatakan sebagai bahasa persatuan. (3) Bahasa Melayu telah lama digunakan sebagai bahasa perdagangan di Nusantara. (4) Pengakuan resminya diperoleh melalui Undang-Undang Dasar 1945.",
+        question: "Susunan kalimat yang tepat agar menjadi paragraf padu adalah ….",
+        options: {
+          A: "(1)–(3)–(2)–(4)",
+          B: "(3)–(1)–(4)–(2)",
+          C: "(1)–(2)–(3)–(4)",
+          D: "(3)–(1)–(2)–(4)",
+          E: "(3)–(2)–(1)–(4)"
+        },
+        answer: "D"
+      },
+      {
+        id: 127, section: 3,
+        stimulus: "(1) Setelah seminggu, kecambah di ruang gelap tumbuh lebih tinggi tetapi pucat. (2) Satu kelompok ditempatkan di ruang terang, kelompok lain di ruang gelap. (3) Peneliti ingin mengetahui pengaruh cahaya terhadap pertumbuhan kecambah. (4) Percobaan itu menggunakan dua kelompok tanaman yang sama jenisnya.",
+        question: "Susunan kalimat yang tepat agar menjadi paragraf laporan percobaan yang padu adalah ….",
+        options: {
+          A: "(3)–(2)–(4)–(1)",
+          B: "(4)–(3)–(2)–(1)",
+          C: "(3)–(4)–(1)–(2)",
+          D: "(3)–(4)–(2)–(1)",
+          E: "(2)–(3)–(4)–(1)"
+        },
+        answer: "D"
+      },
+      {
+        id: 128, section: 3,
+        stimulus: "(1) Harga barang yang terus naik menekan daya beli masyarakat. (2) Laju inflasi meningkat melampaui target. (3) Karena itu, bank sentral menaikkan suku bunga acuan. (4) Kenaikan suku bunga diharapkan menekan laju inflasi.",
+        question: "Susunan kalimat yang tepat agar menjadi paragraf padu adalah ….",
+        options: {
+          A: "(1)–(2)–(3)–(4)",
+          B: "(2)–(3)–(1)–(4)",
+          C: "(2)–(1)–(4)–(3)",
+          D: "(4)–(1)–(2)–(3)",
+          E: "(2)–(1)–(3)–(4)"
+        },
+        answer: "E"
+      },
+      {
+        id: 129, section: 3,
+        stimulus: "(1) Hutan kota yang hanya berisi satu jenis pohon cenderung kurang efektif menyerap polutan. (2) Akan tetapi, tidak semua hutan kota mampu memenuhi harapan itu. (3) Keanekaragaman tanaman menjadi kunci keberhasilan hutan kota. (4) Hutan kota dipercaya dapat menurunkan suhu perkotaan.",
+        question: "Susunan kalimat yang tepat agar menjadi paragraf padu adalah ….",
+        options: {
+          A: "(4)–(2)–(1)–(3)",
+          B: "(4)–(1)–(2)–(3)",
+          C: "(2)–(4)–(1)–(3)",
+          D: "(4)–(2)–(3)–(1)",
+          E: "(1)–(4)–(2)–(3)"
+        },
+        answer: "A"
+      },
+      {
+        id: 130, section: 3,
+        stimulus: "(1) Karena itu, tanaman berakar dalam ditanam di tepian sungai. (2) Longsor sering terjadi di lereng sungai yang gundul. (3) Akar tanaman berfungsi mengikat butiran tanah. (4) Tanpa akar, tanah mudah terkikis air hujan. (5) Cara ini terbukti memperlambat erosi.",
+        question: "Susunan kalimat yang tepat agar menjadi paragraf padu adalah ….",
+        options: {
+          A: "(2)–(3)–(4)–(1)–(5)",
+          B: "(2)–(4)–(1)–(3)–(5)",
+          C: "(3)–(4)–(2)–(1)–(5)",
+          D: "(2)–(4)–(3)–(1)–(5)",
+          E: "(2)–(4)–(3)–(5)–(1)"
+        },
+        answer: "D"
+      },
+      {
+        id: 131, section: 3,
+        stimulus: "Sebuah restoran menaikkan harga menu sebesar 10 persen, tetapi jumlah pengunjungnya tidak berkurang. Pemiliknya menyimpulkan bahwa pelanggan tidak peka terhadap harga. Padahal, restoran itu satu-satunya di kawasan wisata tersebut.",
+        question: "Kelemahan simpulan pemilik restoran dalam paragraf tersebut adalah ….",
+        options: {
+          A: "menggunakan data dari terlalu banyak restoran",
+          B: "tidak menyebutkan besarnya kenaikan harga",
+          C: "menganggap pelanggan peka terhadap harga",
+          D: "tidak mempertimbangkan bahwa ketiadaan pesaing dapat menjadi alasan pengunjung tetap datang",
+          E: "tidak menanyakan pendapat para karyawan"
+        },
+        answer: "D"
+      },
+      {
+        id: 132, section: 3,
+        stimulus: "Penjualan es krim dan jumlah kasus tenggelam di pantai sama-sama meningkat pada bulan Desember. Seseorang menyimpulkan bahwa es krim menyebabkan orang tenggelam.",
+        question: "Kesalahan penalaran pada simpulan tersebut adalah ….",
+        options: {
+          A: "menggunakan data yang terlalu sedikit dari satu kota",
+          B: "menyamakan hubungan beriringan dengan hubungan sebab-akibat tanpa memperhitungkan faktor ketiga, yaitu musim liburan",
+          C: "menyerang pribadi orang yang menjual es krim",
+          D: "menyimpulkan sesuatu dari satu contoh tunggal",
+          E: "mengalihkan pokok persoalan ke hal lain"
+        },
+        answer: "B"
+      },
+      {
+        id: 133, section: 3,
+        stimulus: "Premis 1: Semua pengurus organisasi memiliki kartu anggota.\nPremis 2: Rudi tidak memiliki kartu anggota.",
+        question: "Simpulan yang logis dari kedua premis tersebut adalah ….",
+        options: {
+          A: "Rudi adalah anggota biasa organisasi.",
+          B: "Rudi akan segera menjadi pengurus organisasi.",
+          C: "Semua pemegang kartu anggota adalah pengurus.",
+          D: "Rudi pernah menjadi pengurus organisasi.",
+          E: "Rudi bukan pengurus organisasi."
+        },
+        answer: "E"
+      },
+      {
+        id: 134, section: 3,
+        stimulus: "Premis 1: Sebagian pelajar peserta olimpiade adalah anggota klub sains.\nPremis 2: Semua anggota klub sains rajin membaca.",
+        question: "Simpulan yang pasti benar dari kedua premis tersebut adalah ….",
+        options: {
+          A: "Semua pelajar peserta olimpiade rajin membaca.",
+          B: "Sebagian pelajar peserta olimpiade rajin membaca.",
+          C: "Semua orang yang rajin membaca adalah anggota klub sains.",
+          D: "Pelajar yang tidak ikut olimpiade tidak rajin membaca.",
+          E: "Sebagian anggota klub sains tidak ikut olimpiade."
+        },
+        answer: "B"
+      },
+      {
+        id: 135, section: 3,
+        stimulus: "Persentase rumah tangga yang memilah sampah: 22% (2019), 35% (2021), dan 48% (2023). Pada periode yang sama, jumlah tempat sampah terpilah di ruang publik bertambah dua kali lipat.",
+        question: "Pernyataan yang paling dapat dibenarkan berdasarkan data tersebut adalah ….",
+        options: {
+          A: "Penambahan tempat sampah terpilah pasti menjadi satu-satunya penyebab peningkatan pemilahan.",
+          B: "Pada 2023, seluruh rumah tangga telah memilah sampah.",
+          C: "Peningkatan pemilahan sampah terjadi hanya antara 2019 dan 2021.",
+          D: "Fasilitas pemilahan tidak berpengaruh pada perilaku rumah tangga.",
+          E: "Persentase rumah tangga yang memilah sampah meningkat seiring bertambahnya fasilitas pemilahan, tetapi hubungan sebab-akibatnya belum dapat dipastikan."
+        },
+        answer: "E"
+      },
+      {
+        id: 136, section: 3,
+        stimulus: "Dari 200 siswa kelas XII sebuah sekolah, 120 siswa mengikuti bimbingan belajar dan 80 siswa tidak. Rata-rata nilai tryout siswa peserta bimbingan belajar adalah 72, sedangkan siswa nonpeserta 68. Kepala sekolah menyimpulkan bahwa bimbingan belajar meningkatkan nilai siswa.",
+        question: "Informasi tambahan yang paling diperlukan untuk menilai simpulan kepala sekolah adalah ….",
+        options: {
+          A: "jumlah guru yang mengajar di sekolah itu",
+          B: "biaya bimbingan belajar di kota lain",
+          C: "perbandingan kemampuan awal kedua kelompok siswa sebelum bimbingan belajar",
+          D: "luas ruang kelas yang tersedia",
+          E: "jumlah siswa kelas XI"
+        },
+        answer: "C"
+      },
+      {
+        id: 137, section: 3,
+        stimulus: "Pemerintah daerah menaikkan retribusi parkir agar warga beralih ke angkutan umum.",
+        question: "Asumsi yang mendasari kebijakan tersebut adalah ….",
+        options: {
+          A: "tarif parkir yang tinggi akan disukai oleh semua warga",
+          B: "tersedia angkutan umum yang memadai sebagai alternatif bagi pengguna kendaraan pribadi",
+          C: "semua warga memiliki kendaraan pribadi",
+          D: "angkutan umum selalu lebih murah daripada parkir",
+          E: "pemerintah daerah tidak memerlukan pendapatan retribusi"
+        },
+        answer: "B"
+      },
+      {
+        id: 138, section: 3,
+        stimulus: "Pernyataan 1: Pesawat yang tidak lulus uji keselamatan tidak boleh terbang.\nPernyataan 2: Pesawat X tidak boleh terbang.",
+        question: "Berdasarkan kedua pernyataan tersebut, kesimpulan yang paling tepat adalah ….",
+        options: {
+          A: "Pesawat X pasti tidak lulus uji keselamatan.",
+          B: "Pesawat X belum tentu tidak lulus uji keselamatan karena larangan terbang dapat disebabkan oleh alasan lain.",
+          C: "Pesawat X pasti lulus uji keselamatan.",
+          D: "Semua pesawat yang tidak boleh terbang tidak lulus uji.",
+          E: "Pesawat X boleh terbang setelah diperiksa ulang."
+        },
+        answer: "B"
+      },
+      {
+        id: 139, section: 3,
+        stimulus: "Seorang penulis mengutip survei kepuasan terhadap 50 pelanggan di satu kafe, lalu menyimpulkan bahwa semua orang Indonesia menyukai kopi susu.",
+        question: "Kesalahan penalaran pada paragraf tersebut adalah ….",
+        options: {
+          A: "lereng licin",
+          B: "generalisasi tergesa-gesa",
+          C: "serangan terhadap pribadi",
+          D: "dilema semu",
+          E: "pengalihan isu"
+        },
+        answer: "B"
+      },
+      {
+        id: 140, section: 3,
+        stimulus: "“Jika siswa diizinkan membawa ponsel ke sekolah, besok mereka akan mengabaikan pelajaran, lalu nilai mereka anjlok, lalu sekolah kehilangan reputasi.”",
+        question: "Kesalahan penalaran yang tampak pada pernyataan tersebut adalah ….",
+        options: {
+          A: "lereng licin (rangkaian akibat yang dibesar-besarkan tanpa bukti)",
+          B: "generalisasi tergesa-gesa",
+          C: "serangan terhadap pribadi",
+          D: "penalaran berdasarkan kebetulan",
+          E: "pengalihan isu"
+        },
+        answer: "A"
+      },
+      {
+        id: 141, section: 3,
+        stimulus: "Hasil analisa data menunjukkan bahwa kualitas air sungai menurun. Peneliti merekomendasikan agar pemerintah segera mengambil tindakan.",
+        question: "Perbaikan yang tepat untuk kata tidak baku pada paragraf tersebut adalah ….",
+        options: {
+          A: "sungai menjadi sungei",
+          B: "pemerintah menjadi pemerentah",
+          C: "analisa menjadi analisis",
+          D: "menunjukkan menjadi menunjukan",
+          E: "segera menjadi sagera"
+        },
+        answer: "C"
+      },
+      {
+        id: 142, section: 3,
+        question: "Kalimat pembuka yang paling menarik dan relevan untuk esai tentang literasi finansial remaja adalah ….",
+        options: {
+          A: "Literasi finansial adalah ilmu yang sangat penting.",
+          B: "Uang adalah segalanya bagi remaja.",
+          C: "Remaja sekarang sangat boros dan tidak tahu aturan.",
+          D: "Menurut kamus, literasi berarti kemampuan membaca dan menulis.",
+          E: "Banyak remaja mampu membayar belanjaan dengan sekali sentuh di ponsel, tetapi belum tentu mampu mengelola uang sakunya."
+        },
+        answer: "E"
+      },
+      {
+        id: 143, section: 3,
+        stimulus: "Di banyak kota, pedagang kaki lima dianggap mengganggu ketertiban. Padahal, mereka menyediakan makanan murah bagi pekerja berpenghasilan rendah dan membuka lapangan kerja bagi ribuan orang. Penataan yang melibatkan pedagang, bukan penggusuran, terbukti lebih berkelanjutan.",
+        question: "Judul yang paling tepat untuk paragraf tersebut adalah ….",
+        options: {
+          A: "Pedagang Kaki Lima, Penyebab Kemacetan Kota",
+          B: "Murahnya Makanan di Kota Besar",
+          C: "Penggusuran sebagai Solusi Ketertiban Kota",
+          D: "Penataan, Bukan Penggusuran: Jalan Tengah bagi Pedagang Kaki Lima",
+          E: "Lapangan Kerja di Sektor Informal"
+        },
+        answer: "D"
+      },
+      {
+        id: 144, section: 3,
+        question: "Alasan yang paling kuat untuk mendukung usulan “Perpustakaan sekolah perlu dibuka sampai sore” adalah ….",
+        options: {
+          A: "Perpustakaan sekolah memiliki banyak koleksi buku.",
+          B: "Sekolah lain sudah membuka perpustakaan sampai sore.",
+          C: "Banyak siswa tidak memiliki ruang belajar yang tenang di rumah dan baru dapat membaca setelah jam pelajaran usai.",
+          D: "Siswa pada umumnya menyukai kegiatan membaca.",
+          E: "Petugas perpustakaan bersedia bekerja lebih lama."
+        },
+        answer: "C"
+      },
+      {
+        id: 145, section: 3,
+        question: "Pernyataan yang paling melemahkan klaim “Sepeda motor listrik akan menurunkan polusi udara kota” adalah ….",
+        options: {
+          A: "Harga sepeda motor listrik masih lebih mahal daripada sepeda motor biasa.",
+          B: "Sepeda motor listrik lebih senyap daripada sepeda motor biasa.",
+          C: "Baterai sepeda motor listrik dapat diisi di rumah.",
+          D: "Sebagian besar listrik untuk mengisi baterai masih dihasilkan oleh pembangkit batu bara di sekitar kota.",
+          E: "Banyak pengendara menyukai sepeda motor listrik."
+        },
+        answer: "D"
+      },
+      {
+        id: 146, section: 3,
+        question: "Sumber yang paling kredibel untuk menulis laporan tentang angka kemiskinan adalah ….",
+        options: {
+          A: "unggahan viral di media sosial",
+          B: "opini tokoh terkenal di kolom komentar",
+          C: "blog pribadi yang memiliki banyak pengikut",
+          D: "pesan berantai di grup keluarga",
+          E: "publikasi lembaga statistik resmi yang mencantumkan metodologi pengumpulan data"
+        },
+        answer: "E"
+      },
+      {
+        id: 147, section: 3,
+        question: "Rumusan tujuan penelitian yang paling tepat untuk judul “Pengaruh Penggunaan Gawai terhadap Prestasi Belajar Siswa SMA” adalah ….",
+        options: {
+          A: "Mengetahui apakah gawai itu baik atau buruk.",
+          B: "Mengetahui pengaruh durasi penggunaan gawai terhadap prestasi belajar siswa SMA.",
+          C: "Membuktikan bahwa gawai merusak prestasi siswa.",
+          D: "Membuat siswa tidak lagi menggunakan gawai.",
+          E: "Menjelaskan sejarah perkembangan gawai."
+        },
+        answer: "B"
+      },
+      {
+        id: 148, section: 3, lockOptionOrder: true,
+        stimulus: "(1) Banjir tahunan di kawasan itu disebabkan oleh pendangkalan sungai. (2) Penyempitan sungai juga terjadi akibat bangunan liar di bantaran. (3) Para warga-warga setempat sebenarnya sudah sering mengeluh. (4) Pemerintah daerah berencana menormalisasi sungai tahun depan. (5) Normalisasi diharapkan dapat mengurangi genangan.",
+        question: "Kalimat yang perlu disunting karena mengandung pemborosan kata adalah kalimat nomor ….",
+        options: {
+          A: "(1)",
+          B: "(2)",
+          C: "(3)",
+          D: "(4)",
+          E: "(5)"
+        },
+        answer: "C"
+      },
+      {
+        id: 149, section: 3,
+        question: "Kalimat yang merupakan opini adalah ….",
+        options: {
+          A: "Membaca buku cetak jauh lebih menyenangkan daripada membaca di layar.",
+          B: "Buku cetak dicetak di atas kertas.",
+          C: "Sebagian orang membaca melalui layar ponsel.",
+          D: "Perpustakaan menyediakan buku cetak dan buku elektronik.",
+          E: "Layar ponsel memancarkan cahaya."
+        },
+        answer: "A"
+      },
+      {
+        id: 150, section: 3,
+        question: "Esai argumentatif dinilai berkualitas jika ….",
+        options: {
+          A: "panjang esai melebihi esai lain dengan banyak kutipan tokoh terkenal",
+          B: "pernyataannya didukung bukti yang relevan dan alasannya mengarah secara logis pada kesimpulan",
+          C: "memakai bahasa yang indah dan kata-kata yang sulit",
+          D: "pendapatnya sama dengan pendapat pembaca",
+          E: "diunggah di banyak platform media sosial"
+        },
+        answer: "B"
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE HELPERS
+    // =========================================================================
+
+    const STORAGE_KEY = "utbk_bindo_hots_wrong_ids_v1";
+
+    let state = {
+      screen: "home", // 'home' | 'quiz' | 'result'
+      packageId: "all",
+      packageTitle: "Simulasi Penuh (150 Soal)",
+      feedbackMode: "instant", // 'instant' | 'exam'
+      useTimer: false,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+
+      activeItems: [], // Array of prepared question objects for current session
+      currentIndex: 0,
+      userAnswers: {}, // { [seqIndex]: 'A'|'B'|'C'|'D'|'E' }
+      flagged: {},     // { [seqIndex]: true }
+
+      timerInterval: null,
+      secondsRemaining: 0,
+      startTimeMs: 0,
+      elapsedSeconds: 0,
+      passageCollapsed: false,
+      reviewFilter: "all"
+    };
+
+    function getSavedWrongIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveWrongIds(ids) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function updateWrongCounterUI() {
+      const wrongIds = getSavedWrongIds();
+      const count = wrongIds.length;
+      const counterEl = document.getElementById("saved-wrong-count");
+      const badgeBtnEl = document.getElementById("wrong-badge-btn");
+      const btnWrong = document.getElementById("btn-start-wrong");
+
+      if (counterEl) counterEl.textContent = count;
+      if (badgeBtnEl) badgeBtnEl.textContent = `${count} Soal →`;
+      if (btnWrong) btnWrong.disabled = count === 0;
+    }
+
+    // =========================================================================
+    // 3. CUSTOM DIALOG MODAL (NO alert() OR confirm())
+    // =========================================================================
+
+    let dialogConfirmCallback = null;
+
+    function openDialog({ title, message, confirmText = "Ya, Lanjutkan", showCancel = true, isDanger = false, onConfirm = null }) {
+      const modal = document.getElementById("dialog-modal");
+      const titleEl = document.getElementById("dialog-title");
+      const msgEl = document.getElementById("dialog-message");
+      const cancelBtn = document.getElementById("dialog-cancel-btn");
+      const confirmBtn = document.getElementById("dialog-confirm-btn");
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      confirmBtn.textContent = confirmText;
+
+      if (isDanger) {
+        confirmBtn.className = "px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition";
+      } else {
+        confirmBtn.className = "px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition";
+      }
+
+      if (showCancel) {
+        cancelBtn.classList.remove("hidden");
+      } else {
+        cancelBtn.classList.add("hidden");
+      }
+
+      dialogConfirmCallback = onConfirm;
+      modal.classList.remove("hidden");
+    }
+
+    function closeDialog() {
+      document.getElementById("dialog-modal").classList.add("hidden");
+      dialogConfirmCallback = null;
+    }
+
+    document.getElementById("dialog-confirm-btn").addEventListener("click", () => {
+      const cb = dialogConfirmCallback;
+      closeDialog();
+      if (typeof cb === "function") cb();
+    });
+
+    // =========================================================================
+    // 4. QUIZ INITIALIZATION & SHUFFLING UTILITIES
+    // =========================================================================
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestionItem(rawQuestion, shouldShuffleOptions) {
+      const letters = ["A", "B", "C", "D", "E"];
+      let orderedLetters = [...letters];
+
+      if (shouldShuffleOptions && !rawQuestion.lockOptionOrder) {
+        orderedLetters = shuffleArray(letters);
+      }
+
+      const mappedOptions = {};
+      let newCorrectAnswer = rawQuestion.answer;
+
+      letters.forEach((displayLetter, idx) => {
+        const origLetter = orderedLetters[idx];
+        mappedOptions[displayLetter] = rawQuestion.options[origLetter];
+        if (origLetter === rawQuestion.answer) {
+          newCorrectAnswer = displayLetter;
+        }
+      });
+
+      return {
+        ...rawQuestion,
+        displayOptions: mappedOptions,
+        displayAnswer: newCorrectAnswer
+      };
+    }
+
+    function startQuiz(packageId, startAtOrigId = null) {
+      // Read settings from UI
+      const feedbackRadio = document.querySelector('input[name="feedbackMode"]:checked');
+      state.feedbackMode = feedbackRadio ? feedbackRadio.value : "instant";
+      state.useTimer = document.getElementById("opt-timer").checked;
+      state.shuffleQuestions = document.getElementById("opt-shuffle-questions").checked;
+      state.shuffleOptions = document.getElementById("opt-shuffle-options").checked;
+      state.packageId = packageId;
+
+      let selectedRaw = [];
+      if (packageId === "all") {
+        selectedRaw = [...QUESTIONS];
+        state.packageTitle = "Simulasi Penuh (150 Soal)";
+      } else if (packageId === "part1") {
+        selectedRaw = QUESTIONS.filter(q => q.section === 1);
+        state.packageTitle = "Bagian I — Teks Bacaan (Nomor 1–50)";
+      } else if (packageId === "part2") {
+        selectedRaw = QUESTIONS.filter(q => q.section === 2);
+        state.packageTitle = "Bagian II — Kaidah Kebahasaan (Nomor 51–100)";
+      } else if (packageId === "part3") {
+        selectedRaw = QUESTIONS.filter(q => q.section === 3);
+        state.packageTitle = "Bagian III — Paragraf & Penalaran (Nomor 101–150)";
+      } else if (packageId === "random20") {
+        selectedRaw = shuffleArray(QUESTIONS).slice(0, 20);
+        state.packageTitle = "Latihan Kilat Acak (20 Soal)";
+      } else if (packageId === "wrong") {
+        const wrongIds = getSavedWrongIds();
+        selectedRaw = QUESTIONS.filter(q => wrongIds.includes(q.id));
+        if (selectedRaw.length === 0) {
+          openDialog({
+            title: "Belum Ada Soal Salah",
+            message: "Saat ini belum ada riwayat soal yang salah. Silakan kerjakan salah satu paket latihan terlebih dahulu.",
+            confirmText: "Mengerti",
+            showCancel: false
+          });
+          return;
+        }
+        state.packageTitle = `Latihan Ulang Soal Salah (${selectedRaw.length} Soal)`;
+      }
+
+      if (state.shuffleQuestions && packageId !== "random20" && !startAtOrigId) {
+        selectedRaw = shuffleArray(selectedRaw);
+      }
+
+      state.activeItems = selectedRaw.map(q => prepareQuestionItem(q, state.shuffleOptions));
+      state.userAnswers = {};
+      state.flagged = {};
+      state.currentIndex = 0;
+
+      if (startAtOrigId !== null) {
+        const foundIdx = state.activeItems.findIndex(item => item.id === startAtOrigId);
+        if (foundIdx !== -1) state.currentIndex = foundIdx;
+      }
+
+      // Setup Timer
+      stopTimer();
+      state.startTimeMs = Date.now();
+      const timerBadge = document.getElementById("timer-badge");
+      if (state.useTimer) {
+        state.secondsRemaining = state.activeItems.length * 90; // 1.5 minutes per question
+        timerBadge.classList.remove("hidden");
+        timerBadge.classList.add("flex");
+        updateTimerDisplay();
+        state.timerInterval = setInterval(() => {
+          state.secondsRemaining--;
+          updateTimerDisplay();
+          if (state.secondsRemaining <= 0) {
+            stopTimer();
+            finishQuiz(true);
+          }
+        }, 1000);
+      } else {
+        timerBadge.classList.add("hidden");
+        timerBadge.classList.remove("flex");
+      }
+
+      switchScreen("quiz");
+      renderCurrentQuestion();
+      renderNavigator();
+    }
+
+    function startAtSpecificNumber() {
+      const input = document.getElementById("jump-number-input");
+      const num = parseInt(input.value, 10);
+      if (isNaN(num) || num < 1 || num > 150) {
+        openDialog({
+          title: "Nomor Tidak Valid",
+          message: "Masukkan nomor soal antara 1 sampai 150.",
+          confirmText: "OK",
+          showCancel: false
+        });
+        return;
+      }
+      // Temporarily disable question shuffling when jumping to a specific number
+      document.getElementById("opt-shuffle-questions").checked = false;
+      startQuiz("all", num);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const total = Math.max(0, state.secondsRemaining);
+      const hrs = Math.floor(total / 3600);
+      const mins = Math.floor((total % 3600) / 60);
+      const secs = total % 60;
+      const pad = n => String(n).padStart(2, "0");
+      const text = hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+      document.getElementById("timer-display").textContent = text;
+    }
+
+    function switchScreen(screenName) {
+      state.screen = screenName;
+      document.getElementById("view-home").classList.toggle("hidden", screenName !== "home");
+      document.getElementById("view-quiz").classList.toggle("hidden", screenName !== "quiz");
+      document.getElementById("view-result").classList.toggle("hidden", screenName !== "result");
+
+      const headerControls = document.getElementById("quiz-header-controls");
+      if (screenName === "quiz") {
+        headerControls.classList.remove("hidden");
+        headerControls.classList.add("flex");
+      } else {
+        headerControls.classList.add("hidden");
+        headerControls.classList.remove("flex");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function requestGoHome() {
+      if (state.screen === "quiz") {
+        openDialog({
+          title: "Keluar dari Kuis?",
+          message: "Progres pengerjaan sesi ini belum dinilai dan akan hilang jika Anda kembali ke menu utama.",
+          confirmText: "Keluar ke Menu",
+          isDanger: true,
+          onConfirm: () => {
+            stopTimer();
+            goHome();
+          }
+        });
+      } else {
+        goHome();
+      }
+    }
+
+    function goHome() {
+      stopTimer();
+      updateWrongCounterUI();
+      switchScreen("home");
+    }
+
+    function confirmClearHistory() {
+      openDialog({
+        title: "Hapus Riwayat Soal Salah?",
+        message: "Semua catatan soal yang pernah keliru dijawab akan dihapus dari penyimpanan peramban.",
+        confirmText: "Hapus Riwayat",
+        isDanger: true,
+        onConfirm: () => {
+          saveWrongIds([]);
+          updateWrongCounterUI();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. RENDERING ACTIVE QUESTION & NAVIGATOR
+    // =========================================================================
+
+    function getSectionLabel(sectionNum) {
+      if (sectionNum === 1) return "Bagian I — Teks Bacaan";
+      if (sectionNum === 2) return "Bagian II — Kaidah Kebahasaan";
+      return "Bagian III — Paragraf & Penalaran";
+    }
+
+    function renderCurrentQuestion() {
+      const idx = state.currentIndex;
+      const item = state.activeItems[idx];
+      if (!item) return;
+
+      // Update Top Badges & Progress
+      document.getElementById("quiz-section-badge").textContent = getSectionLabel(item.section);
+      document.getElementById("quiz-mode-badge").textContent =
+        state.feedbackMode === "instant" ? "Mode Latihan (Cek Langsung)" : "Mode Ujian UTBK";
+
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const totalCount = state.activeItems.length;
+      document.getElementById("answered-counter").textContent = answeredCount;
+      document.getElementById("total-counter").textContent = totalCount;
+      document.getElementById("quiz-progress-bar").style.width = `${Math.round((answeredCount / totalCount) * 100)}%`;
+
+      // Passage Handling (Bagian I)
+      const passageContainer = document.getElementById("passage-container");
+      if (item.passageId && PASSAGES[item.passageId]) {
+        const passage = PASSAGES[item.passageId];
+        passageContainer.classList.remove("hidden");
+        document.getElementById("passage-title").textContent = passage.title;
+        const bodyEl = document.getElementById("passage-body");
+        bodyEl.innerHTML = passage.paragraphs
+          .map(p => `<p class="indent-6 text-justify">${escapeHtml(p)}</p>`)
+          .join("");
+        bodyEl.classList.toggle("hidden", state.passageCollapsed);
+        document.getElementById("passage-toggle-btn").textContent =
+          state.passageCollapsed ? "Tampilkan Teks" : "Sembunyikan Teks";
+      } else {
+        passageContainer.classList.add("hidden");
+      }
+
+      // Question Badges
+      document.getElementById("question-seq-badge").textContent = `Soal ${idx + 1} dari ${totalCount}`;
+      document.getElementById("question-orig-badge").textContent = `(Nomor Naskah: #${item.id})`;
+
+      // Flag button appearance
+      const isFlagged = !!state.flagged[idx];
+      const flagBtn = document.getElementById("btn-flag-question");
+      const flagText = document.getElementById("flag-btn-text");
+      if (isFlagged) {
+        flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-500 bg-amber-400 text-amber-950 text-xs font-bold transition";
+        flagText.textContent = "Ditandai Ragu";
+      } else {
+        flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition";
+        flagText.textContent = "Ragu-ragu";
+      }
+
+      // Stimulus Handling (Bagian III)
+      const stimEl = document.getElementById("stimulus-container");
+      if (item.stimulus) {
+        stimEl.classList.remove("hidden");
+        stimEl.textContent = item.stimulus;
+      } else {
+        stimEl.classList.add("hidden");
+      }
+
+      // Question Stem
+      document.getElementById("question-text").textContent = `${item.id}. ${item.question}`;
+
+      // Options Rendering
+      const optionsContainer = document.getElementById("options-container");
+      const chosen = state.userAnswers[idx];
+      const showInstant = state.feedbackMode === "instant" && !!chosen;
+
+      optionsContainer.innerHTML = ["A", "B", "C", "D", "E"].map(letter => {
+        const optText = item.displayOptions[letter];
+        const isSelected = chosen === letter;
+        const isCorrect = item.displayAnswer === letter;
+
+        let cardClass = "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/30 text-slate-800";
+        let circleClass = "bg-slate-100 text-slate-700 border-slate-300";
+
+        if (showInstant) {
+          if (isCorrect) {
+            cardClass = "border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500";
+            circleClass = "bg-emerald-600 text-white border-emerald-600";
+          } else if (isSelected && !isCorrect) {
+            cardClass = "border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500";
+            circleClass = "bg-rose-600 text-white border-rose-600";
+          } else {
+            cardClass = "border-slate-200 bg-slate-50/60 text-slate-500";
+          }
+        } else if (isSelected) {
+          cardClass = "border-indigo-600 bg-indigo-50/70 text-indigo-950 ring-1 ring-indigo-600";
+          circleClass = "bg-indigo-600 text-white border-indigo-600";
+        }
+
+        return `
+          <button type="button" onclick="selectOption('${letter}')"
+            class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3.5 group ${cardClass}">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg border flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 mt-0.5 transition ${circleClass}">
+              ${letter}
+            </span>
+            <span class="text-sm sm:text-base leading-relaxed flex-1">${escapeHtml(optText)}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Instant Feedback Banner
+      const fbBox = document.getElementById("instant-feedback-box");
+      if (showInstant) {
+        fbBox.classList.remove("hidden");
+        const isUserRight = chosen === item.displayAnswer;
+        if (isUserRight) {
+          fbBox.className = "p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm space-y-1";
+          document.getElementById("instant-feedback-title").textContent = "✓ Jawaban Anda Tepat!";
+          document.getElementById("instant-feedback-detail").textContent =
+            `Kunci jawaban yang benar adalah ${item.displayAnswer}.`;
+        } else {
+          fbBox.className = "p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-sm space-y-1";
+          document.getElementById("instant-feedback-title").textContent = "✕ Jawaban Belum Tepat";
+          document.getElementById("instant-feedback-detail").textContent =
+            `Anda memilih ${chosen}. Kunci jawaban yang benar adalah ${item.displayAnswer}: "${item.displayOptions[item.displayAnswer]}"`;
+        }
+      } else {
+        fbBox.classList.add("hidden");
+      }
+
+      // Prev / Next buttons
+      document.getElementById("btn-prev").disabled = idx === 0;
+      const isLast = idx === totalCount - 1;
+      document.getElementById("btn-next-text").textContent = isLast ? "Selesai & Nilai" : "Selanjutnya";
+    }
+
+    function selectOption(letter) {
+      state.userAnswers[state.currentIndex] = letter;
+      renderCurrentQuestion();
+      renderNavigator();
+    }
+
+    function clearCurrentAnswer() {
+      delete state.userAnswers[state.currentIndex];
+      renderCurrentQuestion();
+      renderNavigator();
+    }
+
+    function toggleFlagCurrent() {
+      const idx = state.currentIndex;
+      if (state.flagged[idx]) {
+        delete state.flagged[idx];
+      } else {
+        state.flagged[idx] = true;
+      }
+      renderCurrentQuestion();
+      renderNavigator();
+    }
+
+    function togglePassageBody() {
+      state.passageCollapsed = !state.passageCollapsed;
+      const bodyEl = document.getElementById("passage-body");
+      bodyEl.classList.toggle("hidden", state.passageCollapsed);
+      document.getElementById("passage-toggle-btn").textContent =
+        state.passageCollapsed ? "Tampilkan Teks" : "Sembunyikan Teks";
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+        renderNavigator();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.activeItems.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+        renderNavigator();
+      } else {
+        confirmFinishQuiz();
+      }
+    }
+
+    function jumpToIndex(idx) {
+      state.currentIndex = idx;
+      renderCurrentQuestion();
+      renderNavigator();
+      document.getElementById("mobile-nav-modal").classList.add("hidden");
+    }
+
+    function renderNavigator() {
+      const filter = document.getElementById("nav-filter-desktop")?.value || "all";
+      const desktopGrid = document.getElementById("navigator-grid-desktop");
+      const mobileGrid = document.getElementById("navigator-grid-mobile");
+
+      const buildButtons = (applyFilter) => {
+        return state.activeItems.map((item, idx) => {
+          const answered = !!state.userAnswers[idx];
+          const flagged = !!state.flagged[idx];
+          const isCurrent = idx === state.currentIndex;
+
+          if (applyFilter) {
+            if (filter === "unanswered" && answered) return "";
+            if (filter === "flagged" && !flagged) return "";
+          }
+
+          let btnClass = "bg-white border-slate-300 text-slate-700 hover:bg-slate-100";
+          if (state.feedbackMode === "instant" && answered) {
+            const isRight = state.userAnswers[idx] === item.displayAnswer;
+            btnClass = isRight
+              ? "bg-emerald-600 border-emerald-600 text-white"
+              : "bg-rose-600 border-rose-600 text-white";
+          } else if (flagged) {
+            btnClass = "bg-amber-400 border-amber-500 text-amber-950 font-bold";
+          } else if (answered) {
+            btnClass = "bg-indigo-600 border-indigo-600 text-white";
+          }
+
+          const ringClass = isCurrent ? "ring-2 ring-offset-1 ring-slate-900 font-extrabold" : "";
+
+          return `
+            <button type="button" onclick="jumpToIndex(${idx})"
+              title="Soal ${idx + 1} (Naskah #${item.id})"
+              class="h-9 rounded-lg border text-xs font-semibold transition flex items-center justify-center ${btnClass} ${ringClass}">
+              ${idx + 1}
+            </button>
+          `;
+        }).join("");
+      };
+
+      if (desktopGrid) desktopGrid.innerHTML = buildButtons(true);
+      if (mobileGrid) mobileGrid.innerHTML = buildButtons(false);
+    }
+
+    function toggleNavigatorModal() {
+      const modal = document.getElementById("mobile-nav-modal");
+      modal.classList.toggle("hidden");
+      if (!modal.classList.contains("hidden")) {
+        renderNavigator();
+      }
+    }
+
+    // =========================================================================
+    // 6. FINISHING QUIZ, SCORING & REVIEW
+    // =========================================================================
+
+    function confirmFinishQuiz() {
+      const total = state.activeItems.length;
+      const answered = Object.keys(state.userAnswers).length;
+      const unanswered = total - answered;
+
+      const msg = unanswered > 0
+        ? `Anda baru menjawab ${answered} dari ${total} soal (${unanswered} soal masih kosong). Selesaikan dan lihat nilai sekarang?`
+        : `Semua ${total} soal telah dijawab. Selesaikan kuis dan lihat hasil evaluasi sekarang?`;
+
+      openDialog({
+        title: "Selesaikan Kuis?",
+        message: msg,
+        confirmText: "Ya, Lihat Nilai",
+        onConfirm: () => finishQuiz(false)
+      });
+    }
+
+    function finishQuiz(isTimeout = false) {
+      stopTimer();
+      state.elapsedSeconds = Math.max(1, Math.round((Date.now() - state.startTimeMs) / 1000));
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      const sectionStats = {
+        1: { label: "Bagian I: Teks Bacaan", total: 0, correct: 0 },
+        2: { label: "Bagian II: Kaidah Kebahasaan", total: 0, correct: 0 },
+        3: { label: "Bagian III: Paragraf & Penalaran", total: 0, correct: 0 }
+      };
+
+      const savedWrongSet = new Set(getSavedWrongIds());
+      const currentWrongOrigIds = [];
+
+      state.activeItems.forEach((item, idx) => {
+        const chosen = state.userAnswers[idx];
+        sectionStats[item.section].total++;
+
+        if (!chosen) {
+          unanswered++;
+        } else if (chosen === item.displayAnswer) {
+          correct++;
+          sectionStats[item.section].correct++;
+          savedWrongSet.delete(item.id);
+        } else {
+          wrong++;
+          savedWrongSet.add(item.id);
+          currentWrongOrigIds.push(item.id);
+        }
+      });
+
+      saveWrongIds(Array.from(savedWrongSet));
+      updateWrongCounterUI();
+
+      const total = state.activeItems.length;
+      const percent = Math.round((correct / total) * 100);
+      const utbkScore = Math.round((correct / total) * 1000);
+
+      // Format elapsed time
+      const mins = Math.floor(state.elapsedSeconds / 60);
+      const secs = state.elapsedSeconds % 60;
+      const timeStr = `${mins} menit ${secs} detik`;
+
+      document.getElementById("result-title").textContent = state.packageTitle;
+      document.getElementById("result-subtitle").textContent = isTimeout
+        ? `Waktu habis! Durasi pengerjaan: ${timeStr}`
+        : `Selesai dikerjakan dalam ${timeStr}`;
+
+      document.getElementById("result-utbk-score").textContent = utbkScore;
+      document.getElementById("result-percent").textContent = `${percent}%`;
+      document.getElementById("stat-correct").textContent = correct;
+      document.getElementById("stat-wrong").textContent = wrong;
+      document.getElementById("stat-unanswered").textContent = unanswered;
+      document.getElementById("stat-total").textContent = total;
+
+      // Retake wrong button visibility
+      const retakeWrongBtn = document.getElementById("btn-retake-wrong-now");
+      if (currentWrongOrigIds.length > 0) {
+        retakeWrongBtn.classList.remove("hidden");
+        retakeWrongBtn.classList.add("inline-flex");
+        document.getElementById("retake-wrong-now-count").textContent = currentWrongOrigIds.length;
+      } else {
+        retakeWrongBtn.classList.add("hidden");
+        retakeWrongBtn.classList.remove("inline-flex");
+      }
+
+      // Render Section Breakdown
+      const breakdownContainer = document.getElementById("section-breakdown-container");
+      breakdownContainer.innerHTML = [1, 2, 3].map(secId => {
+        const s = sectionStats[secId];
+        if (s.total === 0) {
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 opacity-60">
+              <div class="text-xs font-bold text-slate-600">${s.label}</div>
+              <div class="text-sm text-slate-500 mt-1">Tidak diujikan pada paket ini</div>
+            </div>
+          `;
+        }
+        const secPct = Math.round((s.correct / s.total) * 100);
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">${s.label}</span>
+              <span class="text-xs font-extrabold text-indigo-700">${secPct}%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div class="bg-indigo-600 h-2 rounded-full" style="width: ${secPct}%"></div>
+            </div>
+            <div class="text-xs text-slate-600">Benar <strong>${s.correct}</strong> dari <strong>${s.total}</strong> soal</div>
+          </div>
+        `;
+      }).join("");
+
+      state.reviewFilter = "all";
+      updateReviewFilterButtons();
+      renderReviewList();
+      switchScreen("result");
+    }
+
+    function retakeSameQuiz() {
+      startQuiz(state.packageId);
+    }
+
+    function retakeWrongFromCurrent() {
+      const wrongItems = state.activeItems.filter((item, idx) => {
+        const chosen = state.userAnswers[idx];
+        return chosen && chosen !== item.displayAnswer;
+      });
+      if (wrongItems.length === 0) return;
+
+      const rawWrong = wrongItems.map(w => QUESTIONS.find(q => q.id === w.id)).filter(Boolean);
+      state.packageId = "wrong";
+      state.packageTitle = `Ulangi Soal Salah (${rawWrong.length} Soal)`;
+      state.activeItems = rawWrong.map(q => prepareQuestionItem(q, state.shuffleOptions));
+      state.userAnswers = {};
+      state.flagged = {};
+      state.currentIndex = 0;
+      state.startTimeMs = Date.now();
+
+      stopTimer();
+      document.getElementById("timer-badge").classList.add("hidden");
+      switchScreen("quiz");
+      renderCurrentQuestion();
+      renderNavigator();
+    }
+
+    function filterReview(filterType) {
+      state.reviewFilter = filterType;
+      updateReviewFilterButtons();
+      renderReviewList();
+    }
+
+    function updateReviewFilterButtons() {
+      document.querySelectorAll(".rev-filter-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-rev-filter") === state.reviewFilter;
+        btn.className = isActive
+          ? "rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white"
+          : "rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById("review-list-container");
+      const cards = state.activeItems.map((item, idx) => {
+        const chosen = state.userAnswers[idx];
+        const isCorrect = chosen === item.displayAnswer;
+        const isUnanswered = !chosen;
+
+        if (state.reviewFilter === "wrong" && (isCorrect || isUnanswered)) return "";
+        if (state.reviewFilter === "correct" && !isCorrect) return "";
+        if (state.reviewFilter === "unanswered" && !isUnanswered) return "";
+
+        let statusBadge = "";
+        if (isUnanswered) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">Tidak Dijawab</span>`;
+        } else if (isCorrect) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Benar</span>`;
+        } else {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">✕ Salah (Pilihan Anda: ${chosen})</span>`;
+        }
+
+        const passageHtml = (item.passageId && PASSAGES[item.passageId])
+          ? `<details class="rounded-xl border border-indigo-100 bg-indigo-50/40 p-3.5 text-xs sm:text-sm text-slate-700">
+               <summary class="font-semibold text-indigo-800 cursor-pointer select-none">Lihat ${PASSAGES[item.passageId].title}</summary>
+               <div class="mt-2.5 pt-2.5 border-t border-indigo-100 leading-relaxed space-y-2">
+                 ${PASSAGES[item.passageId].paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+               </div>
+             </details>`
+          : "";
+
+        const stimulusHtml = item.stimulus
+          ? `<div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-slate-400 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(item.stimulus)}</div>`
+          : "";
+
+        const optionsHtml = ["A", "B", "C", "D", "E"].map(letter => {
+          const isKey = letter === item.displayAnswer;
+          const isUser = letter === chosen;
+          let rowClass = "border-slate-200 bg-white text-slate-700";
+          let tag = "";
+
+          if (isKey) {
+            rowClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+            tag = `<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0">Kunci Jawaban</span>`;
+          } else if (isUser && !isKey) {
+            rowClass = "border-rose-400 bg-rose-50 text-rose-900";
+            tag = `<span class="ml-auto text-xs font-bold text-rose-700 shrink-0">Pilihan Anda</span>`;
+          }
+
+          return `
+            <div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${rowClass}">
+              <span class="font-bold shrink-0">${letter}.</span>
+              <span class="flex-1">${escapeHtml(item.displayOptions[letter])}</span>
+              ${tag}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Nomor ${item.id}</span>
+                <span class="text-xs text-slate-500">${getSectionLabel(item.section)}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            ${passageHtml}
+            ${stimulusHtml}
+            <div class="font-semibold text-slate-900 text-sm sm:text-base leading-relaxed">
+              ${item.id}. ${escapeHtml(item.question)}
+            </div>
+            <div class="space-y-2">
+              ${optionsHtml}
+            </div>
+          </article>
+        `;
+      }).filter(Boolean);
+
+      if (cards.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Tidak ada soal pada kategori filter ini.</div>`;
+      } else {
+        container.innerHTML = cards.join("");
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // 7. KEYBOARD SHORTCUTS & INITIALIZATION
+    // =========================================================================
+
+    document.addEventListener("keydown", (e) => {
+      if (state.screen !== "quiz") return;
+      if (!document.getElementById("dialog-modal").classList.contains("hidden")) return;
+
+      const key = e.key.toUpperCase();
+      if (["A", "B", "C", "D", "E"].includes(key)) {
+        selectOption(key);
+      } else if (e.key === "ArrowRight") {
+        nextQuestion();
+      } else if (e.key === "ArrowLeft") {
+        prevQuestion();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateWrongCounterUI();
+    });
+  </script>
+</body>
+</html>

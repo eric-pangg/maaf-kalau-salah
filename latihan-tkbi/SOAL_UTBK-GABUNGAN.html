@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif UTBK — Gabungan Paket 1 & Paket 2 (60 Soal)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather for comfortable reading passages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar for reading passages and question grid */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Subtle fade-in animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- ==================== TOP NAVIGATION HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="goHomeWithConfirm()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm group-hover:bg-brand-700 transition shrink-0">
+            U2
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Kuis UTBK Interaktif</h1>
+            <p id="header-subtitle" class="text-xs text-slate-500 truncate">Gabungan SOAL UTBK 2 & UTBK 2</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Active Quiz Controls (hidden on start screen) -->
+      <div id="header-quiz-controls" class="hidden items-center gap-2 sm:gap-3">
+        <!-- Font size toggle for reading comfort -->
+        <div class="hidden md:flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200" title="Ukuran Teks Bacaan">
+          <button onclick="changeFontSize(-1)" class="px-2 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white rounded-lg transition">A-</button>
+          <span class="text-xs text-slate-400 px-1">|</span>
+          <button onclick="changeFontSize(1)" class="px-2 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white rounded-lg transition">A+</button>
+        </div>
+
+        <!-- Timer Pill -->
+        <div id="timer-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm font-semibold tabular-nums">
+          <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-display">00:00</span>
+        </div>
+
+        <!-- Question Grid Drawer Trigger -->
+        <button onclick="toggleNavModal(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span id="progress-pill">1 / 60</span>
+        </button>
+
+        <!-- Quick Restart Button -->
+        <button onclick="confirmRestart()" title="Ulangi Kuis" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Ulangi</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Progress Bar -->
+    <div id="top-progress-container" class="hidden w-full bg-slate-100 h-1">
+      <div id="top-progress-bar" class="bg-brand-600 h-1 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 flex flex-col">
+
+    <!-- 1. START / CONFIGURATION SCREEN -->
+    <section id="screen-start" class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-in">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-800 px-6 sm:px-10 py-8 sm:py-10 text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-4">
+            <span>Penalaran Umum & Pemahaman Bacaan</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            Bank Soal Interaktif UTBK (Paket Gabungan)
+          </h2>
+          <p class="mt-2.5 text-brand-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Berisi seluruh <strong>60 soal</strong> lengkap dengan teks bacaan asli dari dokumen <strong>SOAL UTBK 2</strong> (30 soal) dan <strong>UTBK 2</strong> (30 soal). Kerjakan berulang kali hingga menguasai seluruh materi.
+          </p>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-6 pt-6 border-t border-white/15">
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold">60</div>
+              <div class="text-xs sm:text-sm text-brand-100">Total Soal</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold">12</div>
+              <div class="text-xs sm:text-sm text-brand-100">Teks Bacaan</div>
+            </div>
+            <div>
+              <div id="best-score-stat" class="text-xl sm:text-2xl font-extrabold">-</div>
+              <div class="text-xs sm:text-sm text-brand-100">Skor Terbaik</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Settings Form -->
+        <div class="p-6 sm:p-10 space-y-7">
+          <!-- Step 1: Select Packet -->
+          <div>
+            <label class="block text-sm font-bold text-slate-900 mb-3">1. Pilih Paket Soal</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" onclick="selectSetting('packet', 'all')" id="opt-packet-all"
+                class="setting-card-packet text-left p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/60 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Gabungan</span>
+                  <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-brand-600 text-white">60 Soal</span>
+                </div>
+                <div class="mt-1.5 font-bold text-slate-900 text-sm sm:text-base">Semua Soal</div>
+                <p class="mt-1 text-xs text-slate-500">Paket 1 + Paket 2 lengkap</p>
+              </button>
+
+              <button type="button" onclick="selectSetting('packet', 'paket1')" id="opt-packet-paket1"
+                class="setting-card-packet text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Paket 1</span>
+                  <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-slate-100 text-slate-700">30 Soal</span>
+                </div>
+                <div class="mt-1.5 font-bold text-slate-900 text-sm sm:text-base">SOAL UTBK 2</div>
+                <p class="mt-1 text-xs text-slate-500">Teks 1–4, Kata Baku, Kalimat Efektif, PUEBI</p>
+              </button>
+
+              <button type="button" onclick="selectSetting('packet', 'paket2')" id="opt-packet-paket2"
+                class="setting-card-packet text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Paket 2</span>
+                  <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-slate-100 text-slate-700">30 Soal</span>
+                </div>
+                <div class="mt-1.5 font-bold text-slate-900 text-sm sm:text-base">UTBK 2</div>
+                <p class="mt-1 text-xs text-slate-500">PBM & PPU: Inti Kalimat, EYD, Kepaduan</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Select Quiz Mode -->
+          <div>
+            <label class="block text-sm font-bold text-slate-900 mb-3">2. Pilih Mode Kuis</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" onclick="selectSetting('mode', 'practice')" id="opt-mode-practice"
+                class="setting-card-mode text-left p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/60 transition">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-900 text-sm sm:text-base">Mode Latihan (Koreksi Langsung)</div>
+                    <p class="text-xs text-slate-500">Langsung tampil kunci jawaban & pembahasan tiap soal.</p>
+                  </div>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectSetting('mode', 'exam')" id="opt-mode-exam"
+                class="setting-card-mode text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-900 text-sm sm:text-base">Mode Simulasi Ujian</div>
+                    <p class="text-xs text-slate-500">Kunci jawaban & skor ditampilkan setelah selesai semua.</p>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Additional Options -->
+          <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-4">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" id="toggle-shuffle-q" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" />
+                <span class="text-sm font-medium text-slate-700">Acak Urutan Soal</span>
+              </label>
+
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" id="toggle-shuffle-opt" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" />
+                <span class="text-sm font-medium text-slate-700">Acak Opsi (A–E)</span>
+              </label>
+
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" id="toggle-timer" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" />
+                <span class="text-sm font-medium text-slate-700">Timer (1 Menit/Soal)</span>
+              </label>
+            </div>
+
+            <button type="button" onclick="startQuiz()"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition flex items-center justify-center gap-2">
+              <span>Mulai Kuis Sekarang</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ACTIVE QUIZ SCREEN -->
+    <section id="screen-quiz" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+      <div id="quiz-layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: READING PASSAGE (Visible only when question has a passage) -->
+        <div id="passage-column" class="lg:col-span-6 lg:sticky lg:top-20">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-600 shrink-0"></span>
+                <h3 id="passage-title" class="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wide truncate">TEKS 1</h3>
+              </div>
+              <button type="button" onclick="togglePassageMobile()" id="btn-toggle-passage"
+                class="lg:hidden text-xs font-semibold text-brand-600 hover:text-brand-800 px-2.5 py-1 rounded-lg bg-brand-50">
+                Sembunyikan Teks
+              </button>
+            </div>
+            <div id="passage-body-wrapper" class="p-5 sm:p-6 max-h-[45vh] lg:max-h-[calc(100vh-11rem)] overflow-y-auto">
+              <div id="passage-content" class="font-serif text-slate-800 text-sm sm:text-[15px] leading-[1.85] space-y-3.5">
+                <!-- Passage text injected dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: QUESTION & OPTIONS -->
+        <div id="question-column" class="lg:col-span-6 space-y-4">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-7 animate-fade-in">
+            <!-- Question Meta Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3.5 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-packet-badge" class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold">
+                  Paket 1 • No. 1
+                </span>
+                <span id="q-category-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">
+                  Gagasan Utama
+                </span>
+              </div>
+
+              <!-- Bookmark / Ragu-ragu button -->
+              <button type="button" onclick="toggleFlag()" id="btn-flag"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-800 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+                <span id="btn-flag-text">Tandai Ragu</span>
+              </button>
+            </div>
+
+            <!-- Question Stem -->
+            <div id="question-stem" class="text-slate-900 font-semibold text-base sm:text-[17px] leading-relaxed mb-5 space-y-2.5">
+              <!-- Question text injected dynamically -->
+            </div>
+
+            <!-- Options Container (A - E) -->
+            <div id="options-container" class="space-y-2.5">
+              <!-- Options injected dynamically -->
+            </div>
+
+            <!-- Instant Feedback Box (Shown in Practice Mode after answering) -->
+            <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border animate-fade-in">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <div id="feedback-icon" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0"></div>
+                  <div>
+                    <div id="feedback-title" class="font-bold text-sm sm:text-base"></div>
+                    <div id="feedback-key-text" class="text-xs sm:text-sm font-medium mt-0.5"></div>
+                  </div>
+                </div>
+                <button type="button" onclick="resetSingleQuestion()" class="text-xs font-semibold underline opacity-80 hover:opacity-100 shrink-0">
+                  Coba Lagi Soal Ini
+                </button>
+              </div>
+              <p id="feedback-explanation" class="mt-3 pt-3 border-t border-current/10 text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 flex items-center justify-between gap-2 shadow-xs">
+            <button type="button" onclick="prevQuestion()" id="btn-prev"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-xs sm:text-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <span id="nav-counter-mobile" class="text-xs font-bold text-slate-500">1 dari 60</span>
+
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="nextQuestion()" id="btn-next"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm transition">
+                <span>Selanjutnya</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button type="button" onclick="confirmFinishQuiz()" id="btn-finish"
+                class="hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                <span>Selesai & Skor</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULTS & REVIEW SCREEN -->
+    <section id="screen-results" class="hidden max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 animate-fade-in">
+      <!-- Score Overview Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-9">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-7 border-b border-slate-100">
+          <div class="text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider mb-2">
+              Hasil Evaluasi Kuis
+            </span>
+            <h2 id="result-headline" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kerja Bagus!</h2>
+            <p id="result-subtext" class="mt-1.5 text-sm sm:text-base text-slate-600">
+              Berikut ringkasan pencapaianmu berdasarkan kunci jawaban resmi.
+            </p>
+          </div>
+
+          <!-- Score Badge -->
+          <div class="flex items-center gap-5 bg-slate-50 px-6 py-4 rounded-2xl border border-slate-200">
+            <div class="text-center">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Nilai Akhir</div>
+              <div id="result-score-num" class="text-4xl sm:text-5xl font-extrabold text-brand-600 tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="h-12 w-px bg-slate-200"></div>
+            <div class="space-y-1 text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-emerald-700 font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span>Benar: <strong id="result-correct">0</strong></span>
+              </div>
+              <div class="flex items-center gap-2 text-rose-700 font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span>Salah: <strong id="result-wrong">0</strong></span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-500 font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                <span>Kosong: <strong id="result-blank">0</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Packet Breakdown -->
+        <div id="packet-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-6 border-b border-slate-100">
+          <!-- Injected dynamically -->
+        </div>
+
+        <!-- Action Buttons to Repeat Quiz -->
+        <div class="pt-6 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+          <button type="button" onclick="restartSameQuiz()"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Ulangi Kuis Ini</span>
+          </button>
+
+          <button type="button" onclick="retryIncorrectOnly()" id="btn-retry-wrong"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span id="btn-retry-wrong-text">Ulangi Soal yang Salah</span>
+          </button>
+
+          <button type="button" onclick="returnToMenu()"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            <span>Pilih Paket / Pengaturan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Answer Key & Discussion Review -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Pembahasan & Kunci Jawaban</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Periksa kembali setiap soal beserta teks bacaannya.</p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+            <button type="button" onclick="filterReview('all')" id="rev-filter-all"
+              class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-xs transition">
+              Semua
+            </button>
+            <button type="button" onclick="filterReview('wrong')" id="rev-filter-wrong"
+              class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              Salah / Kosong
+            </button>
+            <button type="button" onclick="filterReview('correct')" id="rev-filter-correct"
+              class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              Benar
+            </button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-5">
+          <!-- Review cards injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== QUESTION NAVIGATOR MODAL ==================== -->
+  <div id="nav-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-xl animate-fade-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Navigasi Nomor Soal</h3>
+          <p class="text-xs text-slate-500">Klik nomor untuk melompat langsung ke soal tersebut.</p>
+        </div>
+        <button type="button" onclick="toggleNavModal(false)" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+          ✕
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div class="px-6 py-2.5 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center gap-4 text-xs text-slate-600">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span> Terjawab</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Benar</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Salah</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Ragu-ragu</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 bg-white"></span> Belum</span>
+      </div>
+
+      <div id="nav-grid-container" class="p-6 overflow-y-auto grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2">
+        <!-- Number buttons injected dynamically -->
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between gap-3">
+        <button type="button" onclick="toggleNavModal(false)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">
+          Tutup
+        </button>
+        <button type="button" onclick="toggleNavModal(false); confirmFinishQuiz();" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold">
+          Selesaikan Kuis
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM DIALOG MODAL (NO alert/confirm) ==================== -->
+  <div id="dialog-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-md w-full p-6 shadow-xl animate-fade-in">
+      <h3 id="dialog-title" class="text-lg font-extrabold text-slate-900">Konfirmasi</h3>
+      <p id="dialog-message" class="mt-2 text-sm text-slate-600 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" id="dialog-cancel" onclick="closeDialog()"
+          class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+          Batal
+        </button>
+        <button type="button" id="dialog-confirm"
+          class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COMPLETE QUESTION BANK & LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. READING PASSAGES BANK (Preserved verbatim from both source documents)
+    // =========================================================================
+    const PASSAGES = {
+      // --- PAKET 1: SOAL UTBK 2 ---
+      p1_teks1: {
+        title: "TEKS 1 — Baca Teks Berikut untuk Menjawab Pertanyaan No 1–5",
+        paragraphs: [
+          "Kecerdasan buatan (Artificial Intelligence/AI) semakin banyak dimanfaatkan dalam dunia pendidikan. Mahasiswa menggunakan AI untuk mencari referensi, merangkum jurnal, hingga membantu menyusun kerangka tulisan. Di sisi lain, dosen juga mulai memanfaatkan AI untuk menyusun materi pembelajaran dan mengevaluasi tugas mahasiswa.",
+          "Namun, penggunaan AI tidak terlepas dari berbagai tantangan. Salah satu kekhawatiran terbesar adalah menurunnya kemampuan berpikir kritis apabila mahasiswa terlalu bergantung pada hasil yang dihasilkan AI. Selain itu, persoalan etika akademik juga menjadi perhatian karena penggunaan AI berpotensi memicu plagiarisme apabila tidak digunakan secara bertanggung jawab.",
+          "Oleh karena itu, berbagai perguruan tinggi mulai menyusun pedoman penggunaan AI yang menekankan pentingnya transparansi, verifikasi informasi, serta tanggung jawab akademik."
+        ]
+      },
+      p1_teks2: {
+        title: "TEKS 2 — Baca Teks Berikut untuk Menjawab Pertanyaan No 6–10",
+        paragraphs: [
+          "Media sosial telah menjadi sumber informasi utama bagi sebagian besar masyarakat. Informasi dapat diperoleh hanya dalam hitungan detik. Namun, kecepatan penyebaran informasi tidak selalu diikuti oleh kualitas informasi tersebut.",
+          "Masih banyak masyarakat yang menyebarkan berita tanpa melakukan verifikasi. Akibatnya, hoaks mudah berkembang dan memengaruhi opini publik. Oleh sebab itu, kemampuan literasi digital menjadi kompetensi penting bagi setiap individu."
+        ]
+      },
+      p1_teks3: {
+        title: "TEKS 3 — Baca Teks Berikut untuk Menjawab Pertanyaan No 11–15",
+        paragraphs: [
+          "Perubahan iklim menyebabkan meningkatnya suhu rata-rata bumi. Dampaknya terlihat melalui cuaca ekstrem, banjir, kekeringan, dan kebakaran hutan yang semakin sering terjadi.",
+          "Para ahli menilai bahwa pengurangan emisi karbon, penggunaan energi terbarukan, dan perubahan gaya hidup merupakan langkah penting untuk mengurangi dampak perubahan iklim."
+        ]
+      },
+      p1_teks4: {
+        title: "Teks 4 — Baca Teks Berikut untuk Menjawab Pertanyaan No 16–19",
+        paragraphs: [
+          "Transaksi digital meningkat pesat dalam beberapa tahun terakhir. Pembayaran menggunakan dompet digital, QRIS, dan mobile banking menjadi bagian dari kehidupan masyarakat.",
+          "Meskipun demikian, peningkatan transaksi digital juga meningkatkan risiko kejahatan siber sehingga masyarakat perlu meningkatkan kesadaran terhadap keamanan data pribadi."
+        ]
+      },
+
+      // --- PAKET 2: UTBK 2 ---
+      p2_rotavirus: {
+        title: "Bacaan 1 (Paket 2) — Bacalah teks berikut!",
+        paragraphs: [
+          "(1) Salah satu penyebab diare adalah rotavirus. (2) Infeksi rotavirus adalah infeksi virus yang menyebabkan peradangan di saluran pencernaan. (3) Anak-anak (…) mengalami infeksi rotavirus karena daya tahannya belum terbentuk secara sempurna layaknya orang dewasa. (4) Rotavirus merupakan penyebab … diare berat pada anak-anak di seluruh dunia. (5) Hampir setiap anak di bawah usia lima tahun pernah terinfeksi rotavirus, baik dengan gejala ringan maupun berat. (6) Indonesia yang mulai menerapkan program imunisasi rotavirus pada 2022 di beberapa wilayah menargetkan pelaksanaan nasional pada 2024."
+        ]
+      },
+      p2_disertasi: {
+        title: "Bacaan 2 (Paket 2) — Perhatikan kutipan berikut!",
+        paragraphs: [
+          "Abdul Azis, seorang mahasiswa program doktor di UIN Sunan Kalijaga, membuat [...] yang menjadi viral. Karya tulis ilmiah akhir yang ia lakukan untuk menyelesaikan program doktornya itu memuat pernyataan yang kontroversial."
+        ]
+      },
+      p2_pendidikan: {
+        title: "Bacaan 3 (Paket 2) — Bacalah teks berikut!",
+        paragraphs: [
+          "(1) Undang-undang (UU) No. 20 Tahun 2003 tentang sistem pendidikan nasional menjamin kesempatan pendidikan dan peningkatan mutu kualitas pendidikan yang merata. (2) Faktanya, banyak wilayah terpencil Indonesia yang belum merasakan kualitas pendidikan yang sama. (3) Kemiskinan ekstrem menjadi alasan mengapa sulit mewujudkan kualitas pendidikan yang merata. (4) Tantangan-tantangan ini berakar pada permasalahan-permasalahan mendasar, yaitu faktor geografis, keterbatasan akses dan infrastruktur pendidikan, keterbatasan guru atau tenaga pendidik, serta hambatan sosial budaya. (5) Jadi, apa yang sebenarnya dibutuhkan untuk membangun pendidikan di wilayah terpencil?"
+        ]
+      },
+      p2_proxima: {
+        title: "Bacaan 4 (Paket 2) — Bacalah teks berikut untuk pertanyaan nomor 1—3!",
+        paragraphs: [
+          "(1) Misi pencarian dunia baru yang mirip Bumi dan dapat ditinggali terus dieksplorasi dan dijelajahi para ilmuwan. (2) Kali ini, tim ilmuwan internasional kembali mendapat petunjuk baru tentang keberadaan planet seukuran Bumi yang telah dikonfirmasi cukup dekat dengan bintang di tata surya ini. (3) Melansir The Independent, Jumat (29/5/2020), planet tersebut berada di bintang terdekat tata surya, Proxima Centauri, sehingga disebut sebagai Proxima b.",
+          "(4) Proxima b memiliki massa 1,17 dari massa Bumi dan berada di zona layak huni Proxima Centauri. (5) Berdasarkan makalah yang diterbitkan dalam jurnal Astronomy and Astrophysics, planet ini [...] bintang tersebut kira-kira setiap 11 hari. (6) Planet ini terindikasi pertama kali pada tahun 2013 oleh Mikko Tuomi dari University of Hertfordshire. (7) Penelitian dilanjutkan pada tahun 2016 dan planet ini diyakini mendukung pembentukan kehidupan alien.",
+          "(8) Para peneliti mendeteksi planet ini dengan mengukur kecepatan sinar menggunakan Echelle Spectrograph untuk Rocky Exoplanets dan Stable Spectroscopic Observations (ESPRESSO) yang dipasang pada teleskop di Chili. (9) Akurasi teleskop ini 3 kali HARPS, spektograf lain yang digunakan untuk mengukur kecepatan [...] Proxima Centauri. (10) Kecepatan tersebut adalah laju perubahan jarak antara objek dan titik tertentu yang diamati. (11) Saat sebuah planet mengorbit bintang, maka tarikan gravitasinya akan menyebabkan bintang bergerak maju dan mundur. (12) Gerakan kecil ini menggeser spektrum cahaya yang diamati dari sebagian bintang karena adanya pergeseran Doppler, yang dapat dideteksi dengan alat yang cukup sensitif.",
+          "(13) Gangguan rendah pada kecepatan Proxima Centauri terdeteksi oleh ESPRESSO sehingga memberi petunjuk kepada para peneliti akan keberadaan planet ini. (14) Ahli astrofisika yang juga pemenang Nobel, Michael Mayor, mengatakan ESPRESSO memungkinkan untuk mengukur massa planet dengan presisi lebih dari sepersepuluh massa Bumi. (15) Proxima Centauri berjarak sekitar 4,2 tahun cahaya dari Matahari. (16) Akan tetapi, NASA memperkirakan akan membutuhkan waktu sekitar 72.000 tahun bagi kita untuk mencapai planet ini, kecuali ada teknologi baru yang mungkin dikembangkan.",
+          "<em>(Diadaptasi dari https://www.kompas.com/sains/)</em>"
+        ]
+      },
+      p2_water: {
+        title: "Bacaan 5 (Paket 2) — Bacalah teks berikut untuk pertanyaan nomor 6—9!",
+        paragraphs: [
+          "(1) Sumber daya air kerap dijadikan alat politik <strong>lantaran</strong> peran pentingnya sebagai sumber kehidupan manusia dan ekonomi. (2) Perebutan air juga sering terjadi di berbagai wilayah dunia. (3) Terutama di daerah atau negara yang dipisahkan oleh sungai. (4) Negara-negara yang berada di hulu biasanya saling bertikai dengan negara yang berada di hilir karena persoalan pengelolaan, <strong>distribusi</strong>, dan penggunaan air. (5) (...), politik air dibutuhkan, untuk menjaga perdamaian dunia. (6) Hal ini mencakup serangkaian kebijakan, peraturan, tindakan, dan interaksi politik yang berkaitan dengan pengelolaan sumber daya air. (7) Ada berbagai aspek juga di dalamnya, termasuk kebijakan pemerintah, diplomasi internasional, konflik sumber daya, dan <strong>kerjasama</strong> lintas batas terkait air. (8) World Water Forum ke-10 menjadi sarana politik berupa forum internasional di sektor air. (9) Forum ini akan melibatkan berbagai pemangku kepentingan di dunia yang diadakan oleh World Water Council (WWC). (10) World Water Forum ke-10 menghasilkan berbagai deklarasi, resolusi, dan <strong>rekomendasi</strong> guna mendukung kebijakan air berkelanjutan, baik di tingkat regional, nasional, hingga global. (11) Forum air dunia ini juga difasilitasi pertukaran pengetahuan dan pengalaman terbaik dalam pengelolaan air, mempromosikan inovasi dan teknologi terkini, hingga menyatukan berbagai pemangku kepentingan di bidang air, termasuk ada pemerintah, sektor swasta, akademisi, organisasi <strong>nonpemerintah</strong>, sampai masyarakat sipil.",
+          "<em>(Diadaptasi dari https://www.cnbcindonesia.com/)</em>"
+        ]
+      },
+      p2_waduk: {
+        title: "Bacaan 6 (Paket 2) — Bacalah teks berikut untuk pertanyaan nomor 10—11!",
+        paragraphs: [
+          "(1) Untuk mengatasi banjir, Pemerintah DKI Jakarta sebenarnya sudah membangun beberapa waduk penampung air dan pengendali banjir. (2) Waduk Pluit di Jakarta Utara, misalnya, dibangun pada tahun 1960 seluas 80 hektare (kini tinggal 60 hektare), kemudian Waduk Melati di dekat Jalan Thamrin dibangun pada 1966 seluas 8 hektare dan Waduk Setia Budi yang dibangun pada tahun 1969 seluas 5 hektare. (3) Meski demikian, keberadaan waduk-waduk itu tidak optimal karena terjadi pendangkalan hebat dan Pemerintah DKI Jakarta telah mengokupasi sebagian waduk menjadi permukiman. (4) Untuk mengatasi banjir, pada awal 1975 juga dibangun Waduk Sunter di Jakarta Utara seluas 80 hektare. (5) Areal waduk sebelumnya berupa empang dan rawa-rawa yang dijadikan tambak oleh masyarakat. (6) Untuk mencapai kedalaman waduk 7-10 meter dikerahkan kapal keruk dan bor pengisap lumpur milik perusahaan Amerika Serikat.",
+          "<em>(Dikutip dari https://www.kompas.id/)</em>"
+        ]
+      },
+      p2_islandia: {
+        title: "Bacaan 7 (Paket 2) — Bacalah teks berikut untuk pertanyaan 12—15!",
+        paragraphs: [
+          "(1) Dengan kayu yang terbatas, bahan untuk mendirikan rumah sulit didapat, ditambah lagi batuan basal di pulau itu sulit dipotong. (2) Di tengah kondisi yang sulit itu, mengejutkannya, para pemukim Islandia mampu beradaptasi hingga sekarang. (3) Apa yang mereka lakukan dapat dikaitkan dengan satu faktor di atas yang lain: <em>torfbæir</em> (rumah rumput), yang digunakan sebagai tempat berteduh sejak zaman pemukim Nordik pertama hingga akhir abad ke-20.",
+          "(4) Tempat tinggal ini dibangun dengan pondasi kerangka kayu dan batu sebagai dasar dan atapnya dilapisi rumput dan tanah yang tebal. (5) Hari ini, rumah rumput masih dapat ditemukan di seluruh negeri, mencuat dari sisi rumput lanskap seperti tenda tussocky. (6) Ada contoh bagus yang terbuka untuk umum di Glaumbær di barat laut, Laufás di utara dan Keldur di selatan. (7) Sekitar awal abad ke-20, para-para dermawan turun tangan, meratapi ketidak praktisan dan kondisi kehidupan rumah rumput yang tidak menyenangkan.",
+          "(8) Kayu, batu, dan kemudian beton lebih mudah <strong>sedia</strong> sejak pertengahan abad ke-19 dan seterusnya seiring dengan meningkatnya perdagangan luar negeri. (9) Hal ini menyebabkan bahan itu menjadi lebih umum digunakan untuk konstruksi. (10) Namun, butuh waktu bagi rumah modern untuk menggantikan rumput. (11) Orang Islandia menyukai apa yang mereka ketahui, dan apa yang mereka ketahui telah bekerja dengan baik untuk waktu yang lama. (12) Banyak orang, yang pindah dari <em>torfbæir</em> ke gedung-gedung baru ini, sebenarnya mulai mengeluh tentang meningkatnya suhu dingin.",
+          "<em>(Dikutip dari https://www.bbc.com/indonesia/)</em>"
+        ]
+      },
+      p2_tiket: {
+        title: "Bacaan 8 (Paket 2) — Bacalah teks berikut untuk pertanyaan nomor 16—19!",
+        paragraphs: [
+          "(1) Harga tiket pesawat yang tinggi sejak awal tahun (2025) ini membuat masyarakat sebagai konsumen riuh dan mengeluh. (2) Dalam mengapresiasi kondisi itu, pemerintah akhirnya memutuskan untuk menurunkan tarif batas atas yang berlaku mulai 15 Mei nanti, khususnya untuk pesawat bermesin jet. (3) Besaran penurunan tarif bervariasi, berkisar pada angka 12—16%. (4) Namun, harga tiket sebagian besar rute penerbangan domestik akan turun 15%. (5) Tampaknya, penurunan sebesar itu tidak berpengaruh signifikan untuk menarik minat masyarakat—harga tiket masih dianggap sangat tinggi—sehingga mereka lebih memilih moda transportasi lain, seperti bus, kereta api, atau kapal laut. (6) Pemerintah menurunkan harga tiket dengan sejumlah pertimbangan, antara lain, harga tiket yang tinggi berdampak pada inflasi dan sejumlah daerah tujuan wisata sepi wisatawan. (7) Pertimbangan lain, pemerintah berani menurunkan tarif batas atas adalah karena harga avtur yang cenderung turun, tingkat okupansi pesawat yang membaik, dan mekanisme operasional di bandara sudah baik. (8) Dengan semua kondisi <strong>itu</strong>, tingkat ketepatan waktu penerbangan juga membaik sehingga operasional maskapai lebih efisiensi. (9) Di sisi lain, penurunan tarif batas atas ini membuat maskapai gusar karena (a) kondisi mereka berat karena margin keuntungan menipis dan (b) maskapai akan lebih terseok-seok. (10) Selain itu, penurunan ini membuat maskapai tidak bisa fleksibel karena beberapa bulan lalu pemerintah telah menaikkan tarif batas bawah dari 30% menjadi 35% dari tarif batas atas. (11) Akibatnya, maskapai tidak bisa luwes, tidak bisa memberikan harga rendah saat musim sepi penumpang dan harga tinggi saat musim ramai penumpang. (12) Padahal, fleksibilitas seperti ini sangat menolong maskapai penerbangan menjaga tingkat keterisian."
+        ]
+      },
+      p2_tws: {
+        title: "Bacaan 9 (Paket 2) — Bacalah teks berikut untuk pertanyaan nomor 7—10!",
+        paragraphs: [
+          "(1) Perangkat audio yang digunakan langsung di telinga seperti <em>earbuds true wireless stereo</em> (TWS) memang nyaman untuk berbagai aktivitas. (2) Alat ini mampu memberikan pengalaman mendengar audio berkualitas tinggi saat mendengarkan musik, bermain <em>games</em>, ataupun menonton film. (3) Meski demikian, kamu perlu memperhatikan volumenya karena ada batasan suara yang bisa diterima telinga. (4) Sangat tidak disarankan mendengarkan suara menggunakan TWS dengan volume penuh. (5) Kalau kamu menggunakan TWS dengan volume penuh, pendengaran bisa rusak secara permanen. (6) __________, kondisi tersebut dapat terjadi dalam hitungan menit.",
+          "(7) Lantas, seberapa keras volume TWS yang aman? (8) Cara menentukan volume yang aman untuk telinga biasanya mengacu pada besaran desibel (dB) alias satuan ukuran suara. (9) National Institute on Deafness and Other Communication Disorders menuturkan bahwa angka rata-rata penggunaan yang aman adalah 70 dB. (10) Adapun suara tepat 70 desibel atau di bawahnya disebut tidak menyebabkan gangguan pendengaran walau didengar dalam waktu lama. (11) Oleh karena itu, pengguna TWS disarankan mengatur volume perangkat sekitar 50—60 persen dari volume maksimal.",
+          "<em>(Diadaptasi dari https://www.idntimes.com/)</em>"
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. COMPLETE 60 QUESTIONS DATABASE (30 from SOAL UTBK 2 + 30 from UTBK 2)
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      // ==================== PAKET 1: SOAL UTBK 2 (No. 1 - 30) ====================
+      {
+        id: "P1-01",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 1",
+        category: "Gagasan Utama",
+        passageId: "p1_teks1",
+        stem: "1. Gagasan utama paragraf kedua adalah ....",
+        options: [
+          { key: "A", text: "AI menggantikan dosen" },
+          { key: "B", text: "AI mempercepat penelitian" },
+          { key: "C", text: "Penggunaan AI memiliki tantangan etika dan akademik" },
+          { key: "D", text: "AI membuat pembelajaran lebih murah" },
+          { key: "E", text: "AI hanya digunakan mahasiswa" }
+        ],
+        answer: "C",
+        explanation: "Paragraf kedua diawali dengan kalimat utama 'Namun, penggunaan AI tidak terlepas dari berbagai tantangan' yang kemudian dijelaskan berupa penurunan kemampuan berpikir kritis dan persoalan etika akademik."
+      },
+      {
+        id: "P1-02",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 2",
+        category: "Makna Kata",
+        passageId: "p1_teks1",
+        stem: "2. Makna kata <em>transparansi</em> pada paragraf ketiga adalah ....",
+        options: [
+          { key: "A", text: "Kerahasiaan data" },
+          { key: "B", text: "Keterbukaan penggunaan AI" },
+          { key: "C", text: "Kebebasan belajar" },
+          { key: "D", text: "Kecepatan bekerja" },
+          { key: "E", text: "Kemudahan akses" }
+        ],
+        answer: "B",
+        explanation: "Dalam konteks pedoman penggunaan AI di perguruan tinggi, kata 'transparansi' bermakna keterbukaan atau kejujuran dalam mengungkapkan penggunaan AI."
+      },
+      {
+        id: "P1-03",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 3",
+        category: "Simpulan Bacaan",
+        passageId: "p1_teks1",
+        stem: "3. Simpulan bacaan adalah ....",
+        options: [
+          { key: "A", text: "AI harus dilarang di kampus." },
+          { key: "B", text: "AI hanya bermanfaat bagi dosen." },
+          { key: "C", text: "AI perlu dimanfaatkan secara bertanggung jawab." },
+          { key: "D", text: "AI menyebabkan plagiarisme." },
+          { key: "E", text: "AI menggantikan proses belajar." }
+        ],
+        answer: "C",
+        explanation: "Bacaan menjelaskan manfaat AI di pendidikan (paragraf 1), risikonya jika disalahgunakan (paragraf 2), dan perlunya pedoman agar digunakan secara bertanggung jawab (paragraf 3)."
+      },
+      {
+        id: "P1-04",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 4",
+        category: "Kesesuaian Pernyataan",
+        passageId: "p1_teks1",
+        stem: "4. Pernyataan yang sesuai dengan bacaan adalah ....",
+        options: [
+          { key: "A", text: "Semua perguruan tinggi melarang AI." },
+          { key: "B", text: "AI tidak membantu proses belajar." },
+          { key: "C", text: "Perguruan tinggi mulai membuat pedoman penggunaan AI." },
+          { key: "D", text: "AI hanya digunakan untuk penelitian." },
+          { key: "E", text: "AI tidak memiliki risiko." }
+        ],
+        answer: "C",
+        explanation: "Sesuai secara eksplisit dengan kalimat pertama paragraf ketiga: 'Oleh karena itu, berbagai perguruan tinggi mulai menyusun pedoman penggunaan AI...'."
+      },
+      {
+        id: "P1-05",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 5",
+        category: "Kalimat Penutup",
+        passageId: "p1_teks1",
+        stem: "5. Kalimat yang paling tepat menjadi penutup bacaan adalah ....",
+        options: [
+          { key: "A", text: "Karena itu, AI harus dihapus dari pendidikan." },
+          { key: "B", text: "Dengan demikian, AI menjadi alat bantu yang efektif apabila digunakan secara etis dan kritis." },
+          { key: "C", text: "AI akan menggantikan seluruh dosen." },
+          { key: "D", text: "Semua tugas sebaiknya dikerjakan AI." },
+          { key: "E", text: "Mahasiswa tidak perlu membaca buku lagi." }
+        ],
+        answer: "B",
+        explanation: "Kalimat penutup harus merangkum gagasan keseluruhan secara proporsional dan selaras dengan pedoman etika serta tanggung jawab akademik pada paragraf ketiga."
+      },
+      {
+        id: "P1-06",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 6",
+        category: "Ide Pokok",
+        passageId: "p1_teks2",
+        stem: "6. Ide pokok paragraf pertama adalah ....",
+        options: [
+          { key: "A", text: "Media sosial menjadi sumber informasi yang cepat." },
+          { key: "B", text: "Semua informasi di media sosial benar." },
+          { key: "C", text: "Literasi digital tidak penting." },
+          { key: "D", text: "Media sosial harus ditutup." },
+          { key: "E", text: "Hoaks berasal dari televisi." }
+        ],
+        answer: "A",
+        explanation: "Paragraf pertama menyoroti peran media sosial sebagai sumber informasi utama yang dapat diperoleh hanya dalam hitungan detik."
+      },
+      {
+        id: "P1-07",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 7",
+        category: "Makna Kata",
+        passageId: "p1_teks2",
+        stem: "7. Kata <em>verifikasi</em> berarti ....",
+        options: [
+          { key: "A", text: "Membagikan informasi" },
+          { key: "B", text: "Memastikan kebenaran informasi" },
+          { key: "C", text: "Menghapus informasi" },
+          { key: "D", text: "Menyembunyikan informasi" },
+          { key: "E", text: "Menulis informasi" }
+        ],
+        answer: "B",
+        explanation: "Menurut KBBI, verifikasi adalah pemeriksaan tentang kebenaran laporan, pernyataan, perhitungan uang, dan sebagainya (memastikan kebenaran informasi)."
+      },
+      {
+        id: "P1-08",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 8",
+        category: "Pemahaman Bacaan",
+        passageId: "p1_teks2",
+        stem: "8. Mengapa hoaks mudah berkembang?",
+        options: [
+          { key: "A", text: "Semua masyarakat kritis." },
+          { key: "B", text: "Informasi selalu benar." },
+          { key: "C", text: "Banyak orang menyebarkan informasi tanpa memeriksa kebenarannya." },
+          { key: "D", text: "Internet lambat." },
+          { key: "E", text: "Media sosial dibatasi." }
+        ],
+        answer: "C",
+        explanation: "Disebutkan pada paragraf kedua: 'Masih banyak masyarakat yang menyebarkan berita tanpa melakukan verifikasi. Akibatnya, hoaks mudah berkembang...'."
+      },
+      {
+        id: "P1-09",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 9",
+        category: "Hubungan Antarparagraf",
+        passageId: "p1_teks2",
+        stem: "9. Hubungan paragraf pertama dan kedua adalah ....",
+        options: [
+          { key: "A", text: "Sebab-akibat" },
+          { key: "B", text: "Perbandingan" },
+          { key: "C", text: "Definisi" },
+          { key: "D", text: "Kronologi" },
+          { key: "E", text: "Deskripsi" }
+        ],
+        answer: "A",
+        explanation: "Paragraf pertama memaparkan kondisi penyebaran informasi cepat tanpa jaminan kualitas (sebab), dan paragraf kedua menjelaskan dampaknya berupa maraknya hoaks (akibat)."
+      },
+      {
+        id: "P1-10",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 10",
+        category: "Pesan Utama",
+        passageId: "p1_teks2",
+        stem: "10. Pesan utama bacaan adalah ....",
+        options: [
+          { key: "A", text: "Hindari internet." },
+          { key: "B", text: "Gunakan media sosial secara kritis." },
+          { key: "C", text: "Semua berita salah." },
+          { key: "D", text: "Literasi digital tidak diperlukan." },
+          { key: "E", text: "Media sosial harus ditutup." }
+        ],
+        answer: "B",
+        explanation: "Kalimat penutup menekankan pentingnya kemampuan literasi digital agar masyarakat kritis dan tidak mudah terpengaruh hoaks."
+      },
+      {
+        id: "P1-11",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 11",
+        category: "Pemahaman Bacaan",
+        passageId: "p1_teks3",
+        stem: "11. Penyebab utama perlunya energi terbarukan adalah ....",
+        options: [
+          { key: "A", text: "Harga listrik murah." },
+          { key: "B", text: "Mengurangi dampak perubahan iklim." },
+          { key: "C", text: "Menambah penggunaan kendaraan." },
+          { key: "D", text: "Mengurangi internet." },
+          { key: "E", text: "Mempercepat pembangunan." }
+        ],
+        answer: "B",
+        explanation: "Paragraf kedua menyatakan penggunaan energi terbarukan merupakan langkah penting untuk mengurangi dampak perubahan iklim."
+      },
+      {
+        id: "P1-12",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 12",
+        category: "Fungsi Kalimat",
+        passageId: "p1_teks3",
+        stem: "12. Kalimat kedua berfungsi sebagai ....",
+        options: [
+          { key: "A", text: "Penegasan solusi" },
+          { key: "B", text: "Penyebab" },
+          { key: "C", text: "Definisi" },
+          { key: "D", text: "Contoh dampak" },
+          { key: "E", text: "Penutup" }
+        ],
+        answer: "A",
+        explanation: "Kalimat kedua teks (atau paragraf kedua yang berisi solusi pengurangan emisi karbon, energi terbarukan, dan gaya hidup) menegaskan solusi atas masalah perubahan iklim."
+      },
+      {
+        id: "P1-13",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 13",
+        category: "Makna Kata",
+        passageId: "p1_teks3",
+        stem: "13. Makna kata <em>emisi</em> adalah ....",
+        options: [
+          { key: "A", text: "Pembuangan gas ke atmosfer" },
+          { key: "B", text: "Penanaman pohon" },
+          { key: "C", text: "Produksi listrik" },
+          { key: "D", text: "Pengolahan sampah" },
+          { key: "E", text: "Penggunaan air" }
+        ],
+        answer: "A",
+        explanation: "Emisi karbon adalah pelepasan atau pembuangan gas-gas yang mengandung karbon ke lapisan atmosfer bumi."
+      },
+      {
+        id: "P1-14",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 14",
+        category: "Simpulan Bacaan",
+        passageId: "p1_teks3",
+        stem: "14. Simpulan bacaan adalah ....",
+        options: [
+          { key: "A", text: "Perubahan iklim tidak berbahaya." },
+          { key: "B", text: "Energi terbarukan penting untuk mengurangi dampak perubahan iklim." },
+          { key: "C", text: "Kebakaran hutan tidak berkaitan dengan iklim." },
+          { key: "D", text: "Cuaca tidak berubah." },
+          { key: "E", text: "Emisi karbon harus ditambah." }
+        ],
+        answer: "B",
+        explanation: "Simpulan merangkum inti gagasan teks bahwa langkah seperti energi terbarukan sangat penting untuk menekan dampak perubahan iklim."
+      },
+      {
+        id: "P1-15",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 15",
+        category: "Informasi Tersurat",
+        passageId: "p1_teks3",
+        stem: "15. Informasi yang tidak terdapat dalam bacaan adalah ....",
+        options: [
+          { key: "A", text: "Banjir" },
+          { key: "B", text: "Energi terbarukan" },
+          { key: "C", text: "Emisi karbon" },
+          { key: "D", text: "Kebakaran hutan" },
+          { key: "E", text: "Kendaraan listrik" }
+        ],
+        answer: "E",
+        explanation: "Kata 'banjir', 'energi terbarukan', 'emisi karbon', dan 'kebakaran hutan' disebutkan dalam bacaan, sedangkan 'kendaraan listrik' tidak disebutkan."
+      },
+      {
+        id: "P1-16",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 16",
+        category: "Ide Pokok",
+        passageId: "p1_teks4",
+        stem: "16. Ide pokok paragraf kedua adalah ....",
+        options: [
+          { key: "A", text: "Pembayaran digital semakin populer." },
+          { key: "B", text: "Masyarakat lebih suka menggunakan uang tunai." },
+          { key: "C", text: "Peningkatan transaksi digital diikuti oleh meningkatnya risiko kejahatan siber sehingga keamanan data perlu diperhatikan." },
+          { key: "D", text: "QRIS merupakan satu-satunya metode pembayaran digital." },
+          { key: "E", text: "Mobile banking lebih aman daripada dompet digital." }
+        ],
+        answer: "C",
+        explanation: "Paragraf kedua secara utuh menyampaikan gagasan bahwa meningkatnya transaksi digital juga meningkatkan risiko kejahatan siber sehingga kesadaran keamanan data pribadi perlu ditingkatkan."
+      },
+      {
+        id: "P1-17",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 17",
+        category: "Pemahaman Bacaan",
+        passageId: "p1_teks4",
+        stem: "17. Mengapa masyarakat perlu menjaga keamanan data pribadi?",
+        options: [
+          { key: "A", text: "Agar transaksi digital menjadi lebih cepat." },
+          { key: "B", text: "Untuk menghindari risiko kejahatan siber." },
+          { key: "C", text: "Agar dapat menggunakan lebih banyak aplikasi." },
+          { key: "D", text: "Supaya transaksi dapat dilakukan secara tunai." },
+          { key: "E", text: "Karena pemerintah mewajibkan penggunaan dompet digital." }
+        ],
+        answer: "B",
+        explanation: "Sesuai paragraf kedua, peningkatan transaksi digital meningkatkan risiko kejahatan siber sehingga masyarakat perlu menjaga keamanan data pribadi."
+      },
+      {
+        id: "P1-18",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 18",
+        category: "Sinonim",
+        passageId: "p1_teks4",
+        stem: "18. Sinonim kata <strong>risiko</strong> dalam bacaan adalah ....",
+        options: [
+          { key: "A", text: "Kesempatan" },
+          { key: "B", text: "Keuntungan" },
+          { key: "C", text: "Kemudahan" },
+          { key: "D", text: "Bahaya" },
+          { key: "E", text: "Kenyamanan" }
+        ],
+        answer: "D",
+        explanation: "Dalam frasa 'risiko kejahatan siber', kata risiko bersinonim dengan akibat yang kurang menyenangkan (merugikan/membahayakan) atau bahaya."
+      },
+      {
+        id: "P1-19",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 19",
+        category: "Kesesuaian Pernyataan",
+        passageId: "p1_teks4",
+        stem: "19. Pernyataan yang paling sesuai dengan isi bacaan adalah ....",
+        options: [
+          { key: "A", text: "Semakin berkembang transaksi digital, semakin penting masyarakat menjaga keamanan data pribadi." },
+          { key: "B", text: "Penggunaan transaksi digital menghilangkan seluruh bentuk kejahatan siber." },
+          { key: "C", text: "Masyarakat sebaiknya kembali menggunakan uang tunai agar lebih aman." },
+          { key: "D", text: "Dompet digital tidak memerlukan perlindungan data pribadi." },
+          { key: "E", text: "Keamanan data hanya menjadi tanggung jawab penyedia layanan." }
+        ],
+        answer: "A",
+        explanation: "Pernyataan A mencerminkan hubungan langsung antara pesatnya transaksi digital (paragraf 1) dan keharusan menjaga keamanan data pribadi (paragraf 2)."
+      },
+      {
+        id: "P1-20",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 20",
+        category: "Kata Baku",
+        passageId: null,
+        stem: "<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>20. Kata Baku</div>Manakah kalimat yang menggunakan <strong>kata baku</strong> dengan tepat?",
+        options: [
+          { key: "A", text: "Mahasiswa diminta mengkalkulir biaya penelitian sebelum mengajukan proposal." },
+          { key: "B", text: "Panitia akan mensosialisasikan aturan baru kepada seluruh peserta." },
+          { key: "C", text: "Dosen memberikan analisis yang komprehensif terhadap hasil penelitian." },
+          { key: "D", text: "Seluruh peserta diwajibkan mentaati tata tertib selama kegiatan berlangsung." },
+          { key: "E", text: "Fakultas telah merubah jadwal perkuliahan semester depan." }
+        ],
+        answer: "C",
+        explanation: "Kata 'analisis' dan 'komprehensif' adalah bentuk baku. Sementara bentuk bakunya pada opsi lain seharusnya: mengalkulasi (bukan mengkalkulir), menyosialisasikan (bukan mensosialisasikan), menaati (bukan mentaati), dan mengubah (bukan merubah)."
+      },
+      {
+        id: "P1-21",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 21",
+        category: "Kata Baku",
+        passageId: null,
+        stem: "<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>21. Kata Baku</div>Manakah pasangan kata berikut yang seluruhnya merupakan <strong>kata baku</strong>?",
+        options: [
+          { key: "A", text: "Risiko, praktik, aktivitas" },
+          { key: "B", text: "Resiko, praktek, aktifitas" },
+          { key: "C", text: "Analisa, sistim, apotik" },
+          { key: "D", text: "Ijin, nasehat, kwalitas" },
+          { key: "E", text: "Hakekat, efektifitas, obyek" }
+        ],
+        answer: "A",
+        explanation: "Bentuk baku menurut KBBI adalah: risiko (bukan resiko), praktik (bukan praktek), aktivitas (bukan aktifitas), analisis, sistem, apotek, izin, nasihat, kualitas, hakikat, efektivitas, dan objek."
+      },
+      {
+        id: "P1-22",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 22",
+        category: "Menyusun Kalimat Acak",
+        passageId: null,
+        stem: `<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>22. Menyusun Kalimat Acak</div>
+               <p>Susunlah kalimat berikut agar menjadi paragraf yang padu.</p>
+               <div class='p-4 rounded-2xl bg-slate-50 border border-slate-200 font-normal text-sm sm:text-base space-y-1.5 my-2'>
+                 <p>(1) Oleh karena itu, literasi digital perlu ditingkatkan.</p>
+                 <p>(2) Banyak masyarakat memperoleh informasi dari media sosial.</p>
+                 <p>(3) Tidak semua informasi yang beredar dapat dipercaya.</p>
+                 <p>(4) Kemampuan memverifikasi informasi menjadi sangat penting.</p>
+               </div>
+               <p>Urutan yang tepat adalah ....</p>`,
+        options: [
+          { key: "A", text: "2–3–4–1" },
+          { key: "B", text: "1–2–3–4" },
+          { key: "C", text: "3–2–4–1" },
+          { key: "D", text: "2–4–3–1" },
+          { key: "E", text: "4–2–3–1" }
+        ],
+        answer: "A",
+        explanation: "Urutan logis: (2) pernyataan umum masyarakat mendapat informasi dari medsos -> (3) masalahnya tidak semua bisa dipercaya -> (4) sehingga kemampuan verifikasi penting -> (1) simpulan 'Oleh karena itu, literasi digital perlu ditingkatkan'."
+      },
+      {
+        id: "P1-23",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 23",
+        category: "Menyusun Kalimat Acak",
+        passageId: null,
+        stem: `<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>23. Menyusun Kalimat Acak</div>
+               <p>Perhatikan kalimat berikut.</p>
+               <div class='p-4 rounded-2xl bg-slate-50 border border-slate-200 font-normal text-sm sm:text-base space-y-1.5 my-2'>
+                 <p>(1) Penelitian tersebut melibatkan lebih dari 500 responden.</p>
+                 <p>(2) Hasil penelitian menunjukkan peningkatan literasi digital.</p>
+                 <p>(3) Penelitian dilakukan selama enam bulan.</p>
+                 <p>(4) Data dianalisis menggunakan metode statistik.</p>
+               </div>
+               <p>Urutan yang paling logis adalah ....</p>`,
+        options: [
+          { key: "A", text: "2–3–4–1" },
+          { key: "B", text: "3–1–4–2" },
+          { key: "C", text: "1–3–2–4" },
+          { key: "D", text: "4–3–1–2" },
+          { key: "E", text: "3–4–1–2" }
+        ],
+        answer: "B",
+        explanation: "Urutan kronologis penelitian: (3) waktu pelaksanaan penelitian -> (1) subjek/responden penelitian -> (4) proses analisis data -> (2) hasil penelitian."
+      },
+      {
+        id: "P1-24",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 24",
+        category: "Benar–Salah (Kata Baku)",
+        passageId: null,
+        stem: `<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>24. Benar–Salah</div>
+               <p>Perhatikan pernyataan berikut.</p>
+               <div class='p-4 rounded-2xl bg-slate-50 border border-slate-200 font-normal text-sm sm:text-base space-y-1.5 my-2'>
+                 <p>1. Kata <strong>praktik</strong> merupakan bentuk baku.</p>
+                 <p>2. Kata <strong>analisa</strong> merupakan bentuk baku.</p>
+                 <p>3. Kata <strong>risiko</strong> merupakan bentuk baku.</p>
+               </div>
+               <p>Pernyataan yang benar adalah ....</p>`,
+        options: [
+          { key: "A", text: "1 saja" },
+          { key: "B", text: "2 saja" },
+          { key: "C", text: "1 dan 3" },
+          { key: "D", text: "2 dan 3" },
+          { key: "E", text: "1, 2, dan 3" }
+        ],
+        answer: "C",
+        explanation: "Pernyataan 1 (praktik) dan 3 (risiko) benar. Pernyataan 2 salah karena bentuk bakunya adalah 'analisis', bukan 'analisa'."
+      },
+      {
+        id: "P1-25",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 25",
+        category: "Benar–Salah (Kalimat Efektif)",
+        passageId: null,
+        stem: `<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>25. Benar–Salah</div>
+               <p>Perhatikan pernyataan berikut.</p>
+               <div class='p-4 rounded-2xl bg-slate-50 border border-slate-200 font-normal text-sm sm:text-base space-y-1.5 my-2'>
+                 <p>1. Kalimat efektif harus hemat kata.</p>
+                 <p>2. Kalimat efektif boleh memiliki makna ganda.</p>
+                 <p>3. Kalimat efektif harus logis.</p>
+               </div>
+               <p>Pernyataan yang benar adalah ....</p>`,
+        options: [
+          { key: "A", text: "1 saja" },
+          { key: "B", text: "1 dan 2" },
+          { key: "C", text: "2 dan 3" },
+          { key: "D", text: "1 dan 3" },
+          { key: "E", text: "Semua benar" }
+        ],
+        answer: "D",
+        explanation: "Syarat kalimat efektif antara lain kehematan kata (1) dan kelogisan (3). Kalimat efektif tidak boleh bermakna ganda/ambiguitas (pernyataan 2 salah)."
+      },
+      {
+        id: "P1-26",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 26",
+        category: "Kaidah Penulisan",
+        passageId: null,
+        stem: "<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>26. Kaidah Penulisan</div>Kalimat yang penulisannya sesuai dengan kaidah bahasa Indonesia adalah ....",
+        options: [
+          { key: "A", text: "Pada Hari Senin mahasiswa mengikuti Kuliah Umum." },
+          { key: "B", text: "Pada hari Senin mahasiswa mengikuti kuliah umum." },
+          { key: "C", text: "Pada Hari Senin, mahasiswa mengikuti kuliah umum." },
+          { key: "D", text: "Pada hari Senin, mahasiswa mengikuti kuliah umum." },
+          { key: "E", text: "pada hari Senin, Mahasiswa mengikuti kuliah umum." }
+        ],
+        answer: "D",
+        explanation: "Kata 'hari' ditulis huruf kecil dan nama hari 'Senin' diawali huruf kapital. Keterangan waktu di awal kalimat ('Pada hari Senin,') diikuti tanda koma, dan 'kuliah umum' bukan nama diri sehingga ditulis huruf kecil."
+      },
+      {
+        id: "P1-27",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 27",
+        category: "Kaidah Penulisan (Tanda Baca)",
+        passageId: null,
+        stem: "<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>27. Kaidah Penulisan</div>Penulisan tanda baca yang tepat terdapat pada kalimat ....",
+        options: [
+          { key: "A", text: "Tujuan penelitian ini adalah meningkatkan kualitas, pendidikan." },
+          { key: "B", text: "Peserta terdiri atas dosen, mahasiswa, tenaga kependidikan, dan alumni." },
+          { key: "C", text: "Oleh karena itu mahasiswa harus disiplin." },
+          { key: "D", text: "Mahasiswa yang hadir sebanyak 50 orang; berasal dari tiga program studi." },
+          { key: "E", text: "\"Selamat datang\", kata ketua panitia." }
+        ],
+        answer: "B",
+        explanation: "Tanda koma dipakai di antara unsur-unsur dalam suatu pemerincian yang lebih dari dua unsur sebelum kata 'dan'. (Opsi C kurang koma setelah 'Oleh karena itu'; Opsi E tanda koma seharusnya di dalam tanda petik)."
+      },
+      {
+        id: "P1-28",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 28",
+        category: "Kalimat Efektif",
+        passageId: null,
+        stem: "<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>28. Kalimat Efektif</div>Kalimat yang paling efektif adalah ....",
+        options: [
+          { key: "A", text: "Para mahasiswa-mahasiswa diwajibkan untuk hadir pada acara tersebut." },
+          { key: "B", text: "Mahasiswa diwajibkan hadir pada acara tersebut." },
+          { key: "C", text: "Mahasiswa diwajibkan untuk dapat hadir pada acara tersebut." },
+          { key: "D", text: "Bahwa mahasiswa diwajibkan hadir pada acara tersebut." },
+          { key: "E", text: "Mahasiswa diwajibkan hadir di dalam acara tersebut." }
+        ],
+        answer: "B",
+        explanation: "Opsi B lugas, hemat, dan bersubjek-predikat jelas. Opsi A pleonasme ('Para mahasiswa-mahasiswa'), Opsi C bertele-tele, Opsi D tidak bersubjek karena diawali 'Bahwa', dan Opsi E boros preposisi ('di dalam')."
+      },
+      {
+        id: "P1-29",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 29",
+        category: "Perbaikan Kalimat",
+        passageId: null,
+        stem: `<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>29. Perbaikan Kalimat</div>
+               <p>Kalimat berikut kurang tepat.</p>
+               <p class='italic text-slate-700 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 my-1.5'>"Karena cuaca hujan deras sehingga kegiatan ditunda."</p>
+               <p>Perbaikan yang paling tepat adalah ....</p>`,
+        options: [
+          { key: "A", text: "Karena cuaca hujan deras, kegiatan ditunda." },
+          { key: "B", text: "Cuaca hujan deras sehingga kegiatan ditunda." },
+          { key: "C", text: "Karena hujan deras, maka kegiatan ditunda." },
+          { key: "D", text: "Karena cuaca hujan deras sehingga kegiatan dibatalkan." },
+          { key: "E", text: "Karena cuaca hujan deras oleh sebab itu kegiatan ditunda." }
+        ],
+        answer: "A",
+        explanation: "Penggunaan dua konjungsi sekaligus ('Karena ... sehingga ...') membuat kalimat tidak memiliki induk kalimat. Dengan menghilangkan 'sehingga' dan memberi tanda koma setelah anak kalimat, kalimat menjadi efektif."
+      },
+      {
+        id: "P1-30",
+        packet: "paket1",
+        packetLabel: "Paket 1 • No. 30",
+        category: "Ejaan (PUEBI)",
+        passageId: null,
+        stem: "<div class='text-xs font-bold uppercase tracking-wider text-brand-600 mb-1'>30. Ejaan (PUEBI)</div>Penulisan judul karya ilmiah yang sesuai dengan kaidah adalah ....",
+        options: [
+          { key: "A", text: "Pengaruh Media Sosial Terhadap Literasi Digital Mahasiswa" },
+          { key: "B", text: "Pengaruh media sosial terhadap literasi digital mahasiswa" },
+          { key: "C", text: "Pengaruh Media Sosial terhadap Literasi Digital Mahasiswa" },
+          { key: "D", text: "PENGARUH MEDIA SOSIAL TERHADAP LITERASI DIGITAL MAHASISWA" },
+          { key: "E", text: "Pengaruh Media sosial Terhadap Literasi Digital Mahasiswa" }
+        ],
+        answer: "C",
+        explanation: "Dalam penulisan judul karangan/karya ilmiah, setiap kata diawali huruf kapital kecuali kata tugas (seperti preposisi 'terhadap') yang tidak terletak pada posisi awal judul."
+      },
+
+      // ==================== PAKET 2: UTBK 2 (No. 31 - 60) ====================
+      {
+        id: "P2-01",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 1",
+        category: "Diksi / Pilihan Kata",
+        passageId: "p2_rotavirus",
+        stem: "1. Diksi yang tepat untuk melengkapi kalimat (3) adalah ….",
+        options: [
+          { key: "A", text: "rentan" },
+          { key: "B", text: "peka" },
+          { key: "C", text: "aktif" },
+          { key: "D", text: "kerap" },
+          { key: "E", text: "jarang" }
+        ],
+        answer: "A",
+        explanation: "Kata 'rentan' bermakna mudah terkena penyakit. Kalimat (3) menjelaskan alasan anak-anak mudah terkena infeksi rotavirus karena daya tahan tubuhnya belum sempurna."
+      },
+      {
+        id: "P2-02",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 2",
+        category: "Istilah Bidang Akademik",
+        passageId: "p2_disertasi",
+        stem: "2. Istilah bidang akademik yang dapat mengisi bagian rumpang di atas adalah ....",
+        options: [
+          { key: "A", text: "tesis" },
+          { key: "B", text: "esai" },
+          { key: "C", text: "skripsi" },
+          { key: "D", text: "makalah" },
+          { key: "E", text: "disertasi" }
+        ],
+        answer: "E",
+        explanation: "Karya tulis ilmiah akhir untuk memperoleh gelar doktor (program S-3) disebut disertasi (sedangkan S-1 adalah skripsi dan S-2 adalah tesis)."
+      },
+      {
+        id: "P2-03",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 3",
+        category: "Makna Frasa",
+        passageId: "p2_pendidikan",
+        stem: "3. Manakah kalimat yang memiliki frasa yang bermakna sama dengan frasa <em>wilayah terpencil</em> pada kalimat (5)?",
+        options: [
+          { key: "A", text: "Film terbaru rumah produksi Kata akan mengambil lokasi di daerah terasing." },
+          { key: "B", text: "Kawasan terjauh yang pernah ia kunjungi adalah Pulau We." },
+          { key: "C", text: "Terminal menjadi tempat asing bagi sebagian orang." },
+          { key: "D", text: "Pabrik minuman yang sedang populer itu berada di kawasan sempit dekat perumahan penduduk." },
+          { key: "E", text: "Saat pandemi terjadi pembatasan wilayah pada masyarakat Baduy Luar." }
+        ],
+        answer: "A",
+        explanation: "Frasa 'wilayah terpencil' (daerah yang jauh dari keramaian/terisolasi) memiliki kesamaan makna dan struktur dengan frasa 'daerah terasing'."
+      },
+      {
+        id: "P2-04",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 4",
+        category: "Inti Kalimat",
+        passageId: null,
+        stem: `<div class='p-4 rounded-2xl bg-slate-50 border border-slate-200 font-normal text-sm sm:text-base mb-2'>
+                 <strong>Kalimat:</strong> Pemerintah kota melalui dinas pendidikan yang baru saja dibentuk pada tahun ini sedang meningkatkan kualitas pembelajaran di sekolah-sekolah negeri.
+               </div>
+               <p>4. Inti kalimat yang tepat adalah …</p>`,
+        options: [
+          { key: "A", text: "Pemerintah kota meningkatkan kualitas pembelajaran" },
+          { key: "B", text: "Dinas pendidikan baru dibentuk tahun ini" },
+          { key: "C", text: "Sekolah negeri sedang berkembang" },
+          { key: "D", text: "Kualitas pembelajaran sangat baik" },
+          { key: "E", text: "Pemerintah kota melalui dinas pendidikan sedang dibentuk" }
+        ],
+        answer: "A",
+        explanation: "Inti kalimat diambil dari unsur utama S-P-O: Subjek ('Pemerintah kota'), Predikat ('sedang meningkatkan'), dan Objek ('kualitas pembelajaran'), dengan menghilangkan perluasan/keterangan."
+      },
+      {
+        id: "P2-05",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 5",
+        category: "Inti Kalimat",
+        passageId: null,
+        stem: `<div class='p-4 rounded-2xl bg-slate-50 border border-slate-200 font-normal text-sm sm:text-base mb-2'>
+                 Kementerian pendidikan yang bekerja sama dengan lembaga internasional dalam beberapa tahun terakhir terus mengembangkan kurikulum berbasis kompetensi untuk meningkatkan kualitas lulusan.
+               </div>
+               <p>5. Inti kalimat yang paling tepat adalah …</p>`,
+        options: [
+          { key: "A", text: "Kementerian pendidikan bekerja sama dengan lembaga internasional" },
+          { key: "B", text: "Kementerian pendidikan mengembangkan kurikulum" },
+          { key: "C", text: "Kurikulum berbasis kompetensi meningkatkan lulusan" },
+          { key: "D", text: "Lembaga internasional mengembangkan pendidikan" },
+          { key: "E", text: "Kualitas lulusan meningkat beberapa tahun terakhir" }
+        ],
+        answer: "B",
+        explanation: "Inti kalimatnya adalah Subjek ('Kementerian pendidikan'), Predikat ('mengembangkan'), dan Objek ('kurikulum')."
+      },
+      {
+        id: "P2-06",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 6",
+        category: "Kata Berimbuhan",
+        passageId: "p2_proxima",
+        stem: "Perbaikan yang tepat terhadap kata berimbuhan dalam teks di atas adalah ....",
+        options: [
+          { key: "A", text: "pergeseran pada kalimat 12 seharusnya diganti dengan penggeseran" },
+          { key: "B", text: "dikonfirmasi pada kalimat 2 seharusnya diganti dengan terkonfirmasi" },
+          { key: "C", text: "terdeteksi pada kalimat 13 seharusnya diganti dengan dideteksi" },
+          { key: "D", text: "memperkirakan pada kalimat 16 seharusnya diganti dengan memerkirakan" },
+          { key: "E", text: "pembentukan pada kalimat 7 seharusnya diganti dengan membentuk" }
+        ],
+        answer: "C",
+        explanation: "Pada kalimat (13), terdapat pelaku tindakan yang ditandai preposisi 'oleh ESPRESSO'. Bentuk pasif berpelaku yang tepat menggunakan prefiks di- ('dideteksi oleh ESPRESSO'), bukan ter- ('terdeteksi')."
+      },
+      {
+        id: "P2-07",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 7",
+        category: "Melengkapi Kalimat",
+        passageId: "p2_proxima",
+        stem: "Kata yang paling tepat untuk melengkapi titik-titik pada kalimat 5 adalah ....",
+        options: [
+          { key: "A", text: "diitari" },
+          { key: "B", text: "dikitari" },
+          { key: "C", text: "teritari" },
+          { key: "D", text: "mengitari" },
+          { key: "E", text: "berkitar" }
+        ],
+        answer: "D",
+        explanation: "Subjek kalimat adalah 'planet ini' yang melakukan tindakan aktif mengelilingi bintangnya, sehingga bentuk verba aktif transitif yang tepat adalah 'mengitari'."
+      },
+      {
+        id: "P2-08",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 8",
+        category: "Diksi / Istilah Ilmiah",
+        passageId: "p2_proxima",
+        stem: "Kata yang paling tepat untuk melengkapi titik-titik pada kalimat 9 adalah ....",
+        options: [
+          { key: "A", text: "radian" },
+          { key: "B", text: "radial" },
+          { key: "C", text: "radikal" },
+          { key: "D", text: "radiasi" },
+          { key: "E", text: "radiator" }
+        ],
+        answer: "B",
+        explanation: "Dalam astrofisika dan metode pergeseran Doppler (spektrograf HARPS/ESPRESSO), besaran yang diukur untuk mendeteksi eksoplanet adalah kecepatan radial (radial velocity) bintang."
+      },
+      {
+        id: "P2-09",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 9",
+        category: "Tanda Baca",
+        passageId: null,
+        stem: "Penggunaan tanda baca yang tidak tepat terdapat pada ....",
+        options: [
+          { key: "A", text: "Orang-orang banyak berkumpul di sana, karena ada diskon besar-besaran." },
+          { key: "B", text: "Ia tidak hanya bekerja, tetapi juga mengabdi pada tuannya." },
+          { key: "C", text: "Rapat dimulai pada pukul 08.00—09.00 WIB." },
+          { key: "D", text: "Kucing saya yang berwarna hitam hilang sudah dua hari." },
+          { key: "E", text: "Kita jangan mau “dininabobokan” kecanggihan teknologi." }
+        ],
+        answer: "A",
+        explanation: "Menurut kaidah EYD, tanda koma tidak digunakan untuk memisahkan anak kalimat yang mengiringi induk kalimat (konjungsi 'karena' berada di tengah kalimat setelah induk kalimat)."
+      },
+      {
+        id: "P2-10",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 10",
+        category: "Konjungsi Antarkalimat",
+        passageId: "p2_water",
+        stem: "Konjungsi yang tepat untuk melengkapi bagian rumpang pada kalimat (5) adalah ...",
+        options: [
+          { key: "A", text: "Selain itu" },
+          { key: "B", text: "Bahkan" },
+          { key: "C", text: "Kemudian" },
+          { key: "D", text: "Namun" },
+          { key: "E", text: "Oleh karena itu" }
+        ],
+        answer: "E",
+        explanation: "Kalimat (4) menyatakan akibat pertikaian negara hulu dan hilir terkait air, sehingga kalimat (5) merupakan simpulan/konsekuensi yang tepat diawali konjungsi 'Oleh karena itu'."
+      },
+      {
+        id: "P2-11",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 11",
+        category: "Penulisan Kata",
+        passageId: "p2_water",
+        stem: "Penulisan kata bercetak tebal pada teks tersebut yang salah terdapat pada kalimat ...",
+        options: [
+          { key: "A", text: "(1)" },
+          { key: "B", text: "(4)" },
+          { key: "C", text: "(7)" },
+          { key: "D", text: "(10)" },
+          { key: "E", text: "(11)" }
+        ],
+        answer: "C",
+        explanation: "Pada kalimat (7), kata 'kerjasama' ditulis serangkai, padahal gabungan kata dasar tanpa imbuhan gabung harus ditulis terpisah menjadi 'kerja sama'."
+      },
+      {
+        id: "P2-12",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 12",
+        category: "Tanda Baca Koma",
+        passageId: "p2_water",
+        stem: "Penggunaan tanda baca koma pada teks tersebut yang salah terdapat pada kalimat ...",
+        options: [
+          { key: "A", text: "(4)" },
+          { key: "B", text: "(5)" },
+          { key: "C", text: "(6)" },
+          { key: "D", text: "(9)" },
+          { key: "E", text: "(10)" }
+        ],
+        answer: "B",
+        explanation: "Pada kalimat (5), terdapat tanda koma sebelum konjungsi 'untuk' ('...politik air dibutuhkan, untuk menjaga perdamaian dunia'). Koma tidak boleh memisahkan induk kalimat dengan anak kalimat keterangan tujuan yang mengikutinya."
+      },
+      {
+        id: "P2-13",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 13",
+        category: "Kalimat Efektif",
+        passageId: "p2_water",
+        stem: "Kalimat tidak efektif pada teks tersebut terdapat pada kalimat ...",
+        options: [
+          { key: "A", text: "(6)" },
+          { key: "B", text: "(7)" },
+          { key: "C", text: "(8)" },
+          { key: "D", text: "(10)" },
+          { key: "E", text: "(11)" }
+        ],
+        answer: "E",
+        explanation: "Kalimat (11) tidak sejajar bentuk imbuhannya ('difasilitasi ... mempromosikan ... menyatukan', seharusnya aktif 'memfasilitasi') serta mengandung pemborosan kata 'termasuk ada'."
+      },
+      {
+        id: "P2-14",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 14",
+        category: "Pandangan Penulis",
+        passageId: "p2_waduk",
+        stem: "Pandangan penulis dalam bacaan di atas tertuju kepada ....",
+        options: [
+          { key: "A", text: "masyarakat" },
+          { key: "B", text: "pemilik waduk" },
+          { key: "C", text: "dinas kebersihan waduk" },
+          { key: "D", text: "Pemerintah DKI Jakarta" },
+          { key: "E", text: "perusahaan dari Amerika Serikat" }
+        ],
+        answer: "D",
+        explanation: "Seluruh gagasan utama teks menyoroti langkah-langkah serta kebijakan Pemerintah DKI Jakarta dalam membangun dan mengelola waduk untuk pengendalian banjir."
+      },
+      {
+        id: "P2-15",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 15",
+        category: "Informasi Tersurat",
+        passageId: "p2_waduk",
+        stem: "Berikut ini upaya yang sudah dilakukan Pemerintah DKI Jakarta untuk mengatasi banjir, kecuali ….",
+        options: [
+          { key: "A", text: "membangun waduk penampung air" },
+          { key: "B", text: "membangun waduk pengendali banjir" },
+          { key: "C", text: "membangun Waduk Pluit di Jakarta Utara" },
+          { key: "D", text: "membangun Waduk Melati di dekat Jalan Thamrin" },
+          { key: "E", text: "mengokupasi seluruh waduk menjadi permukiman" }
+        ],
+        answer: "E",
+        explanation: "Berdasarkan kalimat (3), Pemerintah DKI Jakarta hanya mengokupasi 'sebagian' waduk menjadi permukiman (bukan seluruh waduk), dan hal tersebut merupakan penyebab tidak optimalnya waduk."
+      },
+      {
+        id: "P2-16",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 16",
+        category: "Inti Kalimat",
+        passageId: "p2_islandia",
+        stem: "Inti kalimat (2) adalah...",
+        options: [
+          { key: "A", text: "Di tengah kondisi yang sulit itu" },
+          { key: "B", text: "Mampu beradaptasi hingga sekarang" },
+          { key: "C", text: "Mengejutkannya, para pemukim Islandia" },
+          { key: "D", text: "Para pemukim Islandia mampu beradaptasi" },
+          { key: "E", text: "Islandia mampu beradaptasi hingga sekarang" }
+        ],
+        answer: "D",
+        explanation: "Dengan menanggalkan keterangan awal ('Di tengah kondisi yang sulit itu, mengejutkannya,') dan keterangan waktu akhir ('hingga sekarang'), inti S-P kalimat (2) adalah 'Para pemukim Islandia mampu beradaptasi'."
+      },
+      {
+        id: "P2-17",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 17",
+        category: "Perbaikan Kalimat",
+        passageId: "p2_islandia",
+        stem: "Berikut ini perbaikan yang tepat untuk kalimat (7) adalah…",
+        options: [
+          { key: "A", text: "Sekitar awal abad ke-20, para dermawan turun tangan, meratapi ketidak praktisan dan kondisi kehidupan rumah rumput yang tidak menyenangkan." },
+          { key: "B", text: "Sekitar awal abad ke-20, para dermawan turun tangan, meratapi ketidakpraktisan dan kondisi kehidupan rumah rumput yang tidak menyenangkan." },
+          { key: "C", text: "Sekitar awal abad ke-20, para dermawan turun tangan, meratapi ketidak praktisan dan kondisi kehidupan rumah rumput yang tidak menyenangkan." },
+          { key: "D", text: "Sekitar awal abad ke-20 para-para dermawan turun tangan, meratapi ketidak praktisan dan kondisi kehidupan rumah rumput yang tidak menyenangkan." },
+          { key: "E", text: "Tidak perlu perbaikan" }
+        ],
+        answer: "B",
+        explanation: "Kata 'para' sudah bermakna jamak sehingga tidak perlu diulang menjadi 'para-para' (cukup 'para dermawan'). Selain itu, imbuhan gabung ke-...-an pada 'ketidakpraktisan' harus ditulis serangkai."
+      },
+      {
+        id: "P2-18",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 18",
+        category: "Informasi Tersirat/Tersurat",
+        passageId: "p2_islandia",
+        stem: "Informasi yang tidak ditemukan dalam teks adalah...",
+        options: [
+          { key: "A", text: "Rumah rumput masih dapat ditemukan hingga sekarang" },
+          { key: "B", text: "Rumah rumput sudah digunakan sejak zaman Nordik pertama" },
+          { key: "C", text: "Banyak penduduk Islandia yang mulai pindah ke gedung-gedung" },
+          { key: "D", text: "Para pemukim Islandia menerapkan teknik tradisional untuk bertahan" },
+          { key: "E", text: "Para pemukim Islandia sulit mendapat bahan untuk mendirikan rumah" }
+        ],
+        answer: "D",
+        explanation: "Opsi A (kalimat 5), B (kalimat 3), C (kalimat 12), dan E (kalimat 1) terdapat secara eksplisit di dalam bacaan, sedangkan pernyataan D tidak disebutkan."
+      },
+      {
+        id: "P2-19",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 19",
+        category: "Kata Berimbuhan",
+        passageId: "p2_islandia",
+        stem: "Menurut konteks kalimatnya, kata <strong>sedia</strong> pada kalimat (8) dapat diperbaiki menjadi...",
+        options: [
+          { key: "A", text: "tersedia" },
+          { key: "B", text: "bersedia" },
+          { key: "C", text: "menyedia" },
+          { key: "D", text: "telah sedia" },
+          { key: "E", text: "persediaan" }
+        ],
+        answer: "A",
+        explanation: "Dalam konteks 'Kayu, batu, dan kemudian beton lebih mudah tersedia...', imbuhan ter- pada kata 'tersedia' bermakna 'sudah disediakan/ada dan siap digunakan'."
+      },
+      {
+        id: "P2-20",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 20",
+        category: "Menentukan Judul",
+        passageId: "p2_tiket",
+        stem: "Judul yang tepat untuk teks tersebut adalah ....",
+        options: [
+          { key: "A", text: "Keluh Kesah tentang Harga Tiket Pesawat" },
+          { key: "B", text: "Harga Tiket Pesawat Turun Lima Belas Persen" },
+          { key: "C", text: "Dampak Harga Tiket Pesawat terhadap Inflasi" },
+          { key: "D", text: "Perlunya Fleksibilitas dalam Penentuan Harga Tiket" },
+          { key: "E", text: "Pertimbangan dalam Penurunan Harga Tiket Pesawat" }
+        ],
+        answer: "E",
+        explanation: "Teks mengulas berbagai alasan/pertimbangan pemerintah menurunkan tarif batas atas tiket pesawat (inflasi, pariwisata, harga avtur, okupansi) beserta dampaknya bagi maskapai."
+      },
+      {
+        id: "P2-21",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 21",
+        category: "Pemisahan Paragraf",
+        passageId: "p2_tiket",
+        stem: "Paragraf pertama teks tersebut sebenarnya terdiri atas dua paragraf. Kalimat yang tepat mengawali paragraf kedua adalah ....",
+        options: [
+          { key: "A", text: "Kalimat (3)" },
+          { key: "B", text: "Kalimat (6)" },
+          { key: "C", text: "Kalimat (4)" },
+          { key: "D", text: "Kalimat (7)" },
+          { key: "E", text: "Kalimat (5)" }
+        ],
+        answer: "B",
+        explanation: "Kalimat (1)–(5) membahas tingginya harga tiket dan kebijakan penurunan tarif beserta respons konsumen. Kalimat (6) memulai gagasan baru tentang pertimbangan-pertimbangan pemerintah menurunkan harga tiket."
+      },
+      {
+        id: "P2-22",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 22",
+        category: "Kata Rujukan",
+        passageId: "p2_tiket",
+        stem: "Kata <strong>itu</strong> pada kalimat (8) teks tersebut merujuk pada ....",
+        options: [
+          { key: "A", text: "Tingginya inflasi dan sepinya destinasi wisata." },
+          { key: "B", text: "Tingginya harga tiket dan berkurangnya wisatawan." },
+          { key: "C", text: "Operasional maskapai penerbangan lebih tepat guna." },
+          { key: "D", text: "Tingkat ketepatan waktu penerbangan makin membaik." },
+          { key: "E", text: "Harga avtur turun, okupansi baik, dan operasional bandara baik." }
+        ],
+        answer: "E",
+        explanation: "Frasa 'Dengan semua kondisi itu' pada kalimat (8) merujuk langsung pada tiga kondisi pada kalimat (7): harga avtur yang cenderung turun, tingkat okupansi pesawat yang membaik, dan mekanisme operasional di bandara yang sudah baik."
+      },
+      {
+        id: "P2-23",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 23",
+        category: "Penggabungan Kalimat",
+        passageId: "p2_tiket",
+        stem: "Kalimat (3) dan (4) dapat digabung dan divariasikan tanpa mengubah maknanya menjadi ....",
+        options: [
+          { key: "A", text: "Dengan besaran penurunan tarif yang bervariasi antara 12-16% harga tiket sebagian rute penerbangan diturunkan menjadi 15%." },
+          { key: "B", text: "Penurunan tarif batas atas sangat bervariasi pada besaran sekitar 12% dan 16%, maka harga sebagian besar rute penerbangan menjadi turun 15%." },
+          { key: "C", text: "Harga tiket sebagian besar rute penerbangan domestik turun 15 persen, padahal besaran penurunan tarif bervariasi, sekitar 12-16 persen." },
+          { key: "D", text: "Besaran turunnya tarif pesawat bervariasi, berkisar 12-16 persen, namun harga tiket sebagian besar rute penerbangan akan turun sebesar 15 persen." },
+          { key: "E", text: "Besaran penurunan tarif bervariasi dengan kisaran 12-16 persen, tetapi harga tiket sebagian besar rute penerbangan domestik akan turun 15 persen." }
+        ],
+        answer: "E",
+        explanation: "Opsi E mempertahankan hubungan pertentangan menggunakan konjungsi intrakalimat yang tepat (', tetapi') serta menyertakan seluruh informasi penting secara lengkap ('rute penerbangan domestik', '12-16 persen', 'turun 15 persen')."
+      },
+      {
+        id: "P2-24",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 24",
+        category: "Menyusun Paragraf",
+        passageId: null,
+        stem: `<p>Perhatikan kalimat-kalimat berikut!</p>
+               <div class='p-4 rounded-2xl bg-slate-50 border border-slate-200 font-normal text-sm sm:text-base space-y-2 my-2'>
+                 <p>(1) Fitur ini memberikan kontrol lebih atas privasi pengguna sebelum menjawab panggilan.</p>
+                 <p>(2) WhatsApp dilaporkan tengah menguji coba fitur baru untuk meningkatkan pengalaman pengguna dalam melakukan panggilan suara dan video di perangkat Android.</p>
+                 <p>(3) Jika kamera sudah mati sebelumnya, aplikasi juga akan menampilkan opsi "Terima tanpa video" sebagai konfirmasi tambahan, demikian dikutip dari Gadget 360, Rabu (9/4/2025).</p>
+                 <p>(4) Nantinya, pengguna akan diberi pilihan untuk hanya menerima panggilan dalam mode suara, tanpa harus menyalakan kamera.</p>
+                 <p>(5) Salah satu fitur memungkinkan pengguna mematikan mikrofon sebelum menerima panggilan suara.</p>
+                 <p>(6) Tak hanya itu, WhatsApp juga sedang mengembangkan opsi untuk mematikan kamera sebelum menjawab panggilan video.</p>
+               </div>
+               <p>Jika kalimat-kalimat tersebut disusun menjadi paragraf, urutan yang tepat adalah .....</p>`,
+        options: [
+          { key: "A", text: "(2)-(1)-(4)-(3)-(5)-(6)" },
+          { key: "B", text: "(2)-(3)-(5)-(1)-(6)-(5)" },
+          { key: "C", text: "(2)-(4)-(6)-(3)-(5)-(1)" },
+          { key: "D", text: "(2)-(5)-(1)-(6)-(4)-(3)" },
+          { key: "E", text: "(2)-(6)-(1)-(5)-(3)-(4)" }
+        ],
+        answer: "D",
+        explanation: "Urutan logis: (2) gagasan umum uji coba fitur baru WhatsApp -> (5) fitur pertama mematikan mikrofon -> (1) manfaat fitur ini -> (6) 'Tak hanya itu...' fitur kedua mematikan kamera -> (4) penjelasan opsi mode suara -> (3) konfirmasi tambahan jika kamera sudah mati beserta kutipan sumber."
+      },
+      {
+        id: "P2-25",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 25",
+        category: "Penulisan Tanda Baca",
+        passageId: null,
+        stem: `<p>Perhatikan pernyataan berikut ini!</p>
+               <div class='p-4 rounded-2xl bg-slate-50 border border-slate-200 font-normal text-sm sm:text-base space-y-2 my-2'>
+                 <p>(1) Yth. Dr. Budhi Achmadi, M.Sc. Jalan Maospati, Madiun</p>
+                 <p>(2) Hari ini Bu Rina menugaskan siswa membaca novel “Negeri 5 Menara”.</p>
+                 <p>(3) Atas perhatian Saudara, kami ucapkan terima kasih.</p>
+                 <p>(4) Anggaran lembaga itu mencapai Rp.225.000.000.000.</p>
+                 <p>(5) Ahmad diberi Pekerjaan Rumah (PR) untuk menghafal Surah Ibrahim: 2—5.</p>
+                 <p>(6) Jika Indonesia kembali mengalami krisis, masyarakat se-Indonesia tentu bersedih.</p>
+                 <p>(7) Toer, Pramoedya Ananta. 2016. Bumi Manusia. Jakarta: Lentera Dipantara.</p>
+                 <p>(8) Rangkaian temuan ini-evolusi, teori kenisbian, dan pembelahan atom-telah mengubah konsepsi kita tentang alam semesta.</p>
+               </div>
+               <p>Kesalahan penulisan tanda baca terdapat pada nomor ....</p>`,
+        options: [
+          { key: "A", text: "1 dan 4" },
+          { key: "B", text: "4 dan 7" },
+          { key: "C", text: "4, 5, dan 7" },
+          { key: "D", text: "1, 2, dan 8" },
+          { key: "E", text: "2, 4, dan 8" }
+        ],
+        answer: "E",
+        explanation: "Kesalahan tanda baca: (2) judul novel harus dicetak miring, bukan tanda petik; (4) lambang mata uang 'Rp' tidak diikuti tanda titik ('Rp225.000.000.000'); (8) keterangan aposisi harus diapit tanda pisah (—), bukan tanda hubung (-)."
+      },
+      {
+        id: "P2-26",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 26",
+        category: "Penulisan Huruf Kapital",
+        passageId: null,
+        stem: `<p>Perhatikan pernyataan berikut ini!</p>
+               <div class='p-4 rounded-2xl bg-slate-50 border border-slate-200 font-normal text-sm sm:text-base space-y-2 my-2'>
+                 <p>(1) Yth. Dr. Budhi Achmadi, M.Sc. Jalan Maospati, Madiun</p>
+                 <p>(2) Hari ini Bu Rina menugaskan siswa membaca novel “Negeri 5 Menara”.</p>
+                 <p>(3) Atas perhatian Saudara, kami ucapkan terima kasih.</p>
+                 <p>(4) Anggaran lembaga itu mencapai Rp.225.000.000.000.</p>
+                 <p>(5) Ahmad diberi Pekerjaan Rumah (PR) untuk menghafal Surah Ibrahim: 2—5.</p>
+                 <p>(6) Jika Indonesia kembali mengalami krisis, masyarakat se-Indonesia tentu bersedih.</p>
+                 <p>(7) Toer, Pramoedya Ananta. 2016. Bumi Manusia. Jakarta: Lentera Dipantara.</p>
+                 <p>(8) Rangkaian temuan ini-evolusi, teori kenisbian, dan pembelahan atom-telah mengubah konsepsi kita tentang alam semesta.</p>
+               </div>
+               <p>Kesalahan penulisan huruf kapital terdapat pada nomor ….</p>`,
+        options: [
+          { key: "A", text: "3" },
+          { key: "B", text: "5" },
+          { key: "C", text: "1 dan 2" },
+          { key: "D", text: "2 dan 3" },
+          { key: "E", text: "3 dan 5" }
+        ],
+        answer: "B",
+        explanation: "Pada nomor (5), frasa 'Pekerjaan Rumah' bukan nama diri sehingga tidak ditulis dengan huruf kapital (seharusnya 'pekerjaan rumah (PR)'). Sementara 'Saudara' pada (3) benar kapital karena merupakan kata sapaan."
+      },
+      {
+        id: "P2-27",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 27",
+        category: "Koherensi / Penempatan Kalimat",
+        passageId: "p2_tws",
+        stem: `<p>Kalimat berikut perlu dimasukkan dalam teks di atas.</p>
+               <p class='italic text-slate-700 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 my-1.5'>Tak hanya itu, TWS belakangan banyak digunakan pekerja yang melakukan rapat secara daring karena lebih simpel dan praktis.</p>
+               <p>Kalimat tersebut paling tepat ditempatkan setelah kalimat nomor . . .</p>`,
+        options: [
+          { key: "A", text: "(1)" },
+          { key: "B", text: "(2)" },
+          { key: "C", text: "(3)" },
+          { key: "D", text: "(4)" },
+          { key: "E", text: "(5)" }
+        ],
+        answer: "B",
+        explanation: "Kalimat tambahan diawali 'Tak hanya itu...' yang menambahkan fungsi penggunaan TWS setelah kalimat (2) (mendengarkan musik, bermain games, menonton film) dan sebelum kalimat (3) yang beralih membahas batasan volume."
+      },
+      {
+        id: "P2-28",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 28",
+        category: "Penggabungan Kalimat Efektif",
+        passageId: "p2_tws",
+        stem: "Kalimat manakah yang paling efektif sebagai hasil penggabungan dari kalimat (9) dan (10)?",
+        options: [
+          { key: "A", text: "Rata-rata angka aman penggunaan TWS adalah 70 dB, selain itu suara tepat 70 desibel berbobot A (dBA) atau di bawahnya disebut tidak aman." },
+          { key: "B", text: "Rata-rata angka aman penggunaan TWS adalah 70 dB, tetapi suara tepat 70 desibel berbobot A (dBA) atau di bawahnya disebut tidak aman." },
+          { key: "C", text: "Penggunaan TWS yang aman 70 dB, lalu suara tepat 70 desibel berbobot A (dBA) atau di bawahnya tidak aman." },
+          { key: "D", text: "National Institute on Deafness and Other Communication Disorders menuturkan bahwa angka rata-rata penggunaan yang aman adalah 70 dB, sedangkan suara tepat 70 desibel atau di bawahnya disebut tidak menyebabkan gangguan pendengaran walau didengar dalam waktu lama." },
+          { key: "E", text: "National Institute on Deafness and Other Communication Disorders menuturkan bahwa angka rata-rata penggunaan yang aman adalah 70 dB sehingga suara tepat 70 desibel atau di bawahnya disebut tidak menyebabkan gangguan pendengaran walau didengar dalam waktu lama." }
+        ],
+        answer: "D",
+        explanation: "Kata 'Adapun' pada awal kalimat (10) menyatakan hubungan perbandingan/perincian yang tepat digabungkan dengan konjungsi 'sedangkan' tanpa mengubah makna asli kedua kalimat."
+      },
+      {
+        id: "P2-29",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 29",
+        category: "Konjungsi Antarkalimat",
+        passageId: "p2_tws",
+        stem: "Kata hubung yang tepat untuk melengkapi kalimat (6) adalah .....",
+        options: [
+          { key: "A", text: "bahkan" },
+          { key: "B", text: "namun" },
+          { key: "C", text: "selain itu" },
+          { key: "D", text: "oleh karena itu" },
+          { key: "E", text: "dengan demikian" }
+        ],
+        answer: "A",
+        explanation: "Kalimat (6) memperkuat pernyataan sebelumnya mengenai kerusakan pendengaran permanen dengan menyatakan bahwa hal itu dapat terjadi hanya dalam hitungan menit, sehingga konjungsi penguat 'bahkan' paling tepat."
+      },
+      {
+        id: "P2-30",
+        packet: "paket2",
+        packetLabel: "Paket 2 • No. 30",
+        category: "Inti Bacaan",
+        passageId: "p2_tws",
+        stem: "Inti teks tersebut adalah ....",
+        options: [
+          { key: "A", text: "Volume suara earbuds TWS yang aman bagi pendengaran maksimal 70 desibel." },
+          { key: "B", text: "Penggunaan earbuds TWS harus memperhatikan volume suara agar tidak merusak pendengaran." },
+          { key: "C", text: "Earbuds TWS memberikan pengalaman mendengar audio berkualitas tinggi untuk berbagai aktivitas." },
+          { key: "D", text: "Earbuds TWS sebaiknya digunakan dengan volume 50—60 persen agar tetap nyaman saat digunakan." },
+          { key: "E", text: "Penggunaan earbuds TWS dengan volume penuh sangat tidak disarankan karena dapat merusak pendengaran secara permanen." }
+        ],
+        answer: "B",
+        explanation: "Inti teks mencakup keseluruhan isi bacaan (paragraf 1 dan 2), yaitu pentingnya memperhatikan volume suara saat menggunakan earbuds TWS agar tidak menimbulkan kerusakan pendengaran."
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & SETTINGS
+    // =========================================================================
+    const state = {
+      settings: {
+        packet: 'all',       // 'all' | 'paket1' | 'paket2'
+        mode: 'practice',    // 'practice' | 'exam'
+        shuffleQ: false,
+        shuffleOpt: false,
+        useTimer: false
+      },
+      activeQuestions: [],
+      currentIndex: 0,
+      userAnswers: {},       // { questionId: 'A' | 'B' | ... }
+      flagged: {},           // { questionId: true }
+      fontSizeLevel: 0,      // -1, 0, 1, 2
+      timerInterval: null,
+      secondsRemaining: 0,
+      passageCollapsedMobile: false,
+      reviewFilter: 'all'
+    };
+
+    // Safely load best score from localStorage
+    function loadBestScore() {
+      try {
+        const best = localStorage.getItem('utbk_quiz_best_score');
+        if (best !== null) {
+          document.getElementById('best-score-stat').textContent = best;
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function saveBestScore(score) {
+      try {
+        const prev = parseInt(localStorage.getItem('utbk_quiz_best_score') || '0', 10);
+        if (score > prev) {
+          localStorage.setItem('utbk_quiz_best_score', String(score));
+          document.getElementById('best-score-stat').textContent = score;
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    // =========================================================================
+    // 4. START SCREEN CONFIGURATION HANDLERS
+    // =========================================================================
+    function selectSetting(type, value) {
+      state.settings[type] = value;
+
+      if (type === 'packet') {
+        ['all', 'paket1', 'paket2'].forEach(key => {
+          const el = document.getElementById(`opt-packet-${key}`);
+          if (key === value) {
+            el.className = "setting-card-packet text-left p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/60 transition";
+          } else {
+            el.className = "setting-card-packet text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition";
+          }
+        });
+      } else if (type === 'mode') {
+        ['practice', 'exam'].forEach(key => {
+          const el = document.getElementById(`opt-mode-${key}`);
+          if (key === value) {
+            el.className = "setting-card-mode text-left p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/60 transition";
+          } else {
+            el.className = "setting-card-mode text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white transition";
+          }
+        });
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestions(customList = null) {
+      let pool = customList
+        ? [...customList]
+        : QUESTIONS_BANK.filter(q => state.settings.packet === 'all' || q.packet === state.settings.packet);
+
+      if (state.settings.shuffleQ) {
+        pool = shuffleArray(pool);
+      }
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      return pool.map(q => {
+        const clonedOptions = q.options.map(opt => ({ ...opt }));
+        if (state.settings.shuffleOpt) {
+          const shuffled = shuffleArray(clonedOptions);
+          // Reassign display letters A-E while preserving originalKey for exact grading
+          const mapped = shuffled.map((opt, idx) => ({
+            displayKey: letters[idx],
+            originalKey: opt.key,
+            text: opt.text
+          }));
+          const newAnswerObj = mapped.find(m => m.originalKey === q.answer);
+          return {
+            ...q,
+            renderedOptions: mapped,
+            renderedAnswer: newAnswerObj ? newAnswerObj.displayKey : q.answer
+          };
+        } else {
+          return {
+            ...q,
+            renderedOptions: clonedOptions.map(opt => ({
+              displayKey: opt.key,
+              originalKey: opt.key,
+              text: opt.text
+            })),
+            renderedAnswer: q.answer
+          };
+        }
+      });
+    }
+
+    function startQuiz(customQuestionPool = null) {
+      state.settings.shuffleQ = document.getElementById('toggle-shuffle-q').checked;
+      state.settings.shuffleOpt = document.getElementById('toggle-shuffle-opt').checked;
+      state.settings.useTimer = document.getElementById('toggle-timer').checked;
+
+      state.activeQuestions = prepareQuestions(customQuestionPool);
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.flagged = {};
+      state.passageCollapsedMobile = false;
+
+      // Update Header UI
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-results').classList.add('hidden');
+      document.getElementById('screen-quiz').classList.remove('hidden');
+
+      const controls = document.getElementById('header-quiz-controls');
+      controls.classList.remove('hidden');
+      controls.classList.add('flex');
+      document.getElementById('top-progress-container').classList.remove('hidden');
+
+      const modeLabel = state.settings.mode === 'practice' ? 'Mode Latihan' : 'Simulasi Ujian';
+      const pktLabel = state.settings.packet === 'all' ? 'Semua Paket' : (state.settings.packet === 'paket1' ? 'SOAL UTBK 2' : 'UTBK 2');
+      document.getElementById('header-subtitle').textContent = `${pktLabel} • ${modeLabel}`;
+
+      // Setup Timer
+      clearInterval(state.timerInterval);
+      const timerBadge = document.getElementById('timer-badge');
+      if (state.settings.useTimer) {
+        state.secondsRemaining = state.activeQuestions.length * 60;
+        timerBadge.classList.remove('hidden');
+        timerBadge.classList.add('flex');
+        updateTimerDisplay();
+        state.timerInterval = setInterval(() => {
+          state.secondsRemaining--;
+          updateTimerDisplay();
+          if (state.secondsRemaining <= 0) {
+            clearInterval(state.timerInterval);
+            finishQuiz();
+          }
+        }, 1000);
+      } else {
+        timerBadge.classList.add('hidden');
+        timerBadge.classList.remove('flex');
+      }
+
+      renderCurrentQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, state.secondsRemaining) / 60);
+      const secs = Math.max(0, state.secondsRemaining) % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const el = document.getElementById('timer-display');
+      el.textContent = formatted;
+
+      const badge = document.getElementById('timer-badge');
+      if (state.secondsRemaining <= 60) {
+        badge.classList.remove('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        badge.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-700');
+      } else {
+        badge.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        badge.classList.remove('bg-rose-50', 'border-rose-200', 'text-rose-700');
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERING ACTIVE QUESTION & READING PASSAGE
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const total = state.activeQuestions.length;
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+
+      // Progress indicators
+      const answeredCount = Object.keys(state.userAnswers).length;
+      document.getElementById('progress-pill').textContent = `${state.currentIndex + 1} / ${total}`;
+      document.getElementById('nav-counter-mobile').textContent = `Soal ${state.currentIndex + 1} dari ${total}`;
+      document.getElementById('top-progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      // Passage Column vs Full-Width Question Layout
+      const layoutGrid = document.getElementById('quiz-layout-grid');
+      const passageCol = document.getElementById('passage-column');
+      const questionCol = document.getElementById('question-column');
+
+      if (q.passageId && PASSAGES[q.passageId]) {
+        const p = PASSAGES[q.passageId];
+        passageCol.classList.remove('hidden');
+        questionCol.className = "lg:col-span-6 space-y-4";
+        document.getElementById('passage-title').textContent = p.title;
+
+        const fontSizes = ['text-xs sm:text-sm', 'text-sm sm:text-[15px]', 'text-base sm:text-[17px]', 'text-lg sm:text-[19px]'];
+        const sizeClass = fontSizes[state.fontSizeLevel + 1] || fontSizes[1];
+        const passageContent = document.getElementById('passage-content');
+        passageContent.className = `font-serif text-slate-800 ${sizeClass} leading-[1.85] space-y-3.5`;
+        passageContent.innerHTML = p.paragraphs.map(para => `<p>${para}</p>`).join('');
+      } else {
+        passageCol.classList.add('hidden');
+        questionCol.className = "lg:col-span-8 lg:col-start-3 space-y-4";
+      }
+
+      // Badges & Flag Button
+      document.getElementById('q-packet-badge').textContent = q.packetLabel;
+      document.getElementById('q-category-badge').textContent = q.category;
+
+      const isFlagged = !!state.flagged[q.id];
+      const flagBtn = document.getElementById('btn-flag');
+      const flagText = document.getElementById('btn-flag-text');
+      if (isFlagged) {
+        flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 text-xs font-bold text-amber-800 transition";
+        flagText.textContent = "Ditandai Ragu";
+      } else {
+        flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-800 transition";
+        flagText.textContent = "Tandai Ragu";
+      }
+
+      // Question Stem
+      document.getElementById('question-stem').innerHTML = q.stem;
+
+      // Render Options
+      const userChoice = state.userAnswers[q.id];
+      const isPracticeAnswered = state.settings.mode === 'practice' && !!userChoice;
+      const optionsContainer = document.getElementById('options-container');
+
+      optionsContainer.innerHTML = q.renderedOptions.map(opt => {
+        const isSelected = userChoice === opt.displayKey;
+        const isCorrectKey = opt.displayKey === q.renderedAnswer;
+
+        let cardClass = "border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/30 text-slate-800";
+        let badgeClass = "bg-slate-100 text-slate-700 border-slate-200";
+        let statusIcon = "";
+
+        if (isPracticeAnswered) {
+          if (isCorrectKey) {
+            cardClass = "border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500";
+            badgeClass = "bg-emerald-600 text-white border-emerald-600";
+            statusIcon = `<span class="ml-auto text-emerald-600 font-bold text-xs sm:text-sm shrink-0">✓ Benar</span>`;
+          } else if (isSelected && !isCorrectKey) {
+            cardClass = "border-rose-500 bg-rose-50/80 text-rose-950 ring-1 ring-rose-500";
+            badgeClass = "bg-rose-600 text-white border-rose-600";
+            statusIcon = `<span class="ml-auto text-rose-600 font-bold text-xs sm:text-sm shrink-0">✕ Pilihanmu</span>`;
+          } else {
+            cardClass = "border-slate-200 bg-slate-50/60 text-slate-500 opacity-75";
+          }
+        } else if (isSelected) {
+          cardClass = "border-brand-600 bg-brand-50/80 text-brand-950 ring-1 ring-brand-600";
+          badgeClass = "bg-brand-600 text-white border-brand-600";
+        }
+
+        return `
+          <button type="button" onclick="selectOption('${opt.displayKey}')"
+            class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${cardClass}">
+            <span class="w-7 h-7 rounded-xl border text-xs sm:text-sm font-extrabold flex items-center justify-center shrink-0 mt-0.5 transition ${badgeClass}">
+              ${opt.displayKey}
+            </span>
+            <span class="text-sm sm:text-[15px] leading-relaxed flex-1">${opt.text}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      // Render Feedback Box in Practice Mode
+      const feedbackBox = document.getElementById('feedback-box');
+      if (isPracticeAnswered) {
+        const isCorrect = userChoice === q.renderedAnswer;
+        feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+        const iconEl = document.getElementById('feedback-icon');
+        if (isCorrect) {
+          feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+          iconEl.className = "w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0";
+          iconEl.textContent = "✓";
+          document.getElementById('feedback-title').textContent = "Jawaban Tepat!";
+        } else {
+          feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+          iconEl.className = "w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center font-bold text-sm shrink-0";
+          iconEl.textContent = "✕";
+          document.getElementById('feedback-title').textContent = "Kurang Tepat";
+        }
+
+        document.getElementById('feedback-key-text').innerHTML = `Kunci Jawaban: <strong>${q.renderedAnswer}</strong>`;
+        document.getElementById('feedback-explanation').textContent = q.explanation;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // Prev / Next / Finish buttons
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === total - 1;
+      if (isLast) {
+        document.getElementById('btn-next').classList.add('hidden');
+        document.getElementById('btn-finish').classList.remove('hidden');
+      } else {
+        document.getElementById('btn-next').classList.remove('hidden');
+        document.getElementById('btn-finish').classList.add('hidden');
+      }
+    }
+
+    function selectOption(displayKey) {
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+
+      // In practice mode, lock answer once chosen until user clicks "Coba Lagi Soal Ini"
+      if (state.settings.mode === 'practice' && state.userAnswers[q.id]) {
+        return;
+      }
+
+      state.userAnswers[q.id] = displayKey;
+      renderCurrentQuestion();
+    }
+
+    function resetSingleQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+      delete state.userAnswers[q.id];
+      renderCurrentQuestion();
+    }
+
+    function toggleFlag() {
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q) return;
+      if (state.flagged[q.id]) {
+        delete state.flagged[q.id];
+      } else {
+        state.flagged[q.id] = true;
+      }
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentIndex = idx;
+      toggleNavModal(false);
+      renderCurrentQuestion();
+    }
+
+    function changeFontSize(delta) {
+      state.fontSizeLevel = Math.max(-1, Math.min(2, state.fontSizeLevel + delta));
+      renderCurrentQuestion();
+    }
+
+    function togglePassageMobile() {
+      state.passageCollapsedMobile = !state.passageCollapsedMobile;
+      const wrapper = document.getElementById('passage-body-wrapper');
+      const btn = document.getElementById('btn-toggle-passage');
+      if (state.passageCollapsedMobile) {
+        wrapper.classList.add('hidden', 'lg:block');
+        btn.textContent = "Tampilkan Teks";
+      } else {
+        wrapper.classList.remove('hidden');
+        btn.textContent = "Sembunyikan Teks";
+      }
+    }
+
+    // =========================================================================
+    // 6. QUESTION NAVIGATOR MODAL
+    // =========================================================================
+    function toggleNavModal(show) {
+      const modal = document.getElementById('nav-modal');
+      if (!show) {
+        modal.classList.add('hidden');
+        return;
+      }
+
+      const container = document.getElementById('nav-grid-container');
+      container.innerHTML = state.activeQuestions.map((q, idx) => {
+        const ans = state.userAnswers[q.id];
+        const isFlagged = !!state.flagged[q.id];
+        const isCurrent = idx === state.currentIndex;
+
+        let btnStyle = "bg-white border-slate-200 text-slate-700 hover:border-brand-400";
+        if (ans) {
+          if (state.settings.mode === 'practice') {
+            btnStyle = ans === q.renderedAnswer
+              ? "bg-emerald-500 border-emerald-600 text-white"
+              : "bg-rose-500 border-rose-600 text-white";
+          } else {
+            btnStyle = "bg-brand-600 border-brand-700 text-white";
+          }
+        } else if (isFlagged) {
+          btnStyle = "bg-amber-400 border-amber-500 text-amber-950";
+        }
+
+        if (isCurrent) {
+          btnStyle += " ring-2 ring-offset-2 ring-slate-900";
+        }
+
+        return `
+          <button type="button" onclick="jumpToQuestion(${idx})"
+            class="h-10 rounded-xl border font-bold text-xs sm:text-sm flex items-center justify-center transition relative ${btnStyle}">
+            ${idx + 1}
+            ${isFlagged ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      modal.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 7. FINISH QUIZ & RESULTS DASHBOARD
+    // =========================================================================
+    function confirmFinishQuiz() {
+      const total = state.activeQuestions.length;
+      const answered = Object.keys(state.userAnswers).length;
+      const unanswered = total - answered;
+
+      if (unanswered > 0) {
+        showDialog(
+          "Selesaikan Kuis Sekarang?",
+          `Kamu baru menjawab ${answered} dari ${total} soal (masih ada ${unanswered} soal belum dijawab). Yakin ingin mengakhiri dan melihat skor akhir?`,
+          () => finishQuiz()
+        );
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('header-quiz-controls').classList.add('hidden');
+      document.getElementById('header-quiz-controls').classList.remove('flex');
+      document.getElementById('top-progress-container').classList.add('hidden');
+      document.getElementById('screen-results').classList.remove('hidden');
+
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+
+      const statsByPacket = {
+        paket1: { label: "Paket 1: SOAL UTBK 2", total: 0, correct: 0 },
+        paket2: { label: "Paket 2: UTBK 2", total: 0, correct: 0 }
+      };
+
+      state.activeQuestions.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        statsByPacket[q.packet].total++;
+
+        if (!ans) {
+          blank++;
+        } else if (ans === q.renderedAnswer) {
+          correct++;
+          statsByPacket[q.packet].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const total = state.activeQuestions.length;
+      const score = total > 0 ? Math.round((correct / total) * 100) : 0;
+      saveBestScore(score);
+
+      document.getElementById('result-score-num').textContent = score;
+      document.getElementById('result-correct').textContent = correct;
+      document.getElementById('result-wrong').textContent = wrong;
+      document.getElementById('result-blank').textContent = blank;
+
+      let headline = "Terus Berlatih!";
+      if (score >= 85) headline = "Luar Biasa! Siap Tembus UTBK!";
+      else if (score >= 70) headline = "Bagus Sekali! Pertahankan!";
+      else if (score >= 50) headline = "Cukup Baik, Tingkatkan Lagi!";
+      document.getElementById('result-headline').textContent = headline;
+
+      // Packet Breakdown Cards
+      const breakdownEl = document.getElementById('packet-breakdown');
+      breakdownEl.innerHTML = Object.values(statsByPacket)
+        .filter(p => p.total > 0)
+        .map(p => {
+          const pct = Math.round((p.correct / p.total) * 100);
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between text-sm font-bold text-slate-800">
+                <span>${p.label}</span>
+                <span class="text-brand-600">${p.correct} / ${p.total} Benar (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full mt-2.5 overflow-hidden">
+                <div class="h-2 bg-brand-600 rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      // Toggle "Ulangi Soal yang Salah" button visibility
+      const missedCount = wrong + blank;
+      const retryWrongBtn = document.getElementById('btn-retry-wrong');
+      if (missedCount > 0) {
+        retryWrongBtn.classList.remove('hidden');
+        document.getElementById('btn-retry-wrong-text').textContent = `Ulangi Soal yang Salah (${missedCount} Soal)`;
+      } else {
+        retryWrongBtn.classList.add('hidden');
+      }
+
+      state.reviewFilter = 'all';
+      renderReviewList();
+    }
+
+    function filterReview(filterType) {
+      state.reviewFilter = filterType;
+      ['all', 'wrong', 'correct'].forEach(key => {
+        const btn = document.getElementById(`rev-filter-${key}`);
+        if (key === filterType) {
+          btn.className = "rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-xs transition";
+        } else {
+          btn.className = "rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+        }
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-list');
+      const filtered = state.activeQuestions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q }) => {
+          const ans = state.userAnswers[q.id];
+          const isCorrect = ans === q.renderedAnswer;
+          if (state.reviewFilter === 'correct') return isCorrect;
+          if (state.reviewFilter === 'wrong') return !isCorrect;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">Tidak ada soal pada kategori filter ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(({ q, idx }) => {
+        const ans = state.userAnswers[q.id];
+        const isCorrect = ans === q.renderedAnswer;
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">✓ Benar</span>`
+          : (ans
+              ? `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">✕ Salah (Jawabanmu: ${ans})</span>`
+              : `<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">Tidak Dijawab</span>`);
+
+        const passageHtml = (q.passageId && PASSAGES[q.passageId])
+          ? `<details class="mb-3 rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
+               <summary class="text-xs font-bold text-brand-700 cursor-pointer select-none">Lihat Teks Bacaan (${PASSAGES[q.passageId].title})</summary>
+               <div class="mt-2.5 pt-2.5 border-t border-slate-200 font-serif text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                 ${PASSAGES[q.passageId].paragraphs.map(p => `<p>${p}</p>`).join('')}
+               </div>
+             </details>`
+          : '';
+
+        const optionsHtml = q.renderedOptions.map(opt => {
+          const isKey = opt.displayKey === q.renderedAnswer;
+          const isUser = opt.displayKey === ans;
+          let rowClass = "border-slate-100 bg-slate-50/50 text-slate-600";
+          if (isKey) rowClass = "border-emerald-300 bg-emerald-50 text-emerald-950 font-semibold";
+          else if (isUser && !isKey) rowClass = "border-rose-300 bg-rose-50 text-rose-950";
+
+          return `
+            <div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${rowClass}">
+              <span class="font-extrabold shrink-0">${opt.displayKey}.</span>
+              <span class="flex-1">${opt.text}</span>
+              ${isKey ? '<span class="text-emerald-700 font-bold text-xs shrink-0">Kunci</span>' : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-5 rounded-2xl border ${isCorrect ? 'border-slate-200' : 'border-rose-200'} bg-white space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">No. ${idx + 1}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold">${q.packetLabel}</span>
+                <span class="text-xs font-medium text-slate-500">${q.category}</span>
+              </div>
+              ${statusBadge}
+            </div>
+
+            ${passageHtml}
+
+            <div class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${q.stem}</div>
+
+            <div class="space-y-1.5">${optionsHtml}</div>
+
+            <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-indigo-900">Pembahasan (Kunci ${q.renderedAnswer}):</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. RETAKE & NAVIGATION HELPERS
+    // =========================================================================
+    function restartSameQuiz() {
+      startQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryIncorrectOnly() {
+      const missedQuestions = state.activeQuestions.filter(q => state.userAnswers[q.id] !== q.renderedAnswer);
+      if (missedQuestions.length === 0) return;
+      startQuiz(missedQuestions);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToMenu() {
+      clearInterval(state.timerInterval);
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('screen-results').classList.add('hidden');
+      document.getElementById('header-quiz-controls').classList.add('hidden');
+      document.getElementById('header-quiz-controls').classList.remove('flex');
+      document.getElementById('top-progress-container').classList.add('hidden');
+      document.getElementById('header-subtitle').textContent = "Gabungan SOAL UTBK 2 & UTBK 2";
+      document.getElementById('screen-start').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function confirmRestart() {
+      showDialog(
+        "Ulangi Kuis dari Awal?",
+        "Semua jawabanmu pada sesi ini akan direset dan kuis akan dimulai kembali dari nomor 1.",
+        () => restartSameQuiz()
+      );
+    }
+
+    function goHomeWithConfirm() {
+      const isQuizVisible = !document.getElementById('screen-quiz').classList.contains('hidden');
+      if (isQuizVisible) {
+        showDialog(
+          "Kembali ke Halaman Awal?",
+          "Progres pengerjaan kuis saat ini akan hilang. Yakin ingin kembali ke menu pengaturan?",
+          () => returnToMenu()
+        );
+      } else {
+        returnToMenu();
+      }
+    }
+
+    // Custom Non-Blocking Dialog Modal (Replaces window.confirm / alert)
+    let pendingDialogAction = null;
+    function showDialog(title, message, onConfirm) {
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-message').textContent = message;
+      pendingDialogAction = onConfirm;
+      document.getElementById('dialog-modal').classList.remove('hidden');
+    }
+
+    function closeDialog() {
+      document.getElementById('dialog-modal').classList.add('hidden');
+      pendingDialogAction = null;
+    }
+
+    document.getElementById('dialog-confirm').addEventListener('click', () => {
+      const action = pendingDialogAction;
+      closeDialog();
+      if (typeof action === 'function') action();
+    });
+
+    // Keyboard shortcuts (A-E to answer, Left/Right arrows to navigate)
+    document.addEventListener('keydown', (e) => {
+      const isQuizOpen = !document.getElementById('screen-quiz').classList.contains('hidden');
+      const isModalOpen = !document.getElementById('nav-modal').classList.contains('hidden') ||
+                          !document.getElementById('dialog-modal').classList.contains('hidden');
+      if (!isQuizOpen || isModalOpen) return;
+
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D', 'E'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'ArrowRight') {
+        nextQuestion();
+      } else if (e.key === 'ArrowLeft') {
+        prevQuestion();
+      }
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadBestScore();
+    });
+  </script>
+</body>
+</html>
